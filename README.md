@@ -1,30 +1,86 @@
-# Band Chat (web prototype)
+# Band Chat
 
 Text your tiny band what to play, even with no signal.
 
-Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) each play a looping part. Message one of them ("@nell walk around more") and they answer in the chat with a new part, which the band plays from the next bar. The replies are written by Chrome's built-in model on your own computer, through Firebase AI Logic hybrid inference, so the jam keeps working offline. Code checks every part before it plays, and the chat shows when it fixed or refused something. When you're online, the Producer turns your loop into a whole song.
+**43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50 and the cloud model (gemini-3.5-flash-lite) scored 46 of 50. The messages were written by someone who never saw the prompt. [How we measured it](#how-we-measured-it).
+
+Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove. Message one of them, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. When you're online, the Producer turns your loop into a whole song, and you can download it as a MIDI file.
 
 ## How it works
 
+The model on your computer only decides **who** a message is for and **which way** four settings move. Code writes every note.
+
 | Step | Where it runs | What it does |
 |---|---|---|
-| A band member rewrites a part | **On this computer**: Gemini Nano in Chrome via the Prompt API, called through Firebase AI Logic (`InferenceMode.PREFER_ON_DEVICE`, or `ONLY_ON_DEVICE` with "This computer only"). Falls back to `gemini-3.5-flash-lite` in the cloud when the built-in model isn't there | Writes a part as JSON constrained by a response schema (`responseConstraint`) |
-| The checker | In code, in the browser | Checks the grid, the key, each instrument's range, notes per step, clashes on the beat and how busy the part is. Fixes what it can, logs each fix, and keeps the old part when too much would have to change |
-| The Producer arranges a song | **In the cloud**: Firebase AI Logic, Gemini Developer API, model name from Remote Config (`bandchat_producer_model`, default `gemini-3.5-flash-lite`) | Plans 3 to 6 sections, who plays in each, energy and drum fills. Code keeps the band's key and tempo and a length of 45 to 120 seconds |
-| Sound | In code, in the browser | Tone.js: bundled FluidR3 GM samples for bass, keys and melody, drums synthesized in code. No AI makes audio |
+| Read the message | **On this computer**: Chrome's built-in model through Firebase AI Logic hybrid inference (`InferenceMode.PREFER_ON_DEVICE`; "This computer only" uses `ONLY_ON_DEVICE`). A JSON schema (`responseConstraint`) constrains the answer. Without the built-in model, `gemini-3.5-flash-lite` answers in the cloud | Returns the member, density, register, swing and brightness (each from -2 to 2), and a mood |
+| Write the notes | Code, in the browser (`src/music/compose.ts`) | Moves each setting's own measure the asked way: notes per bar, average pitch, share of notes off the beat, and how hard notes are played. A seed from the message picks among equally good choices, so "Another take" sounds different |
+| Check | Code (`src/music/validator.ts`) | Key, range, grid, notes per step, and clashes on the beat. The composer keeps clear of every check, and any fix would show in the chat |
+| Arrange a song | **In the cloud**: Firebase AI Logic with the Gemini Developer API. The model name comes from Remote Config (`bandchat_producer_model`, default `gemini-3.5-flash-lite`) | Plans 3 to 6 sections: who plays in each, the energy, and drum fills. Code keeps the key, the tempo and a length of 45 to 120 seconds |
+| Sound | Code, in the browser | Tone.js with bundled samples. No AI makes audio |
+| Keep it | Code (`src/music/midi.ts`) | A standard MIDI file of the song or the loop |
 
-Each reply in the chat says where it ran ("On this computer, Gemini Nano in Chrome, 3.8 s" or "In the cloud, gemini-3.5-flash-lite, 1.2 s"), read from the SDK's `inferenceSource`.
+- **What was heard:** each reply shows it as chips ("Busier", "Lower", "Mood: calm"). Tap a chip to take that change back out.
+- **The reply line:** code writes it from those chips, so it never claims a change the notes don't make.
+- **Where it ran:** each reply says, for example "On this computer, Gemini Nano in Chrome, 1.5 s" or "In the cloud, gemini-3.5-flash-lite, 1.6 s". This comes from the SDK's `inferenceSource`.
+
+**Why the split:** an earlier version asked the on-device model to write the notes itself. It mostly copied the old part, repeated it, or wrote a plain scale. Choosing a direction is a job the model does well. Writing the music is a job code does reliably.
+
+### Firebase products used
+
+| Product | Job |
+|---|---|
+| Firebase AI Logic (hybrid inference, web) | Reads every message on the device, with the cloud as the fallback. Arranges songs in the cloud |
+| Firebase App Check (reCAPTCHA Enterprise; a debug token on localhost) | Protects the cloud model calls |
+| Firebase Remote Config | Holds the cloud model names, so they can change without a release |
+| Firebase Hosting | Serves the web app |
+
+Not used, on purpose:
+- Authentication and Firestore: there are no accounts, and your songs stay on your computer.
+- Cloud Storage and Analytics.
+
+## How we measured it
+
+`eval/edit-requests/` holds 50 messages written by a separate author. The author worked from a short spec (the four settings, the band and the labelling rules) and never saw the prompt or the word list. The mix:
+- 20 plain edits ("@gus can you hit a bit harder");
+- 15 everyday scenes ("gus play it like a lazy sunday doing laundry");
+- 10 negations and complaints ("the bass is kinda drowning out the melody");
+- 5 for the whole band ("too many things going on at once, can everyone leave more room").
+
+Each message has the expected member and, for each setting, one of: up, down, "leave it" or "either way". A message counts as right when the member is right and every expected up or down moved that way. The pass bars were set before the run.
+
+| Measure | On this computer | Word list | Cloud (flash-lite) |
+|---|---|---|---|
+| Right member and direction | **43/50** | 14/50 | 46/50 |
+| Everyday scenes | 11/15 | 0/15 | 12/15 |
+| Settings moved that should have been left alone | 16/47 | 0/47 | 0/47 |
+| Median time | 1.5 s | instant | 3.5 s |
+
+The word list (`src/ai/keywords.ts`) was written before the messages existed. Raw answers and per-message results are in `eval/edit-requests/results/`.
+
+To rerun:
+1. `npm run dev`.
+2. Open http://localhost:5419/eval/edit-requests/ in Chrome with the built-in model.
+3. In the console, run `measure.run("only_on_device", "my-run")`.
+4. Then run `node scripts/score-edits.ts my-run`.
+
+The composer has its own tests (`test/compose.test.ts`). For every member, setting, level and seed, they check that the setting's measure moves the asked way and that the checker has nothing to fix.
+
+## What we'll tell you before you find it
+
+- **The on-device model is eager.** In about a third of cases it also moved a setting the message didn't ask for, usually making a part busier. That's why each change is a chip you can tap to undo. A one-line prompt fix made it worse, so it isn't in.
+- **On-device needs Chrome on desktop** with the built-in model downloaded. Elsewhere every message goes to the cloud model, and the chat says so.
+- **The Producer needs the internet.** Offline, the band keeps answering, and the song button says why it's off.
+- One key and one loop length per session. The cloud model's free tier allows 15 requests a minute.
 
 ## Run it
 
 1. `npm install`
-2. App Check on localhost: create a UUID, register it as a debug token for the web app
-   (`npx firebase-tools appcheck:debugtokens:create <uuid> --app <web app id> --no-save-local --project <project id>`),
-   then put it in `.env.local` (ignored by git): `VITE_APPCHECK_DEBUG_TOKEN=<uuid>`. See `.env.example`.
-3. `npm run dev` and open http://localhost:5419 in Chrome on desktop (139 or newer) with the built-in model available.
-   Without it, replies come from the cloud model and the chat says so.
+2. Set up App Check on localhost:
+   - register a debug token for the web app: `npx firebase-tools appcheck:debugtokens:create <uuid> --app <web app id> --no-save-local --project <project id>`;
+   - put it in `.env.local` (ignored by git) as `VITE_APPCHECK_DEBUG_TOKEN=<uuid>`. See `.env.example`.
+3. `npm run dev`, then open http://localhost:5419 in Chrome on desktop (139 or newer).
 
-Checks: `npm test` (the checker), `npm run typecheck`, `node scripts/smoke-engine.mjs` (all four loops on one clock; needs the dev server).
+Checks: `npm test`, `npm run typecheck`. Build: `npm run build`. The hosted build reads `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`.
 
 ## Credits
 
