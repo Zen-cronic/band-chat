@@ -2,7 +2,7 @@
 
 Text your tiny band what to play, even with no signal.
 
-**Try it:** https://bandchat-hybrid-2026--preview-2r3h4tmj.web.app (Chrome on a desktop computer; no sign-in).
+**Try it:** https://bandchat-hybrid-2026--preview-2r3h4tmj.web.app (Chrome on a desktop computer, no sign-in).
 
 **43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50 and the cloud model (gemini-3.5-flash-lite) scored 46 of 50. The messages were written by someone who never saw the prompt. [How we measured it](#how-we-measured-it).
 
