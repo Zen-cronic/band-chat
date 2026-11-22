@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Band Chat: text your tiny band</title>
+    <meta name="description" content="Text your tiny band what to play, even with no signal. A group chat with a cartoon band in Chrome." />
+    <meta name="theme-color" content="#EDEDEB" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="landing.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="wordmark" href="#top" aria-label="Band Chat home">
+          <svg class="mark" viewBox="0 0 40 32" aria-hidden="true">
+            <path d="M6 20 C6 6 34 6 34 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            <rect x="2" y="16" width="9" height="14" rx="4.5" class="mark-cup" />
+            <rect x="29" y="16" width="9" height="14" rx="4.5" class="mark-cup" />
+          </svg>
+          Band Chat
+        </a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#how">How it works</a>
+          <a href="#test">The test</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+        <a class="btn primary" href="{{APP_URL}}">Try it</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="wrap">
+          <div class="stage" aria-hidden="true">{{STAGE}}</div>
+          <h1>Text your<br /> tiny band.</h1>
+          <p class="lead">They play what you ask, even with no signal.</p>
+          <div class="actions">
+            <a class="btn primary big" href="{{APP_URL}}">Try it in Chrome</a>
+            <a class="btn big" href="#how">How it works</a>
+          </div>
+
+          <figure class="room" id="demo" aria-label="A message to Gus, his reply, and the band's loop playing with his new drum part">
+            <div class="room-chat">
+              <p class="room-title"><span class="heads" aria-hidden="true">{{HEADS}}</span> Band chat</p>
+              <div class="thread">
+                <p class="msg me"><span class="at">@gus</span> bouncier</p>
+                <div class="typing" aria-hidden="true">
+                  <span class="head avatar st-think">{{GUS_HEAD_THINK}}</span>
+                  <span class="dots"><i></i><i></i><i></i></span>
+                </div>
+                <div class="msg reply">
+                  {{GUS_HEAD}}
+                  <div class="bubble">
+                    <p class="who"><b>Gus</b> Drums</p>
+                    <p class="reply-text">{{REPLY}}</p>
+                    <p class="heard">
+                      <span class="heard-label">Heard</span>
+                      <span class="chip on">Busier <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg></span>
+                      <span class="chip on">Bouncier <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg></span>
+                      <span class="chip">Mood: happy</span>
+                    </p>
+                    <p class="ran">
+                      <svg viewBox="0 0 24 18" aria-hidden="true"><rect x="3" y="2" width="18" height="11" rx="2" /><path d="M1 16h22" /></svg>
+                      <span><b>On this computer</b>, Gemini Nano in Chrome, 1.5 s</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="room-loop">
+              <p class="room-title">The loop <span class="meta">92 BPM, D minor</span></p>
+              <div class="lanes">{{HERO_LANES}}</div>
+              <p class="change"><span class="before-only">Gus is about to change his part.</span><span class="after-only">{{CHANGE}}.</span></p>
+            </div>
+            <button class="pause" type="button" aria-pressed="false">Pause</button>
+          </figure>
+        </div>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-h">
+        <div class="wrap">
+          <h2 id="how-h">How it works</h2>
+          <p class="lead">Your computer reads the message, code writes the notes, and the cloud arranges the song.</p>
+
+          <div class="split" data-offline="false">
+            <div class="zone local">
+              <p class="zone-name">
+                <svg viewBox="0 0 24 18" aria-hidden="true"><rect x="3" y="2" width="18" height="11" rx="2" /><path d="M1 16h22" /></svg>
+                On this computer
+              </p>
+              <ol class="steps">
+                <li class="step">
+                  <span class="num">1</span>
+                  <h3>Chrome's built-in model reads what you meant.</h3>
+                  <div class="viz viz-read" aria-hidden="true">
+                    <span class="msg me small">wren the melody for a road trip with the windows down</span>
+                    <span class="chips"><span class="chip on">Busier</span><span class="chip on">Higher</span><span class="chip on">Bouncier</span><span class="chip on">Punchier</span><span class="chip">Mood: happy</span></span>
+                  </div>
+                </li>
+                <li class="step">
+                  <span class="num">2</span>
+                  <h3>Code writes every note.</h3>
+                  <div class="viz" aria-hidden="true">{{TAKE1}}</div>
+                </li>
+              </ol>
+              <p class="offline-note" aria-live="polite"><span class="dot"></span> <span class="on-text">The loop keeps playing.</span><span class="off-text">Offline. The loop keeps playing.</span></p>
+            </div>
+
+            <div class="zone cloud">
+              <p class="zone-name">
+                <svg viewBox="0 0 24 18" aria-hidden="true"><path d="M7 15h11a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.3 3.3 0 0 0 7 15z" /></svg>
+                In the cloud
+              </p>
+              <div class="step">
+                <span class="num">3</span>
+                <h3>The Producer arranges your loop into a song.</h3>
+                <div class="viz viz-song" aria-hidden="true">
+                  <span class="producer-head st-idle">{{PRODUCER}}</span>
+                  <ol class="timeline mini">{{TIMELINE}}</ol>
+                </div>
+              </div>
+              <p class="cloud-off">Needs the internet. Back when you are.</p>
+              <div class="wifi">
+                <button class="btn ghost-dark" type="button" id="wifi" aria-pressed="false">Turn off Wi-Fi</button>
+                <span>Offline, steps 1 and 2 still run. Only the song waits.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="test" id="test" aria-labelledby="test-h">
+        <div class="wrap test-grid">
+          <div>
+            <h2 id="test-h"><span class="big-num">43</span> <span class="num-line">of 50 messages read right</span></h2>
+            <p class="lead">On 50 everyday messages written by someone else, Chrome's built-in model picked the right player and the right change 43 times, typically in 1.5 s.</p>
+            <div class="actions">
+              <a class="btn on-dark" href="{{EVAL_URL}}">See the 50 messages</a>
+              <a class="btn ghost-dark" href="{{MEASURE_URL}}">How we measured it</a>
+            </div>
+          </div>
+          <div class="scores">
+            <div class="score">
+              <p class="score-name"><b>43 of 50</b> Chrome's built-in model, on this computer</p>
+              <div class="cells model" aria-hidden="true">{{CELLS_MODEL}}</div>
+            </div>
+            <div class="score">
+              <p class="score-name"><b>14 of 50</b> A keyword list</p>
+              <div class="cells words" aria-hidden="true">{{CELLS_WORDS}}</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features" aria-labelledby="features-h">
+        <div class="wrap">
+          <h2 id="features-h">What you can do</h2>
+          <p class="lead">Ask in your own words, then shape it until it sounds right.</p>
+          <div class="bento">
+            <article class="tile t-chips">
+              <h3>Undo what it heard</h3>
+              <p>Every reply shows what it heard. Tap a chip to take that change back.</p>
+              <div class="viz" aria-hidden="true">
+                <span class="chips">
+                  <span class="chip on">Busier <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg></span>
+                  <span class="chip on struck">Bouncier <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg></span>
+                  <span class="chip">Mood: happy</span>
+                </span>
+              </div>
+            </article>
+            <article class="tile t-take">
+              <h3>Ask for another take</h3>
+              <p>Same request, new notes.</p>
+              <div class="viz takes" aria-hidden="true">
+                <span class="take-label">Take 1</span>{{TAKE1}}
+                <span class="take-label">Take 2</span>{{TAKE2}}
+              </div>
+            </article>
+            <article class="tile t-song">
+              <h3>Turn the loop into a song</h3>
+              <p>The Producer plans the sections, and code keeps the key and the tempo.</p>
+              <div class="song-card" aria-hidden="true">
+                <span class="producer-head st-happy">{{PRODUCER}}</span>
+                <div class="song-body">
+                  <p class="song-title">{{SONG_TITLE}}</p>
+                  <ol class="timeline">{{TIMELINE}}</ol>
+                  <p class="checked">Checked: same key, same tempo, {{SONG_SECONDS}} seconds</p>
+                </div>
+              </div>
+            </article>
+            <article class="tile t-midi">
+              <h3>Download the MIDI</h3>
+              <p>Keep the song and open it in your own music app.</p>
+              <div class="file" aria-hidden="true">
+                <svg viewBox="0 0 32 40"><path d="M3 3h18l8 8v26H3z" /><path d="M21 3v8h8" /><circle cx="12" cy="29" r="3.5" /><path d="M15.5 29V17l6 2" /></svg>
+                <span>{{MIDI_NAME}}</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="facts" aria-label="Privacy and what it is built with">
+        <div class="wrap facts-grid">
+          <div class="fact" id="privacy">
+            <h2>What's sent and stored</h2>
+            <p class="lead">No account and nothing stored. Messages are read on your computer when Chrome has its built-in model, and a song request sends the band's notes to the cloud.</p>
+            <a class="btn" href="privacy.html">Read the details</a>
+          </div>
+          <div class="fact" id="built">
+            <h2>Built with Firebase</h2>
+            <ul class="products">
+              <li><b>Firebase AI Logic</b> hybrid inference, with Chrome's built-in AI on this computer</li>
+              <li><b>Gemini</b> in the cloud, for songs and when Chrome has no model</li>
+              <li><b>App Check</b> protects the cloud calls</li>
+              <li><b>Remote Config</b> holds the cloud model's name</li>
+              <li><b>Hosting</b> serves the app and this page</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="maker" aria-label="From the maker">
+        <div class="wrap">
+          <blockquote class="placeholder">[PLACEHOLDER: the maker's own words]</blockquote>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-h">
+        <div class="wrap">
+          <div class="stage small" aria-hidden="true">{{STAGE}}</div>
+          <h2 id="cta-h">Your band is ready.</h2>
+          <p class="lead">Open it in Chrome on your computer and press Play.</p>
+          <a class="btn primary big" href="{{APP_URL}}">Try it in Chrome</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap foot-grid">
+        <div class="foot-brand">
+          <a class="wordmark" href="#top">
+            <svg class="mark" viewBox="0 0 40 32" aria-hidden="true">
+              <path d="M6 20 C6 6 34 6 34 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <rect x="2" y="16" width="9" height="14" rx="4.5" class="mark-cup" />
+              <rect x="29" y="16" width="9" height="14" rx="4.5" class="mark-cup" />
+            </svg>
+            Band Chat
+          </a>
+          <p>Text your tiny band what to play, even with no signal.</p>
+          <a class="btn primary" href="{{APP_URL}}">Try it</a>
+        </div>
+        <nav class="foot-col" aria-labelledby="f-product">
+          <h2 id="f-product">Product</h2>
+          <a href="#how">How it works</a>
+          <a href="#test">The test</a>
+          <a href="#features">What you can do</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+        <nav class="foot-col" aria-labelledby="f-dev">
+          <h2 id="f-dev">Developers</h2>
+          <a href="{{REPO_URL}}">Source code</a>
+          <a href="{{MEASURE_URL}}">How we measured it</a>
+          <a href="{{LICENSE_URL}}">Licence (Apache 2.0)</a>
+        </nav>
+        <p class="foot-built">Built with Firebase AI Logic, Chrome's built-in AI and Tone.js.</p>
+        <p class="foot-copy">&copy; 2026 Band Chat</p>
+      </div>
+    </footer>
+
+    <script src="landing.js" defer></script>
+  </body>
+</html>
