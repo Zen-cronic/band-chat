@@ -1,7 +1,9 @@
 import "./ui/styles.css";
 import { Band, editWords, parseMessage, replyFor, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
-import { onDeviceStatus, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
+import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
+import { warmDeviceModel } from "./ai/intent.ts";
+import { featureOn } from "./ai/models.ts";
 import { characterSvg, figureSvg, producerSvg } from "./ui/characters.ts";
 import { BAND, LOOP_BARS } from "./music/seed.ts";
 import { INSTRUMENTS, STEPS_PER_BAR, keyName, type Instrument } from "./music/theory.ts";
@@ -107,6 +109,7 @@ async function togglePlay() {
     playBtn.disabled = false;
     stageStart.disabled = false;
     wake();
+    void warmUp();
   }
   setPlayLabel();
 }
@@ -121,6 +124,31 @@ function setTempo(delta: number) {
 function setMode(mode: JamMode) {
   band.mode = mode;
   for (const [k, b] of Object.entries(modeButtons)) b.setAttribute("aria-pressed", String(k === mode));
+  if (mode === "only_on_device") void warmUp();
+}
+
+// Start Chrome's built-in model after a click (browsers require one), and show the download.
+// While it downloads, replies keep going to the cloud and say so.
+let warmProgress: number | undefined;
+let warming = false;
+async function warmUp() {
+  if (warming || !shouldWarm(deviceStatus) || band.mode === "only_in_cloud") return;
+  if (!(await featureOn("bandchat_warm_device_model"))) return;
+  warming = true;
+  warmProgress = 0;
+  void refreshStatus();
+  try {
+    await warmDeviceModel(band.mode, (p) => {
+      warmProgress = p;
+      statusText.textContent = statusWords(deviceStatus, !navigator.onLine, p);
+    });
+  } catch {
+    statusText.textContent = "This computer's model isn't available here, so replies use the cloud";
+  } finally {
+    warmProgress = undefined;
+    warming = false;
+    await refreshStatus();
+  }
 }
 
 let deviceStatus: OnDeviceStatus = "unsupported";
@@ -131,15 +159,7 @@ async function refreshStatus() {
   const offline = !navigator.onLine;
   statusEl.classList.toggle("local", local);
   statusEl.classList.toggle("offline", offline);
-  statusText.textContent = local
-    ? offline
-      ? "Offline, on this computer"
-      : "On this computer"
-    : deviceStatus === "downloadable" || deviceStatus === "downloading"
-      ? "Model downloading"
-      : offline
-        ? "Offline"
-        : "Using the cloud";
+  statusText.textContent = statusWords(deviceStatus, offline, warmProgress);
   produceBtn.disabled = offline;
   producer.classList.toggle("off", offline);
   produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";

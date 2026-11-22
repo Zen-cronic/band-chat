@@ -9,13 +9,19 @@ export const MODEL_DEFAULTS = {
 } as const;
 type ModelKey = keyof typeof MODEL_DEFAULTS;
 
+// Feature switches, also in Remote Config. The defaults are today's behaviour, so a missing template changes nothing.
+export const FEATURE_DEFAULTS = {
+  bandchat_warm_device_model: true, // start Chrome's built-in model on the first Play
+} as const;
+type FeatureKey = keyof typeof FEATURE_DEFAULTS;
+
 // Never spend the hydrogen free tier (about 20 requests a day per project) from a dev server.
 const DEV_BLOCKED = /hydrogen/i;
 
 let ready: Promise<void> | undefined;
 const remoteConfig = getRemoteConfig(app);
 remoteConfig.settings.minimumFetchIntervalMillis = 60 * 60 * 1000;
-remoteConfig.defaultConfig = { ...MODEL_DEFAULTS };
+remoteConfig.defaultConfig = { ...MODEL_DEFAULTS, ...FEATURE_DEFAULTS };
 
 export function loadModelConfig(): Promise<void> {
   ready ??= Promise.race([
@@ -38,4 +44,13 @@ export async function modelName(key: ModelKey): Promise<string> {
     name = MODEL_DEFAULTS[key];
   }
   return name;
+}
+
+export async function featureOn(key: FeatureKey): Promise<boolean> {
+  await loadModelConfig();
+  try {
+    return getValue(remoteConfig, key).asBoolean();
+  } catch {
+    return FEATURE_DEFAULTS[key];
+  }
 }

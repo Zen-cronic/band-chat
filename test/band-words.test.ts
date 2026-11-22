@@ -22,3 +22,15 @@ test("a name up front picks the member; otherwise the model decides", () => {
   assert.equal(parseMessage("the bass is too busy").target, undefined);
   assert.equal(parseMessage("@gus bouncier").message, "@gus bouncier");
 });
+
+test("the status pill tells the truth about the built-in model", async () => {
+  const { statusWords, shouldWarm } = await import("../src/ai/jam.ts");
+  assert.equal(statusWords("available", false), "On this computer");
+  assert.equal(statusWords("downloadable", false), "Using the cloud for now");
+  assert.equal(statusWords("downloadable", false, 0.42), "Getting this computer's model ready, 42%");
+  assert.equal(statusWords("downloading", false), "Model downloading");
+  assert.equal(statusWords("unavailable", true), "Offline");
+  assert.equal(shouldWarm("available"), false);
+  assert.equal(shouldWarm("downloadable"), true);
+  assert.equal(shouldWarm("unavailable"), false);
+});

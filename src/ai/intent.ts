@@ -39,7 +39,7 @@ async function editModel(mode: JamMode): Promise<{ model: GenerativeModel; cloud
       onDeviceParams: { createOptions: CREATE_OPTIONS, promptOptions: { responseConstraint: editSchema("device") } },
       inCloudParams: {
         model: cloud,
-        generationConfig: { responseMimeType: "application/json", responseJsonSchema: editSchema("cloud"), temperature: 0 },
+        generationConfig: { responseMimeType: "application/json", responseJsonSchema: editSchema("cloud") },
       },
     });
     cache.set(k, model);
@@ -61,4 +61,11 @@ export async function askEdit(message: string, mode: JamMode, onWait?: WaitListe
     model: source === "on_device" ? "Gemini Nano in Chrome" : cloud,
     ms: Math.round(performance.now() - started),
   };
+}
+
+// Starts (and if needed downloads) Chrome's built-in model for this mode. Must run after a user gesture,
+// for example the first Play. Progress is 0 to 1. Does nothing when the mode never uses the device.
+export async function warmDeviceModel(mode: JamMode, onProgress?: (progress: number) => void): Promise<void> {
+  const { model } = await editModel(mode);
+  await model.initializeDeviceModel(onProgress);
 }
