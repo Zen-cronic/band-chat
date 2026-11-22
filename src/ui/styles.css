@@ -2141,3 +2141,103 @@ body.fresh .quick {
     margin-top: 0;
   }
 }
+
+/* Round 2 fix round */
+
+/* The chat is a soft surface the height of the room, with its name inside and a clean top edge */
+@media (min-width: 761px) {
+  .chat {
+    background: var(--surface);
+    border-radius: var(--r-xl);
+    padding: 16px 18px 18px;
+  }
+}
+.chat-head {
+  border-bottom: 2px solid var(--ink);
+  padding: 0 0 10px;
+}
+.chat-head .faces {
+  display: flex;
+}
+.chat-head .faces .avatar {
+  width: 30px;
+  height: 30px;
+}
+.chat-title {
+  font-size: 22px;
+  color: var(--ink);
+}
+.thread {
+  padding-top: 14px;
+}
+/* On first load the example and the band's hellos start at the top, under the chat's name */
+body.fresh .thread > :first-child {
+  margin-top: 0;
+}
+
+/* After Play the room closes the space the start button used */
+.stage-room {
+  transition: height var(--t-screen) var(--ease-out);
+}
+body.started .stage-room {
+  height: clamp(200px, 15vw, 232px);
+}
+@media (max-width: 760px) {
+  body.started .stage-room {
+    height: 190px;
+  }
+}
+
+/* One playhead mark on every row, the same size as the steps */
+.cell.now {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.cell.now.on {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--signal);
+}
+
+/* Three tiers: one filled action per region, outlined secondary, quiet row tools */
+.lane .chip-btn {
+  border: 0;
+  background: var(--bg-2);
+  padding: 4px 10px;
+}
+.lane .chip-btn:hover {
+  background: var(--wall-2);
+}
+.lane .chip-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+.try-btn {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* The subhead carries more of the voice */
+.hero-sub {
+  color: var(--ink);
+  font-size: 21px;
+}
+
+/* The Producer's reels sit in the label's corner, not beside the words */
+.welcome-producer .bubble {
+  padding-right: 14px;
+  padding-top: 18px;
+}
+.welcome-producer .bubble::after {
+  top: 12px;
+  translate: 0 0;
+  transform: scale(0.75);
+  transform-origin: top right;
+}
+
+/* Offline notice in the app's own pill language */
+.offline-bar {
+  margin: 10px 0 0;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  align-self: flex-start;
+}

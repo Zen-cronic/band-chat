@@ -183,7 +183,7 @@ function markStep(text: string) {
 }
 
 const tryPop = h("div", { class: "try-pop", id: "try-pop", hidden: true, role: "dialog", "aria-label": "Try it in 3 messages" }, tryList(() => closeTry()));
-const tryBtn = h("button", { class: "btn dark try-btn", type: "button", "aria-expanded": "false", "aria-controls": "try-pop", onclick: () => (tryPop.hidden ? openTry() : closeTry()) }, "Try it in 3 messages");
+const tryBtn = h("button", { class: "btn try-btn", type: "button", "aria-expanded": "false", "aria-controls": "try-pop", onclick: () => (tryPop.hidden ? openTry() : closeTry()) }, "Try it in 3 messages");
 function openTry() {
   tryPop.hidden = false;
   tryBtn.setAttribute("aria-expanded", "true");
@@ -339,7 +339,7 @@ const stage = h(
 const thread = h("div", { class: "thread", role: "log", "aria-live": "polite" });
 const offlineBar = h("p", { class: "offline-bar", hidden: true });
 const input = h("input", { type: "text", placeholder: "Message the band", "aria-label": "Message", autocomplete: "off" });
-const QUICK = ["@nell lower and softer", "@wren more notes", "everyone: Friday night out", "@producer make it a song"];
+const QUICK = ["@nell lower and softer", "@wren more notes", "everyone: Friday night out"];
 
 function prefill(text: string) {
   input.value = text;
