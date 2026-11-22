@@ -1,0 +1,25 @@
+// The Producer arranges the jam into a whole song. Cloud only: it needs the whole band's
+// parts at once and a longer plan than the on-device model is asked for.
+
+import { getGenerativeModel } from "firebase/ai";
+import { ai } from "./firebase.ts";
+import { modelName } from "./models.ts";
+import { producerPrompt, type ProducerPromptInput } from "./prompts.ts";
+import { ARRANGEMENT_SCHEMA } from "../music/schema.ts";
+
+export interface ProducerAnswer {
+  raw: string;
+  model: string;
+  ms: number;
+}
+
+export async function askProducer(input: ProducerPromptInput): Promise<ProducerAnswer> {
+  const started = performance.now();
+  const name = await modelName("bandchat_producer_model");
+  const model = getGenerativeModel(ai, {
+    model: name,
+    generationConfig: { responseMimeType: "application/json", responseJsonSchema: ARRANGEMENT_SCHEMA, temperature: 0.9 },
+  });
+  const result = await model.generateContent(producerPrompt(input));
+  return { raw: result.response.text(), model: name, ms: Math.round(performance.now() - started) };
+}

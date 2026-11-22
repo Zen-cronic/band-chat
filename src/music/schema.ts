@@ -55,24 +55,28 @@ export interface Arrangement {
 
 type JsonSchema = Record<string, unknown>;
 
-// One schema per instrument, so the pitch range is part of the constraint.
-export function partSchema(instrument: Instrument): JsonSchema {
+// One schema per instrument, so the pitch range is part of the constraint on the device.
+// The cloud refuses integer bounds and long arrays in a schema ("too many states"), so its
+// version leaves them out and the validator enforces them instead.
+export function partSchema(instrument: Instrument, target: "device" | "cloud" = "device"): JsonSchema {
   const spec = SPECS[instrument];
-  const pitch: JsonSchema = { type: "integer", minimum: spec.low, maximum: spec.high };
+  const bounded = target === "device";
+  const int = (minimum: number, maximum: number): JsonSchema =>
+    bounded ? { type: "integer", minimum, maximum } : { type: "integer" };
   return {
     type: "object",
     properties: {
-      reply: { type: "string", maxLength: 90 },
+      reply: bounded ? { type: "string", maxLength: 90 } : { type: "string" },
       instrument: { type: "string", enum: [instrument] },
-      bars: { type: "integer", minimum: 1, maximum: MAX_BARS },
+      bars: int(1, MAX_BARS),
       steps: {
         type: "array",
-        maxItems: 64,
+        ...(bounded ? { maxItems: 64 } : {}),
         items: {
           type: "object",
           properties: {
-            index: { type: "integer", minimum: 0, maximum: MAX_STEPS - 1 },
-            pitch,
+            index: int(0, MAX_STEPS - 1),
+            pitch: int(spec.low, spec.high),
             length: { type: "string", enum: [...LENGTHS] },
             velocity: { type: "string", enum: [...VELOCITIES] },
           },
