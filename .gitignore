@@ -1,0 +1,17 @@
+# Firebase client config is public by design, but App Check debug tokens are secrets
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+*.key
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local run output
+test-results/
+.DS_Store

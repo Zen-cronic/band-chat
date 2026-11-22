@@ -1,0 +1,30 @@
+{
+  "name": "band-chat-web",
+  "private": true,
+  "description": "Text your tiny band what to play. Web prototype.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite --port 5419 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.ts\"",
+    "screens": "node scripts/screens.mjs"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.0",
+    "@fontsource/figtree": "^5.3.0",
+    "@fontsource/martian-mono": "^5.3.0",
+    "firebase": "^13.4.0",
+    "tone": "^15.1.22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "playwright": "^1.65.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}
