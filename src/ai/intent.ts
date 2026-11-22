@@ -6,7 +6,8 @@ import { getGenerativeModel, InferenceMode, type GenerativeModel } from "firebas
 import { ai } from "./firebase.ts";
 import { modelName } from "./models.ts";
 import { editPrompt, editSchema } from "./intent-prompt.ts";
-import type { JamMode } from "./jam.ts";
+import { onDeviceStatus, type JamMode } from "./jam.ts";
+import { cloudQueue, type WaitListener } from "./cloud-queue.ts";
 
 export interface EditAnswer {
   raw: string;
@@ -46,10 +47,13 @@ async function editModel(mode: JamMode): Promise<{ model: GenerativeModel; cloud
   return { model, cloud };
 }
 
-export async function askEdit(message: string, mode: JamMode): Promise<EditAnswer> {
+export async function askEdit(message: string, mode: JamMode, onWait?: WaitListener): Promise<EditAnswer> {
   const started = performance.now();
   const { model, cloud } = await editModel(mode);
-  const result = await model.generateContent(editPrompt(message));
+  // Calls that will go to the cloud wait their turn under the free tier's limit. On-device calls never wait.
+  const goesToCloud = mode === "only_in_cloud" || (mode === "prefer_on_device" && (await onDeviceStatus()) !== "available");
+  const call = () => model.generateContent(editPrompt(message));
+  const result = goesToCloud ? await cloudQueue.run(call, onWait) : await call();
   const source = result.response.inferenceSource === "on_device" ? "on_device" : "in_cloud";
   return {
     raw: result.response.text(),

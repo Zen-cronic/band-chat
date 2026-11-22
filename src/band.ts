@@ -5,6 +5,7 @@ import { askEdit, type EditAnswer } from "./ai/intent.ts";
 import type { JamMode } from "./ai/jam.ts";
 import { readEdit, type EditRequest } from "./ai/intent-prompt.ts";
 import { askProducer } from "./ai/producer.ts";
+import type { WaitListener } from "./ai/cloud-queue.ts";
 import { describeError, plainError } from "./ai/describe-error.ts";
 import { BandEngine } from "./music/engine.ts";
 import { compose, seedFrom } from "./music/compose.ts";
@@ -34,6 +35,7 @@ export interface DirectResult {
 
 export interface ProducerResult {
   check?: ArrangementCheck;
+  cached?: boolean;
   model?: string;
   ms?: number;
   error?: string;
@@ -85,11 +87,11 @@ export class Band {
     return out;
   }
 
-  async direct(text: string, named?: Instrument | "everyone"): Promise<DirectResult> {
+  async direct(text: string, named?: Instrument | "everyone", onWait?: WaitListener): Promise<DirectResult> {
     const result: DirectResult = { message: text, reply: "", changes: [], take: 1 };
     const entry: LogEntry = { at: new Date().toISOString(), message: text, members: [], fixes: [] };
     try {
-      const answer = await askEdit(text, this.mode);
+      const answer = await askEdit(text, this.mode, onWait);
       result.answer = answer;
       const edit = readEdit(answer.raw);
       Object.assign(entry, { source: answer.source, ms: answer.ms, raw: answer.raw, edit });
@@ -123,11 +125,20 @@ export class Band {
     return r.changes;
   }
 
-  async produce(request?: string): Promise<ProducerResult> {
+  // One plan per song: the same parts, tempo and request never ask the cloud twice.
+  private plans = new Map<string, ProducerResult>();
+
+  async produce(request?: string, onWait?: WaitListener): Promise<ProducerResult> {
+    const input = { key: this.key, tempo: this.tempo, loopBars: LOOP_BARS, parts: this.engine.allParts(), request };
+    const cacheKey = JSON.stringify(input);
+    const cached = this.plans.get(cacheKey);
+    if (cached) return { ...cached, cached: true };
     try {
-      const answer = await askProducer({ key: this.key, tempo: this.tempo, loopBars: LOOP_BARS, parts: this.engine.allParts(), request });
+      const answer = await askProducer(input, onWait);
       const check = checkArrangement(answer.raw, { key: this.key, tempo: this.tempo, loopBars: LOOP_BARS });
-      return { check, model: answer.model, ms: answer.ms };
+      const result: ProducerResult = { check, model: answer.model, ms: answer.ms };
+      if (check.arrangement) this.plans.set(cacheKey, result);
+      return result;
     } catch (e) {
       console.warn(describeError(e));
       return { error: plainError(e) };
