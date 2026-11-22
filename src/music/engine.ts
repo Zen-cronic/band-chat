@@ -1,0 +1,256 @@
+// The sound engine. No AI here: bundled FluidR3 samples for bass, keys and melody, and
+// synthesized drums, all driven by one 16th-note clock so every loop stays in time.
+
+import * as Tone from "tone";
+import { INSTRUMENTS, LENGTH_STEPS, STEPS_PER_BAR, VELOCITY_GAIN, noteName, type Instrument } from "./theory.ts";
+import type { Arrangement, Part, Section, Step } from "./schema.ts";
+
+type NoteListener = (instrument: Instrument, step: Step) => void;
+type StepListener = (step: number, songBar: number | null) => void;
+type SongListener = (event: { section: number | null; done: boolean }) => void;
+
+const SAMPLE_NOTES: Record<Exclude<Instrument, "drums">, string[]> = {
+  bass: ["C1", "Eb1", "Gb1", "A1", "C2", "Eb2", "Gb2", "A2", "C3", "Eb3", "Gb3", "A3"],
+  keys: ["C3", "Eb3", "Gb3", "A3", "C4", "Eb4", "Gb4", "A4", "C5", "Eb5", "Gb5", "A5", "C6"],
+  lead: ["C4", "Eb4", "Gb4", "A4", "C5", "Eb5", "Gb5", "A5", "C6", "Eb6", "Gb6", "A6", "C7"],
+};
+
+const ENERGY_GAIN: Record<Section["energy"], number> = { low: 0.72, medium: 0.88, high: 1 };
+
+function sampler(instrument: Exclude<Instrument, "drums">, volume: number): Tone.Sampler {
+  const urls = Object.fromEntries(SAMPLE_NOTES[instrument].map((n) => [n, `${n}.mp3`]));
+  return new Tone.Sampler({ urls, baseUrl: `${import.meta.env.BASE_URL}samples/${instrument}/`, release: 0.6, volume });
+}
+
+class DrumKit {
+  private kick = new Tone.MembraneSynth({
+    pitchDecay: 0.04,
+    octaves: 6,
+    envelope: { attack: 0.001, decay: 0.32, sustain: 0, release: 0.1 },
+    volume: -4,
+  });
+  private snareFilter = new Tone.Filter(1400, "highpass");
+  private snare = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.15, sustain: 0 }, volume: -10 });
+  private snareBody = new Tone.MembraneSynth({ pitchDecay: 0.02, octaves: 2, envelope: { attack: 0.001, decay: 0.1, sustain: 0 }, volume: -14 });
+  private clapFilter = new Tone.Filter(1600, "bandpass");
+  private clap = new Tone.NoiseSynth({ noise: { type: "pink" }, envelope: { attack: 0.002, decay: 0.12, sustain: 0 }, volume: -6 });
+  private hatFilter = new Tone.Filter(7000, "highpass");
+  private hat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.04, sustain: 0 }, volume: -16 });
+  private openHat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.28, sustain: 0 }, volume: -19 });
+
+  constructor(out: Tone.ToneAudioNode) {
+    this.kick.connect(out);
+    this.snare.chain(this.snareFilter, out);
+    this.snareBody.connect(out);
+    this.clap.chain(this.clapFilter, out);
+    this.hat.chain(this.hatFilter, out);
+    this.openHat.connect(this.hatFilter);
+  }
+
+  play(pitch: number, time: number, velocity: number) {
+    switch (pitch) {
+      case 36:
+        this.kick.triggerAttackRelease("C1", "8n", time, velocity);
+        break;
+      case 38:
+        this.snare.triggerAttackRelease("16n", time, velocity);
+        this.snareBody.triggerAttackRelease("G2", "16n", time, velocity);
+        break;
+      case 39:
+        this.clap.triggerAttackRelease("16n", time, velocity);
+        break;
+      case 42:
+        this.hat.triggerAttackRelease("32n", time, velocity);
+        break;
+      case 46:
+        this.openHat.triggerAttackRelease("8n", time, velocity);
+        break;
+    }
+  }
+}
+
+export class BandEngine {
+  private parts: Record<Instrument, Part>;
+  private index: Record<Instrument, Map<number, Step[]>>;
+  private pending = new Map<Instrument, Part>();
+  readonly muted = new Set<Instrument>();
+  private step = 0;
+  private repeatId: number | undefined;
+  private voices?: { drums: DrumKit; bass: Tone.Sampler; keys: Tone.Sampler; lead: Tone.Sampler; bus: Tone.Gain };
+  private song: { arrangement: Arrangement; startStep: number; bounds: number[] } | null = null;
+  private currentSection: number | null = null;
+  private noteListeners: NoteListener[] = [];
+  private stepListeners: StepListener[] = [];
+  private songListeners: SongListener[] = [];
+  loaded = false;
+
+  constructor(parts: Record<Instrument, Part>, tempo: number) {
+    this.parts = { ...parts };
+    this.index = Object.fromEntries(INSTRUMENTS.map((i) => [i, this.indexOf(parts[i])])) as BandEngine["index"];
+    Tone.getTransport().bpm.value = tempo;
+  }
+
+  private indexOf(part: Part): Map<number, Step[]> {
+    const map = new Map<number, Step[]>();
+    for (const s of part.steps) map.set(s.index, [...(map.get(s.index) ?? []), s]);
+    return map;
+  }
+
+  onNote(fn: NoteListener) {
+    this.noteListeners.push(fn);
+  }
+  onStep(fn: StepListener) {
+    this.stepListeners.push(fn);
+  }
+  onSong(fn: SongListener) {
+    this.songListeners.push(fn);
+  }
+
+  private running = false;
+  get playing(): boolean {
+    return this.running;
+  }
+  get tempo(): number {
+    return Math.round(Tone.getTransport().bpm.value);
+  }
+  part(instrument: Instrument): Part {
+    return this.pending.get(instrument) ?? this.parts[instrument];
+  }
+  allParts(): Record<Instrument, Part> {
+    return Object.fromEntries(INSTRUMENTS.map((i) => [i, this.part(i)])) as Record<Instrument, Part>;
+  }
+
+  async load(): Promise<void> {
+    if (this.voices) return;
+    const bus = new Tone.Gain(0.9);
+    const comp = new Tone.Compressor({ threshold: -16, ratio: 3, attack: 0.01, release: 0.2 });
+    const reverb = new Tone.Reverb({ decay: 1.6, wet: 0.16 });
+    bus.chain(comp, Tone.getDestination());
+    reverb.connect(bus);
+    const drums = new DrumKit(bus);
+    const bass = sampler("bass", -3).connect(bus);
+    const keys = sampler("keys", -9).connect(reverb);
+    const lead = sampler("lead", -6).connect(reverb);
+    this.voices = { drums, bass, keys, lead, bus };
+    await Promise.all([Tone.loaded(), reverb.ready]);
+    this.loaded = true;
+  }
+
+  // Swaps a part in on the next downbeat, so a change never lands mid-bar.
+  setPart(instrument: Instrument, part: Part, now = false) {
+    if (now || !this.playing) {
+      this.pending.delete(instrument);
+      this.parts[instrument] = part;
+      this.index[instrument] = this.indexOf(part);
+    } else {
+      this.pending.set(instrument, part);
+    }
+  }
+
+  setTempo(bpm: number) {
+    Tone.getTransport().bpm.rampTo(bpm, 0.2);
+  }
+
+  setMuted(instrument: Instrument, muted: boolean) {
+    if (muted) this.muted.add(instrument);
+    else this.muted.delete(instrument);
+  }
+
+  async start() {
+    await Tone.start();
+    await this.load();
+    if (this.playing) return;
+    this.step = 0;
+    const transport = Tone.getTransport();
+    this.repeatId = transport.scheduleRepeat((time) => this.tick(time), "16n");
+    transport.start("+0.05");
+    this.running = true;
+  }
+
+  stop() {
+    const transport = Tone.getTransport();
+    transport.stop();
+    this.running = false;
+    if (this.repeatId !== undefined) transport.clear(this.repeatId);
+    this.repeatId = undefined;
+    for (const [i, p] of this.pending) this.setPart(i, p, true);
+    this.pending.clear();
+    if (this.song) {
+      this.song = null;
+      this.currentSection = null;
+      this.songListeners.forEach((fn) => fn({ section: null, done: true }));
+    }
+  }
+
+  // Plays the arranged song once from the next downbeat, then goes back to the loop.
+  async playSong(arrangement: Arrangement) {
+    const bounds: number[] = [];
+    let bar = 0;
+    for (const s of arrangement.sections) {
+      bounds.push(bar);
+      bar += s.bars;
+    }
+    bounds.push(bar);
+    await this.start();
+    const next = Math.ceil(this.step / STEPS_PER_BAR) * STEPS_PER_BAR;
+    this.song = { arrangement, startStep: next, bounds };
+  }
+
+  stopSong() {
+    this.song = null;
+    this.currentSection = null;
+    this.songListeners.forEach((fn) => fn({ section: null, done: true }));
+  }
+
+  private tick(time: number) {
+    const v = this.voices;
+    if (!v) return;
+    if (this.step % STEPS_PER_BAR === 0) {
+      for (const [i, p] of this.pending) {
+        this.parts[i] = p;
+        this.index[i] = this.indexOf(p);
+      }
+      this.pending.clear();
+    }
+
+    let active: Set<Instrument> | null = null;
+    let gain = 1;
+    let songBar: number | null = null;
+    if (this.song && this.step >= this.song.startStep) {
+      songBar = Math.floor((this.step - this.song.startStep) / STEPS_PER_BAR);
+      const section = this.song.bounds.findIndex((b, k) => k < this.song!.bounds.length - 1 && songBar! >= b && songBar! < this.song!.bounds[k + 1]);
+      if (section === -1) {
+        this.song = null;
+        this.currentSection = null;
+        Tone.getDraw().schedule(() => this.songListeners.forEach((fn) => fn({ section: null, done: true })), time);
+      } else {
+        const s = this.song.arrangement.sections[section];
+        active = new Set(s.members);
+        gain = ENERGY_GAIN[s.energy];
+        if (section !== this.currentSection) {
+          this.currentSection = section;
+          Tone.getDraw().schedule(() => this.songListeners.forEach((fn) => fn({ section, done: false })), time);
+        }
+      }
+    }
+
+    const sixteenth = Tone.Time("16n").toSeconds();
+    for (const instrument of INSTRUMENTS) {
+      if (this.muted.has(instrument) || (active && !active.has(instrument))) continue;
+      const part = this.parts[instrument];
+      const at = this.step % (part.bars * STEPS_PER_BAR);
+      const notes = this.index[instrument].get(at);
+      if (!notes) continue;
+      (globalThis as { __bandTrace?: unknown[] }).__bandTrace?.push({ instrument, step: this.step, at, time, notes: notes.length });
+      for (const n of notes) {
+        const velocity = VELOCITY_GAIN[n.velocity] * gain;
+        if (instrument === "drums") v.drums.play(n.pitch, time, velocity);
+        else v[instrument].triggerAttackRelease(noteName(n.pitch), LENGTH_STEPS[n.length] * sixteenth * 0.95, time, velocity);
+      }
+      Tone.getDraw().schedule(() => this.noteListeners.forEach((fn) => fn(instrument, notes[0])), time);
+    }
+    const s = this.step;
+    Tone.getDraw().schedule(() => this.stepListeners.forEach((fn) => fn(s, songBar)), time);
+    this.step++;
+  }
+}
