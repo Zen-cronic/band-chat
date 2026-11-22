@@ -1,9 +1,8 @@
 // The Part and Arrangement shapes, and the JSON schemas the models must answer in.
-// The Part shape: instrument, bars (1-2), steps of
-// { index 0-31, pitch in the instrument's range, length, velocity }.
+// The Part shape: instrument, bars 1-2,
+// steps of { index 0-31, pitch in the instrument's range, length, velocity }, with the same enums and ranges.
 
 import {
-  DRUM_PITCHES,
   INSTRUMENTS,
   LENGTHS,
   MAX_BARS,
@@ -33,7 +32,7 @@ export interface PartReply extends Part {
   reply: string;
 }
 
-export const SECTION_NAMES = ["intro", "verse", "chorus", "bridge", "breakdown", "outro"] as const;
+export const SECTION_NAMES = ["intro", "verse", "prechorus", "chorus", "bridge", "breakdown", "drop", "outro"] as const;
 export type SectionName = (typeof SECTION_NAMES)[number];
 export const ENERGIES = ["low", "medium", "high"] as const;
 export type Energy = (typeof ENERGIES)[number];
@@ -41,8 +40,9 @@ export type Energy = (typeof ENERGIES)[number];
 export interface Section {
   name: SectionName;
   bars: number;
-  members: Instrument[];
+  instruments: Instrument[];
   energy: Energy;
+  fill: boolean; // a drum fill into the next section
 }
 
 export interface Arrangement {
@@ -58,10 +58,7 @@ type JsonSchema = Record<string, unknown>;
 // One schema per instrument, so the pitch range is part of the constraint.
 export function partSchema(instrument: Instrument): JsonSchema {
   const spec = SPECS[instrument];
-  const pitch: JsonSchema =
-    instrument === "drums"
-      ? { type: "integer", enum: DRUM_PITCHES }
-      : { type: "integer", minimum: spec.low, maximum: spec.high };
+  const pitch: JsonSchema = { type: "integer", minimum: spec.low, maximum: spec.high };
   return {
     type: "object",
     properties: {
@@ -105,15 +102,16 @@ export const ARRANGEMENT_SCHEMA: JsonSchema = {
         properties: {
           name: { type: "string", enum: [...SECTION_NAMES] },
           bars: { type: "integer", minimum: 1, maximum: 32 },
-          members: {
+          instruments: {
             type: "array",
             minItems: 1,
             maxItems: 4,
             items: { type: "string", enum: [...INSTRUMENTS] },
           },
           energy: { type: "string", enum: [...ENERGIES] },
+          fill: { type: "boolean" },
         },
-        required: ["name", "bars", "members", "energy"],
+        required: ["name", "bars", "instruments", "energy", "fill"],
         additionalProperties: false,
       },
     },

@@ -19,21 +19,32 @@ const SCALE_STEPS: Record<Mode, number[]> = {
   minor: [0, 2, 3, 5, 7, 8, 10],
 };
 
-export const LENGTHS = ["16th", "8th", "quarter", "half", "whole"] as const;
+export const LENGTHS = ["sixteenth", "eighth", "quarter", "half", "whole"] as const;
 export type NoteLength = (typeof LENGTHS)[number];
-export const LENGTH_STEPS: Record<NoteLength, number> = { "16th": 1, "8th": 2, quarter: 4, half: 8, whole: 16 };
+export const LENGTH_STEPS: Record<NoteLength, number> = { sixteenth: 1, eighth: 2, quarter: 4, half: 8, whole: 16 };
 
-export const VELOCITIES = ["soft", "medium", "hard"] as const;
+export const VELOCITIES = ["soft", "medium", "loud"] as const;
 export type Velocity = (typeof VELOCITIES)[number];
-export const VELOCITY_GAIN: Record<Velocity, number> = { soft: 0.45, medium: 0.7, hard: 0.95 };
+export const VELOCITY_GAIN: Record<Velocity, number> = { soft: 0.45, medium: 0.7, loud: 0.95 };
 
-// General MIDI drum numbers the kit can play.
+// General MIDI drum numbers 36-51. Every one maps to a sound in the kit.
 export const DRUM_SOUNDS: Record<number, string> = {
   36: "kick",
+  37: "rim click",
   38: "snare",
   39: "clap",
+  40: "snare (second)",
+  41: "low tom",
   42: "closed hi-hat",
+  43: "low tom (second)",
+  44: "pedal hi-hat",
+  45: "mid tom",
   46: "open hi-hat",
+  47: "mid tom (second)",
+  48: "high tom",
+  49: "crash",
+  50: "high tom (second)",
+  51: "ride",
 };
 export const DRUM_PITCHES = Object.keys(DRUM_SOUNDS).map(Number);
 
@@ -46,10 +57,10 @@ export interface InstrumentSpec {
 }
 
 export const SPECS: Record<Instrument, InstrumentSpec> = {
-  drums: { low: 36, high: 46, maxVoices: 3, minOnsetsPerBar: 2, maxOnsetsPerBar: 16 },
+  drums: { low: 36, high: 51, maxVoices: 4, minOnsetsPerBar: 2, maxOnsetsPerBar: 16 },
   bass: { low: 28, high: 55, maxVoices: 1, minOnsetsPerBar: 1, maxOnsetsPerBar: 12 },
   keys: { low: 48, high: 84, maxVoices: 4, minOnsetsPerBar: 1, maxOnsetsPerBar: 12 },
-  lead: { low: 60, high: 93, maxVoices: 1, minOnsetsPerBar: 1, maxOnsetsPerBar: 12 },
+  lead: { low: 60, high: 96, maxVoices: 1, minOnsetsPerBar: 1, maxOnsetsPerBar: 12 },
 };
 
 export function noteName(midi: number): string {

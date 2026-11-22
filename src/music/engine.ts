@@ -37,6 +37,11 @@ class DrumKit {
   private hatFilter = new Tone.Filter(7000, "highpass");
   private hat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.04, sustain: 0 }, volume: -16 });
   private openHat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.28, sustain: 0 }, volume: -19 });
+  private tom = new Tone.MembraneSynth({ pitchDecay: 0.03, octaves: 2.5, envelope: { attack: 0.001, decay: 0.25, sustain: 0 }, volume: -8 });
+  private rim = new Tone.MembraneSynth({ pitchDecay: 0.005, octaves: 1, envelope: { attack: 0.001, decay: 0.04, sustain: 0 }, volume: -12 });
+  private cymbalFilter = new Tone.Filter(5200, "highpass");
+  private crash = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.002, decay: 1.1, sustain: 0 }, volume: -18 });
+  private ride = new Tone.NoiseSynth({ noise: { type: "pink" }, envelope: { attack: 0.001, decay: 0.35, sustain: 0 }, volume: -20 });
 
   constructor(out: Tone.ToneAudioNode) {
     this.kick.connect(out);
@@ -45,14 +50,24 @@ class DrumKit {
     this.clap.chain(this.clapFilter, out);
     this.hat.chain(this.hatFilter, out);
     this.openHat.connect(this.hatFilter);
+    this.tom.connect(out);
+    this.rim.connect(out);
+    this.crash.chain(this.cymbalFilter, out);
+    this.ride.connect(this.cymbalFilter);
   }
+
+  private static TOMS: Record<number, string> = { 41: "G1", 43: "B1", 45: "D2", 47: "E2", 48: "G2", 50: "B2" };
 
   play(pitch: number, time: number, velocity: number) {
     switch (pitch) {
       case 36:
         this.kick.triggerAttackRelease("C1", "8n", time, velocity);
         break;
+      case 37:
+        this.rim.triggerAttackRelease("A4", "32n", time, velocity);
+        break;
       case 38:
+      case 40:
         this.snare.triggerAttackRelease("16n", time, velocity);
         this.snareBody.triggerAttackRelease("G2", "16n", time, velocity);
         break;
@@ -60,11 +75,20 @@ class DrumKit {
         this.clap.triggerAttackRelease("16n", time, velocity);
         break;
       case 42:
+      case 44:
         this.hat.triggerAttackRelease("32n", time, velocity);
         break;
       case 46:
         this.openHat.triggerAttackRelease("8n", time, velocity);
         break;
+      case 49:
+        this.crash.triggerAttackRelease("2n", time, velocity);
+        break;
+      case 51:
+        this.ride.triggerAttackRelease("8n", time, velocity);
+        break;
+      default:
+        if (DrumKit.TOMS[pitch]) this.tom.triggerAttackRelease(DrumKit.TOMS[pitch], "8n", time, velocity);
     }
   }
 }
@@ -215,6 +239,7 @@ export class BandEngine {
 
     let active: Set<Instrument> | null = null;
     let gain = 1;
+    let fill = false;
     let songBar: number | null = null;
     if (this.song && this.step >= this.song.startStep) {
       songBar = Math.floor((this.step - this.song.startStep) / STEPS_PER_BAR);
@@ -225,8 +250,10 @@ export class BandEngine {
         Tone.getDraw().schedule(() => this.songListeners.forEach((fn) => fn({ section: null, done: true })), time);
       } else {
         const s = this.song.arrangement.sections[section];
-        active = new Set(s.members);
+        active = new Set(s.instruments);
         gain = ENERGY_GAIN[s.energy];
+        // A drum fill over the last beat of a section that asks for one.
+        fill = s.fill && songBar === this.song.bounds[section + 1] - 1 && this.step % STEPS_PER_BAR >= 12;
         if (section !== this.currentSection) {
           this.currentSection = section;
           Tone.getDraw().schedule(() => this.songListeners.forEach((fn) => fn({ section, done: false })), time);
@@ -236,7 +263,13 @@ export class BandEngine {
 
     const sixteenth = Tone.Time("16n").toSeconds();
     for (const instrument of INSTRUMENTS) {
-      if (this.muted.has(instrument) || (active && !active.has(instrument))) continue;
+      if (this.muted.has(instrument)) continue;
+      if (fill && instrument === "drums") {
+        const fillHits = [38, 48, 45, 41];
+        v.drums.play(fillHits[(this.step % STEPS_PER_BAR) - 12], time, 0.85 * gain);
+        continue;
+      }
+      if (active && !active.has(instrument)) continue;
       const part = this.parts[instrument];
       const at = this.step % (part.bars * STEPS_PER_BAR);
       const notes = this.index[instrument].get(at);

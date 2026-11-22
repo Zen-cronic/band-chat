@@ -137,7 +137,7 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
   const notesIn = rawSteps.length;
   let bars = Number.isInteger(data.bars) ? (data.bars as number) : 1;
   if (bars < 1 || bars > MAX_BARS) {
-    bars = Math.min(MAX_BARS, Math.max(1, Math.round(bars) || 1));
+    bars = MAX_BARS;
     note("bars");
   }
   // A 1-bar part with notes in bar 2 really meant 2 bars.
@@ -167,9 +167,9 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
     let pitch = Math.round(s.pitch as number);
     if (instrument === "drums") {
       if (!DRUM_PITCHES.includes(pitch)) {
+        pitch = [...DRUM_PITCHES].sort((a, b) => Math.abs(a - pitch) - Math.abs(b - pitch) || a - b)[0];
         note("kit");
         touched.add(i);
-        return;
       }
     } else {
       if (pitch < spec.low || pitch > spec.high) {
@@ -188,11 +188,11 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
     }
     let length = s.length as NoteLength;
     if (!LENGTHS.includes(length)) {
-      length = "8th";
+      length = "eighth";
       note("format");
     }
     // Shorten a note that runs past the end of the loop.
-    while (index + LENGTH_STEPS[length] > loop && length !== "16th") {
+    while (index + LENGTH_STEPS[length] > loop && length !== "sixteenth") {
       length = LENGTHS[LENGTHS.indexOf(length) - 1];
       touched.add(i);
       note("length");
@@ -219,12 +219,26 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
   for (const s of steps) byIndex.set(s.index, [...(byIndex.get(s.index) ?? []), s]);
   for (const group of byIndex.values()) {
     if (group.length <= spec.maxVoices) continue;
-    const order = ["hard", "medium", "soft"];
-    const drop = [...group].sort((a, b) => order.indexOf(a.velocity) - order.indexOf(b.velocity)).slice(spec.maxVoices);
+    // Bass keeps its lowest note, the melody its highest, keys and drums their lowest four.
+    const keep = [...group].sort((a, b) => (instrument === "lead" ? b.pitch - a.pitch : a.pitch - b.pitch));
+    const drop = keep.slice(spec.maxVoices);
     for (const d of drop) {
       steps.splice(steps.indexOf(d), 1);
       touched.add(d.from);
       note("voices");
+    }
+  }
+
+  // Keys: two notes a minor second or minor ninth apart on a beat, the higher one goes.
+  if (instrument === "keys") {
+    for (const s of [...steps]) {
+      if (s.index % 4 !== 0) continue;
+      const lower = steps.some((o) => o !== s && o.index === s.index && o.pitch < s.pitch && [1, 13].includes(s.pitch - o.pitch));
+      if (lower) {
+        steps.splice(steps.indexOf(s), 1);
+        touched.add(s.from);
+        note("voices");
+      }
     }
   }
 
@@ -287,10 +301,10 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
     grid: (n) => `Dropped ${plural(n, "note")} outside the loop`,
     bars: () => `Set the loop to ${plural(bars, "bar")}`,
     length: (n) => `Shortened ${plural(n, "note")} that ran past the loop`,
-    voices: (n) => `Dropped ${plural(n, "note")} from crowded chords`,
+    voices: (n) => `Dropped ${plural(n, "note")} from crowded or clashing chords`,
     clash: (n) => `Moved ${plural(n, "note")} that rubbed against the band`,
     density: (n) => `Dropped ${plural(n, "note")} so it isn't too busy`,
-    kit: (n) => `Dropped ${plural(n, "hit")} the drum kit can't play`,
+    kit: (n) => `Swapped ${plural(n, "hit")} to the nearest drum in the kit`,
     duplicate: (n) => `Removed ${plural(n, "repeated note")}`,
     format: (n) => `Filled in ${plural(n, "missing detail")}`,
   };
@@ -342,18 +356,19 @@ export function checkArrangement(raw: unknown, jam: { key: Key; tempo: number; l
   let sections: Section[] = [];
   for (const value of data.sections as unknown[]) {
     const s = value as Partial<Section> | null;
-    const members = Array.isArray(s?.members)
-      ? [...new Set(s.members.filter((m): m is Instrument => INSTRUMENTS.includes(m as Instrument)))]
+    const instruments = Array.isArray(s?.instruments)
+      ? [...new Set(s.instruments.filter((m): m is Instrument => INSTRUMENTS.includes(m as Instrument)))]
       : [];
-    if (!s || !SECTION_NAMES.includes(s.name as SectionName) || members.length === 0) {
+    if (!s || !SECTION_NAMES.includes(s.name as SectionName) || instruments.length === 0) {
       dropped++;
       continue;
     }
     sections.push({
       name: s.name as SectionName,
       bars: Number.isFinite(s.bars) ? (s.bars as number) : 4,
-      members,
+      instruments,
       energy: ENERGIES.includes(s.energy as Energy) ? (s.energy as Energy) : "medium",
+      fill: s.fill === true,
     });
   }
   if (dropped) add("format", `Dropped ${plural(dropped, "section")} with no one playing`, dropped);
