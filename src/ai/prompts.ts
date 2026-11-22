@@ -1,4 +1,4 @@
-// Prompt text for the band members (on-device) and the Producer (cloud). Pure functions, no SDK.
+// Prompt text for the Producer (cloud). Pure functions, no SDK.
 // House style for anything the models write on screen: short, plain words, no emoji, no semicolons, no middle dots.
 
 import { keyName, noteName, pitchesInKey, secondsPerBar, SPECS, DRUM_SOUNDS, type Instrument, type Key } from "../music/theory.ts";
@@ -21,51 +21,6 @@ function describe(part: Part): string {
 
 const compact = (part: Part) =>
   JSON.stringify({ bars: part.bars, steps: part.steps.map((s) => [s.index, s.pitch, s.length, s.velocity]) });
-
-export interface JamPromptInput {
-  instrument: Instrument;
-  key: Key;
-  tempo: number;
-  parts: Record<Instrument, Part>;
-  message: string;
-  take?: number; // asks for a different idea when the last answer repeated the part
-}
-
-export function jamPrompt(input: JamPromptInput): string {
-  const { instrument, key, tempo, parts, message, take } = input;
-  const spec = SPECS[instrument];
-  const pitchLine =
-    instrument === "drums"
-      ? `Drum sounds by pitch: ${Object.entries(DRUM_SOUNDS).map(([p, n]) => `${p} ${n}`).join(", ")}.`
-      : `Pitches you may use (MIDI number and note): ${pitchesInKey(instrument, key).map((p) => `${p} ${noteName(p)}`).join(", ")}.`;
-  const others = (Object.keys(parts) as Instrument[])
-    .filter((i) => i !== instrument)
-    .map((i) => `- ${ROLE[i]}: ${describe(parts[i])}`)
-    .join("\n");
-  return [
-    `You play ${ROLE[instrument]} in a four-piece band. A bandmate sent you a message about your part. Rewrite your part so it clearly does what they asked, then reply in one short friendly line.`,
-    ``,
-    `Song: ${keyName(key)}, ${tempo} BPM. A bar has 16 steps (16th notes). Steps 0, 4, 8 and 12 are the beats of bar 1, and 16, 20, 24 and 28 are the beats of bar 2. Your loop can be 1 or 2 bars.`,
-    pitchLine,
-    `Each note has index (its step), pitch, length (sixteenth, eighth, quarter, half or whole) and velocity (soft, medium or loud).`,
-    `Use at most ${spec.maxOnsetsPerBar} note starts a bar${spec.maxVoices > 1 ? ` and at most ${spec.maxVoices} notes on one step` : ", one note at a time"}.`,
-    ``,
-    `The rest of the band:`,
-    others,
-    ``,
-    take
-      ? `Your old part was ${describe(parts[instrument])}. Your last answer copied it note for note, so start from a fresh idea and don't reuse those steps.`
-      : `Your part now, as [index, pitch, length, velocity]: ${compact(parts[instrument])}`,
-    ``,
-    `Message: "${message.replace(/"/g, "'")}"`,
-    ``,
-    `Answer in JSON with your whole new part. In "reply", say what you changed in under 12 words, like a bandmate in a group chat. ${HOUSE_STYLE}`,
-    take ? `Write a clearly different part this time (take ${take}).` : "",
-  ]
-    .filter((l, i, a) => l !== "" || a[i - 1] !== "")
-    .join("\n")
-    .trim();
-}
 
 export interface ProducerPromptInput {
   key: Key;

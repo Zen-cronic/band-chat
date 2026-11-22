@@ -1,27 +1,34 @@
-// The jam loop: a message goes to one member (or everyone), the model proposes a part,
-// the validator decides, and the engine plays what passed.
+// The jam loop: the model on this computer reads a message into an edit request (who, and which way
+// five settings move). Code writes the notes, checks them, and the engine plays what passed.
 
-import { askMember, type JamAnswer, type JamMode } from "./ai/jam.ts";
+import { askEdit, type EditAnswer } from "./ai/intent.ts";
+import type { JamMode } from "./ai/jam.ts";
+import { readEdit, type EditRequest } from "./ai/intent-prompt.ts";
 import { askProducer } from "./ai/producer.ts";
 import { describeError, plainError } from "./ai/describe-error.ts";
 import { BandEngine } from "./music/engine.ts";
-import { checkArrangement, checkPart, type ArrangementCheck, type PartCheck } from "./music/validator.ts";
-import { describeChange, similarity, SAME_PART_THRESHOLD } from "./music/analysis.ts";
+import { compose, seedFrom } from "./music/compose.ts";
+import { checkArrangement, type ArrangementCheck } from "./music/validator.ts";
+import { describeChange } from "./music/analysis.ts";
 import { BAND, LOOP_BARS, SEED_KEY, SEED_PARTS, SEED_TEMPO, type Member } from "./music/seed.ts";
-import type { Instrument, Key } from "./music/theory.ts";
+import { INSTRUMENTS, type Instrument, type Key } from "./music/theory.ts";
 import type { Part } from "./music/schema.ts";
 
-export interface MemberResult {
+export interface PartChange {
   member: Member;
-  message: string;
-  answer?: JamAnswer;
-  check?: PartCheck;
   before: Part;
-  after: Part; // what plays now (the old part when rejected)
-  summary: string[];
-  retried: boolean; // the first answer repeated the part, so we asked once more
-  same: boolean; // still the same part after the second try
-  ms: number; // total model time over both tries
+  after: Part;
+  summary: string[]; // plain words for what changed, measured from the notes
+  fixes: string[]; // anything the checker had to fix (normally empty)
+}
+
+export interface DirectResult {
+  message: string;
+  answer?: EditAnswer;
+  edit?: EditRequest;
+  reply: string;
+  changes: PartChange[];
+  take: number;
   error?: string;
 }
 
@@ -34,45 +41,18 @@ export interface ProducerResult {
 
 export interface LogEntry {
   at: string;
-  instrument: Instrument;
   message: string;
   source?: string;
   ms?: number;
-  status: string;
-  changes: string[];
-  notesIn?: number;
-  notesChanged?: number;
-  retried: boolean;
-  same?: boolean;
-  similarity?: number;
+  edit?: EditRequest;
   raw?: string;
+  members: Instrument[];
+  fixes: string[];
+  error?: string;
 }
 
-export type Target = Instrument | "everyone" | "producer";
-
-const ALIASES: Record<string, Target> = {
-  everyone: "everyone",
-  band: "everyone",
-  all: "everyone",
-  producer: "producer",
-};
-for (const m of BAND) {
-  ALIASES[m.name.toLowerCase()] = m.instrument;
-  ALIASES[m.instrument] = m.instrument;
-  ALIASES[m.role.toLowerCase()] = m.instrument;
-}
-ALIASES.melody = "lead";
-ALIASES.drummer = "drums";
-
-// "@gus more hi-hats", "everyone: Friday night out", "@producer make it a song"
-export function parseMessage(text: string): { target: Target; message: string } {
-  const t = text.trim();
-  const at = /^@(\w+)[\s,:]*(.*)$/s.exec(t);
-  if (at && ALIASES[at[1].toLowerCase()]) return { target: ALIASES[at[1].toLowerCase()], message: at[2].trim() || t };
-  const colon = /^(\w+)\s*:\s*(.+)$/s.exec(t);
-  if (colon && ALIASES[colon[1].toLowerCase()]) return { target: ALIASES[colon[1].toLowerCase()], message: colon[2].trim() };
-  return { target: "everyone", message: t };
-}
+export { parseMessage, editWords, replyFor, type Target } from "./chat-words.ts";
+import { replyFor } from "./chat-words.ts";
 
 export class Band {
   readonly engine: BandEngine;
@@ -90,50 +70,41 @@ export class Band {
     return BAND.find((m) => m.instrument === instrument)!;
   }
 
-  async ask(instrument: Instrument, message: string): Promise<MemberResult> {
-    const member = this.member(instrument);
-    const before = this.engine.part(instrument);
-    const result: MemberResult = { member, message, before, after: before, summary: [], retried: false, same: false, ms: 0 };
-    const entry: LogEntry = { at: new Date().toISOString(), instrument, message, status: "error", changes: [], retried: false };
+  // Code writes the notes. The same edit with a new take gives a new variation, with no model call.
+  apply(edit: EditRequest, members: Instrument[], message: string, take: number): PartChange[] {
+    const out: PartChange[] = [];
+    for (const i of members) {
+      const parts = this.engine.allParts();
+      const others: Partial<Record<Instrument, Part>> = { ...parts };
+      delete others[i];
+      const before = parts[i];
+      const { part, changes } = compose(before, edit, { key: this.key, others, seed: seedFrom(`${message}:${i}`, take) });
+      this.engine.setPart(i, part);
+      out.push({ member: this.member(i), before, after: part, summary: describeChange(before, part), fixes: changes });
+    }
+    return out;
+  }
+
+  async direct(text: string, named?: Instrument | "everyone"): Promise<DirectResult> {
+    const result: DirectResult = { message: text, reply: "", changes: [], take: 1 };
+    const entry: LogEntry = { at: new Date().toISOString(), message: text, members: [], fixes: [] };
     try {
-      for (let take = 1; take <= 2; take++) {
-        const parts = this.engine.allParts();
-        const answer = await askMember({ instrument, key: this.key, tempo: this.tempo, parts, message, take: take > 1 ? take : undefined }, this.mode);
-        const others = { ...parts };
-        delete others[instrument];
-        const check = checkPart(answer.raw, instrument, { key: this.key, others });
-        result.answer = answer;
-        result.check = check;
-        result.ms += answer.ms;
-        // A common failure: two different requests get the same part. If the part didn't really change, ask once more.
-        if (check.part && take === 1 && similarity(check.part, before, "full") >= SAME_PART_THRESHOLD) {
-          result.retried = true;
-          continue;
-        }
-        break;
-      }
-      const check = result.check!;
-      result.same = !!check.part && similarity(check.part, before, "full") >= SAME_PART_THRESHOLD;
-      if (check.part) {
-        result.after = check.part;
-        this.engine.setPart(instrument, check.part);
-      }
-      result.summary = describeChange(before, result.after);
-      Object.assign(entry, {
-        source: result.answer?.source,
-        ms: result.ms,
-        same: result.same,
-        similarity: check.part ? Math.round(similarity(check.part, before) * 100) / 100 : undefined,
-        status: check.status,
-        changes: check.status === "rejected" ? [check.reason ?? ""] : check.changes.map((c) => c.message),
-        notesIn: check.notesIn,
-        notesChanged: check.notesChanged,
-        retried: result.retried,
-        raw: result.answer?.raw,
-      });
+      const answer = await askEdit(text, this.mode);
+      result.answer = answer;
+      const edit = readEdit(answer.raw);
+      Object.assign(entry, { source: answer.source, ms: answer.ms, raw: answer.raw, edit });
+      if (!edit) throw new Error("the answer couldn't be read");
+      // A name at the start of the message decides who plays. Otherwise the model's choice does.
+      edit.member = named ?? edit.member;
+      result.edit = edit;
+      const members = edit.member === "everyone" ? INSTRUMENTS : [edit.member];
+      result.reply = replyFor(edit);
+      result.changes = this.apply(edit, members, text, 1);
+      entry.members = members;
+      entry.fixes = result.changes.flatMap((c) => c.fixes);
     } catch (e) {
       result.error = plainError(e);
-      entry.changes = [JSON.stringify(describeError(e))];
+      entry.error = JSON.stringify(describeError(e));
     }
     this.log.push(entry);
     if (import.meta.env.DEV) {
@@ -141,6 +112,15 @@ export class Band {
       void fetch("/__runlog", { method: "POST", body: JSON.stringify({ ...entry, chrome: ua, mode: this.mode }) }).catch(() => undefined);
     }
     return result;
+  }
+
+  // Another take of the same request: back to the parts from before it, then written again with a new seed.
+  retake(r: DirectResult): PartChange[] {
+    if (!r.edit) return [];
+    for (const c of r.changes) this.engine.setPart(c.member.instrument, c.before);
+    r.take += 1;
+    r.changes = this.apply(r.edit, r.changes.map((c) => c.member.instrument), r.message, r.take);
+    return r.changes;
   }
 
   async produce(request?: string): Promise<ProducerResult> {

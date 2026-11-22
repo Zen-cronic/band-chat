@@ -1,14 +1,8 @@
-// The Part and Arrangement shapes, and the JSON schemas the models must answer in.
-// The Part shape: instrument, bars 1-2,
-// steps of { index 0-31, pitch in the instrument's range, length, velocity }, with the same enums and ranges.
+// The Part and Arrangement shapes, and the JSON schema the Producer answers in.
+// A part: instrument, bars 1-2, steps of { index 0-31, pitch in the instrument's range, length, velocity }.
 
 import {
   INSTRUMENTS,
-  LENGTHS,
-  MAX_BARS,
-  MAX_STEPS,
-  SPECS,
-  VELOCITIES,
   type Instrument,
   type NoteLength,
   type Velocity,
@@ -54,41 +48,6 @@ export interface Arrangement {
 }
 
 type JsonSchema = Record<string, unknown>;
-
-// One schema per instrument, so the pitch range is part of the constraint on the device.
-// The cloud refuses integer bounds and long arrays in a schema ("too many states"), so its
-// version leaves them out and the validator enforces them instead.
-export function partSchema(instrument: Instrument, target: "device" | "cloud" = "device"): JsonSchema {
-  const spec = SPECS[instrument];
-  const bounded = target === "device";
-  const int = (minimum: number, maximum: number): JsonSchema =>
-    bounded ? { type: "integer", minimum, maximum } : { type: "integer" };
-  return {
-    type: "object",
-    properties: {
-      reply: bounded ? { type: "string", maxLength: 90 } : { type: "string" },
-      instrument: { type: "string", enum: [instrument] },
-      bars: int(1, MAX_BARS),
-      steps: {
-        type: "array",
-        ...(bounded ? { maxItems: 64 } : {}),
-        items: {
-          type: "object",
-          properties: {
-            index: int(0, MAX_STEPS - 1),
-            pitch: int(spec.low, spec.high),
-            length: { type: "string", enum: [...LENGTHS] },
-            velocity: { type: "string", enum: [...VELOCITIES] },
-          },
-          required: ["index", "pitch", "length", "velocity"],
-          additionalProperties: false,
-        },
-      },
-    },
-    required: ["reply", "instrument", "bars", "steps"],
-    additionalProperties: false,
-  };
-}
 
 export const ARRANGEMENT_SCHEMA: JsonSchema = {
   type: "object",

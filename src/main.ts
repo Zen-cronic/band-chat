@@ -1,5 +1,6 @@
 import "./ui/styles.css";
-import { Band, parseMessage, type MemberResult, type ProducerResult } from "./band.ts";
+import { Band, editWords, parseMessage, replyFor, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
+import { NO_EDIT, SETTINGS } from "./music/compose.ts";
 import { onDeviceStatus, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
 import { characterSvg } from "./ui/characters.ts";
 import { BAND, LOOP_BARS } from "./music/seed.ts";
@@ -172,8 +173,8 @@ const stage = h(
 // Chat
 
 const thread = h("div", { class: "thread", role: "log", "aria-live": "polite" });
-const input = h("input", { type: "text", placeholder: "Message the band, like @gus more hi-hats", "aria-label": "Message", autocomplete: "off" });
-const QUICK = ["@gus more hi-hats", "@nell walk around more", "@otis like a sunny Saturday market", "@wren simpler, easy to hum", "everyone: Friday night out", "@producer make it a song"];
+const input = h("input", { type: "text", placeholder: "Message the band, like @gus bouncier", "aria-label": "Message", autocomplete: "off" });
+const QUICK = ["@gus bouncier", "@otis like a rainy walk to school", "@nell lower and softer", "@wren more notes, keep it going", "everyone: Friday night out", "@producer make it a song"];
 
 function prefill(text: string) {
   input.value = text;
@@ -196,12 +197,13 @@ function myMessage(text: string) {
   scrollDown();
 }
 
-function typing(instrument: Instrument | "producer"): HTMLElement {
-  const who = instrument === "producer" ? "Producer" : band.member(instrument).name;
+function typing(instrument: Instrument | "producer" | "band"): HTMLElement {
+  const who = instrument === "producer" ? "Producer" : instrument === "band" ? "The band" : band.member(instrument).name;
+  const face = instrument === "producer" ? producerAvatar() : instrument === "band" ? h("div", { class: "faces small" }, ...INSTRUMENTS.map(avatar)) : avatar(instrument);
   const el = h(
     "div",
     { class: "msg" },
-    instrument === "producer" ? producerAvatar() : avatar(instrument),
+    face,
     h("div", { class: "bubble" }, h("div", { class: "who" }, who), h("div", { class: "typing", "aria-label": `${who} is writing` }, h("i"), h("i"), h("i"))),
   );
   thread.append(el);
@@ -218,38 +220,66 @@ function ranLine(source: "on_device" | "in_cloud", model: string, ms: number): H
   return h("div", { class: `ran${source === "on_device" ? " local" : ""}` }, h("span", { class: "led" }), `${where}, ${model}, ${(ms / 1000).toFixed(1)} s`);
 }
 
-function memberReply(r: MemberResult) {
-  const i = r.member.instrument;
-  const bubble = h("div", { class: "bubble" }, h("div", { class: "who" }, r.member.name, h("span", {}, r.member.role)));
-  if (r.error) {
-    bubble.append(h("div", { class: "check rejected" }, `No reply, because ${r.error}. The old part keeps playing.`));
-  } else if (r.check) {
-    const c = r.check;
-    bubble.append(h("div", { class: "reply-text" }, c.status === "rejected" ? "Hmm, let me keep what I had." : c.reply));
-    const card = h("div", { class: "part-card" });
-    if (c.status !== "rejected") {
-      card.append(grid(r.after));
-      if (r.summary.length) card.append(h("div", { class: "tags" }, ...r.summary.map((s) => h("span", { class: "tag" }, s))));
-      let showingNew = true;
-      const swap = h("button", { class: "chip-btn", type: "button" }, "Hear the old part");
-      swap.addEventListener("click", () => {
-        showingNew = !showingNew;
-        engine.setPart(i, showingNew ? r.after : r.before);
-        refreshGrid(i);
-        swap.textContent = showingNew ? "Hear the old part" : "Back to the new part";
-      });
-      card.append(h("div", {}, swap));
-    }
-    if (c.status === "ok") card.append(h("div", { class: "check ok" }, "Checked: in key, in range, in time."));
-    if (c.status === "fixed") card.append(h("div", { class: "check fixed" }, "The checker fixed a few notes:", h("ul", {}, ...c.changes.map((x) => h("li", {}, x.message)))));
-    if (c.status === "rejected") card.append(h("div", { class: "check rejected" }, `The checker kept the old part. ${c.reason ?? ""}`));
-    if (r.same) card.append(h("div", { class: "check ok" }, "This came out almost the same as before. Try asking in other words."));
-    else if (r.retried) card.append(h("div", { class: "ran" }, "The first try repeated the old part, so the band asked again."));
-    if (r.answer) card.append(ranLine(r.answer.source, r.answer.model, r.ms));
-    bubble.append(card);
+// One part card: the new loop, what changed, and the old part one tap away.
+function partCard(c: PartChange): HTMLElement {
+  const i = c.member.instrument;
+  const card = h("div", { class: "part-card" }, h("div", { class: "part-who" }, c.member.name));
+  card.append(grid(c.after));
+  if (c.summary.length) card.append(h("div", { class: "tags" }, ...c.summary.map((s) => h("span", { class: "tag" }, s))));
+  let showingNew = true;
+  const swap = h("button", { class: "chip-btn", type: "button" }, "Hear the old part");
+  swap.addEventListener("click", () => {
+    showingNew = !showingNew;
+    engine.setPart(i, showingNew ? c.after : c.before);
+    refreshGrid(i);
+    swap.textContent = showingNew ? "Hear the old part" : "Back to the new part";
+  });
+  card.append(h("div", {}, swap));
+  if (c.fixes.length) card.append(h("div", { class: "check fixed" }, "The checker fixed a few notes:", h("ul", {}, ...c.fixes.map((x) => h("li", {}, x)))));
+  return card;
+}
+
+function directReply(r: DirectResult) {
+  const one = r.changes.length === 1 ? r.changes[0].member : undefined;
+  const face = one ? avatar(one.instrument) : h("div", { class: "faces small" }, ...INSTRUMENTS.map(avatar));
+  const bubble = h("div", { class: "bubble" }, h("div", { class: "who" }, one ? one.name : "The band", h("span", {}, one ? one.role : "everyone")));
+  const msg = h("div", { class: "msg" }, face, bubble);
+  if (r.error || !r.edit) {
+    bubble.append(h("div", { class: "check rejected" }, `No reply, because ${r.error ?? "the model didn't answer"}. The old part keeps playing.`));
+    thread.append(msg);
+    scrollDown();
+    return;
   }
-  thread.append(h("div", { class: "msg" }, avatar(i), bubble));
-  refreshGrid(i);
+  const edit = r.edit;
+  bubble.append(h("div", { class: "reply-text" }, r.reply));
+  // What the model heard, as chips. Tapping one takes that change back out; code rewrites the notes.
+  const heard = h("div", { class: "heard" });
+  const cards = h("div", { class: "cards" });
+  const replyEl = bubble.querySelector(".reply-text")!;
+  const render = () => {
+    replyEl.textContent = replyFor(edit);
+    const words = editWords(edit);
+    heard.replaceChildren(
+      h("span", { class: "heard-label" }, words.length ? "Heard" : "Heard no change"),
+      ...SETTINGS.filter((s) => edit[s] !== 0).map((s) => {
+        const word = editWords({ ...NO_EDIT, member: edit.member, reply: "", [s]: edit[s] })[0];
+        return h("button", { class: "heard-chip", type: "button", title: "Take this change out", onclick: () => undo(s) }, word, h("span", { "aria-hidden": "true" }, " x"));
+      }),
+      ...(edit.mood !== "unchanged" ? [h("span", { class: "heard-chip mood" }, `Mood: ${edit.mood}`)] : []),
+    );
+    cards.replaceChildren(...r.changes.map(partCard));
+    for (const c of r.changes) refreshGrid(c.member.instrument);
+  };
+  const undo = (s: (typeof SETTINGS)[number]) => {
+    edit[s] = 0;
+    r.take -= 1; // keep the same take, only the settings change
+    band.retake(r);
+    render();
+  };
+  const again = h("button", { class: "chip-btn", type: "button", onclick: () => { band.retake(r); render(); } }, "Another take");
+  render();
+  bubble.append(heard, cards, h("div", { class: "row" }, again), r.answer ? ranLine(r.answer.source, r.answer.model, r.answer.ms) : "");
+  thread.append(msg);
   scrollDown();
 }
 
@@ -329,13 +359,10 @@ async function send(text: string) {
       producerReply(r);
       return;
     }
-    const targets: Instrument[] = target === "everyone" ? INSTRUMENTS : [target];
-    for (const i of targets) {
-      const wait = typing(i);
-      const r = await band.ask(i, message);
-      wait.remove();
-      memberReply(r);
-    }
+    const wait = typing(target === "everyone" || !target ? "band" : target);
+    const r = await band.direct(message, target);
+    wait.remove();
+    directReply(r);
     if (!engine.playing && !hintedPlay) {
       hintedPlay = true;
       system("Press Play to hear it.");

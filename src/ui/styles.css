@@ -861,3 +861,57 @@ button {
     animation: none;
   }
 }
+
+/* What the model heard */
+.heard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.heard-label {
+  font: 600 12px/1 var(--mono);
+  color: var(--muted);
+  margin-right: 2px;
+}
+.heard-chip {
+  font: 700 13px/1 var(--body);
+  padding: 7px 10px;
+  border-radius: var(--r-pill);
+  border: 2px solid var(--ink);
+  background: var(--signal);
+  color: var(--ink);
+  cursor: pointer;
+}
+.heard-chip span {
+  opacity: 0.7;
+}
+.heard-chip.mood {
+  background: var(--surface);
+  cursor: default;
+}
+.heard-chip:not(.mood):hover {
+  background: var(--surface);
+}
+.cards {
+  display: grid;
+  gap: 8px;
+}
+.part-who {
+  font: 700 14px/1 var(--display);
+  margin-bottom: 6px;
+}
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.faces.small {
+  display: flex;
+}
+.faces.small .avatar {
+  width: 26px;
+  height: 26px;
+  margin-right: -8px;
+}
