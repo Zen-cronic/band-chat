@@ -34,3 +34,11 @@ test("the status pill tells the truth about the built-in model", async () => {
   assert.equal(shouldWarm("downloadable"), true);
   assert.equal(shouldWarm("unavailable"), false);
 });
+
+test("Remote Config model names are checked before use", async () => {
+  const { safeModelName } = await import("../src/ai/model-names.ts");
+  assert.equal(safeModelName("gemini-3.5-flash-lite", "x"), "gemini-3.5-flash-lite");
+  assert.equal(safeModelName("gemini-4-hydrogen", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite");
+  assert.equal(safeModelName("gpt-5", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite");
+  assert.equal(safeModelName("", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite");
+});

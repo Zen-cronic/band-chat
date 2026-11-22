@@ -1,5 +1,6 @@
 import { fetchAndActivate, getRemoteConfig, getValue } from "firebase/remote-config";
 import { app } from "./firebase.ts";
+import { safeModelName } from "./model-names.ts";
 
 // Model names live in Remote Config so they can be switched without a release.
 // The defaults below are used until (or unless) the project's template sets these keys.
@@ -12,11 +13,10 @@ type ModelKey = keyof typeof MODEL_DEFAULTS;
 // Feature switches, also in Remote Config. The defaults are today's behaviour, so a missing template changes nothing.
 export const FEATURE_DEFAULTS = {
   bandchat_warm_device_model: true, // start Chrome's built-in model on the first Play
+  bandchat_traces: true, // a Performance Monitoring trace per reply
 } as const;
 type FeatureKey = keyof typeof FEATURE_DEFAULTS;
 
-// Never spend the hydrogen free tier (about 20 requests a day per project) from a dev server.
-const DEV_BLOCKED = /hydrogen/i;
 
 let ready: Promise<void> | undefined;
 const remoteConfig = getRemoteConfig(app);
@@ -39,11 +39,7 @@ export async function modelName(key: ModelKey): Promise<string> {
   } catch {
     // keep the default
   }
-  if (import.meta.env.DEV && DEV_BLOCKED.test(name)) {
-    console.warn(`${key}=${name} is blocked on the dev server; using ${MODEL_DEFAULTS[key]}`);
-    name = MODEL_DEFAULTS[key];
-  }
-  return name;
+  return safeModelName(name, MODEL_DEFAULTS[key]);
 }
 
 export async function featureOn(key: FeatureKey): Promise<boolean> {
@@ -54,3 +50,4 @@ export async function featureOn(key: FeatureKey): Promise<boolean> {
     return FEATURE_DEFAULTS[key];
   }
 }
+
