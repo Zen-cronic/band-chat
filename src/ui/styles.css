@@ -1678,3 +1678,119 @@ button {
     flex-wrap: wrap;
   }
 }
+
+/* Revision round: more room and type, less frame, pink kept for the band and the main action */
+
+/* Bigger, calmer headline with room around it */
+.hero-line {
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 0.98;
+  margin: 10px 0 8px;
+}
+
+/* The room is a fixed-height scene: no stretched empty wall above the band. Plain wall, one rail line. */
+.stage-room {
+  flex: none;
+  height: clamp(270px, 23vw, 330px);
+  max-height: none;
+  background:
+    linear-gradient(to bottom, transparent 70%, var(--floor) 70%),
+    linear-gradient(to bottom, transparent 46%, var(--wall-2) 46%, var(--wall-2) calc(46% + 3px), transparent calc(46% + 3px)),
+    var(--wall);
+}
+.room-card {
+  flex: none;
+}
+
+/* Tempo and key read as part of the app, not a console */
+.meta {
+  font: 700 14px/1 var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Mixer row buttons step back so the loops lead */
+.lane .chip-btn {
+  border-width: 1.5px;
+  background: transparent;
+  font-size: 12px;
+  padding: 3px 9px;
+}
+
+/* Where a reply ran: plain text with a small mark, not a loud pill */
+.ran,
+.ran.local {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ink-2);
+}
+.ran b {
+  color: var(--ink);
+}
+.ran.local .i-where {
+  color: var(--ink);
+  background: var(--signal);
+  border-radius: 4px;
+  padding: 1px 2px;
+  box-sizing: content-box;
+}
+
+/* One chip style. Mood is the same chip on white. */
+.heard-chip.mood {
+  border-style: solid;
+}
+
+/* A loop inside a reply sits on a tint, without a second frame */
+.part-card {
+  border: 0;
+  background: var(--bg);
+}
+
+/* Chat: messages sit on the composer, the top fades under the header, and the idea rail fades at the edge */
+.thread > :first-child {
+  margin-top: auto;
+}
+.thread {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22px);
+}
+.quick {
+  mask-image: linear-gradient(to right, #000 85%, transparent);
+}
+body.fresh .quick {
+  display: none;
+}
+.msg.welcome .reply-text {
+  margin-bottom: 8px;
+}
+.chip-btn.suggest {
+  background: var(--surface);
+}
+
+/* Footer on the room's own ground */
+.foot {
+  background: var(--bg-2);
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+}
+.foot a,
+.foot-mark .logo {
+  color: var(--ink);
+}
+.foot a:hover {
+  color: var(--signal-deep);
+}
+.foot-cols h3,
+.foot-base {
+  color: var(--ink-2);
+}
+.foot-base {
+  border-top-color: var(--line);
+}
+.stage-room {
+  height: clamp(210px, 19vw, 280px);
+}
+.song-card .check {
+  border: 0;
+  background: none;
+  padding: 0;
+}

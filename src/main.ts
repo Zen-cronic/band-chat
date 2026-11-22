@@ -238,7 +238,7 @@ const header = h(
 const figures = new Map<Instrument, HTMLElement>();
 const stageStart = h(
   "button",
-  { class: "btn primary stage-start", type: "button", onclick: () => togglePlay() },
+  { class: "btn stage-start", type: "button", onclick: () => togglePlay() },
   icon.play(),
   h("span", {}, "Press Play to hear the band"),
 );
@@ -326,7 +326,7 @@ const stage = h(
 
 const thread = h("div", { class: "thread", role: "log", "aria-live": "polite" });
 const offlineBar = h("p", { class: "offline-bar", hidden: true });
-const input = h("input", { type: "text", placeholder: "Message the band, like @gus bouncier", "aria-label": "Message", autocomplete: "off" });
+const input = h("input", { type: "text", placeholder: "Message the band", "aria-label": "Message", autocomplete: "off" });
 const QUICK = ["@gus bouncier", "@otis like a rainy walk to school", "@nell lower and softer", "@wren more notes, keep it going", "everyone: Friday night out", "@producer make it a song"];
 
 function prefill(text: string) {
@@ -562,6 +562,8 @@ async function send(text: string) {
   busy = true;
   input.value = "";
   markStep(t);
+  document.body.classList.remove("fresh");
+  thread.querySelectorAll(".msg.welcome").forEach((el) => el.remove());
   myMessage(t);
   const { target, message } = parseMessage(t);
   try {
@@ -660,8 +662,25 @@ document.getElementById("root")!.append(header, h("main", { class: "app", id: "t
 for (const i of INSTRUMENTS) setFace(i, "sleep");
 setPlayLabel();
 setTempo(0);
-system(`${BAND.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")} are jamming in ${keyName(band.key)}. Message one of them to change their part, or start here:`);
-thread.append(h("div", { class: "try-card" }, h("p", { class: "try-title" }, "Try it in 3 messages"), tryList()));
+system(`${BAND.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")} are jamming in ${keyName(band.key)}.`);
+// The band says hello in the chat, each with one message to try. They go away after your first message.
+const WELCOME: [Instrument | "producer", string, string][] = [
+  ["drums", "Tell me how the beat should feel and I'll change it from the next bar.", "@gus bouncier"],
+  ["keys", "Give me a place or a feeling and I'll find the chords.", "@otis like a rainy walk to school"],
+  ["producer", "When you like the loop, I'll turn it into a whole song.", "@producer make it a song"],
+];
+for (const [who, line, msg] of WELCOME) {
+  const name = who === "producer" ? "Producer" : band.member(who).name;
+  thread.append(
+    h(
+      "div",
+      { class: "msg welcome" },
+      who === "producer" ? producerAvatar() : avatar(who),
+      h("div", { class: "bubble" }, h("div", { class: "who" }, name), h("div", { class: "reply-text" }, line), h("div", { class: "row" }, h("button", { class: "chip-btn suggest", type: "button", onclick: () => void send(msg) }, msg.replace("@producer make it a song", "Make it a song")))),
+    ),
+  );
+}
+document.body.classList.add("fresh");
 void refreshStatus();
 window.addEventListener("online", () => void refreshStatus());
 window.addEventListener("offline", () => void refreshStatus());

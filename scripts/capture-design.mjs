@@ -21,6 +21,11 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   if (w === 390) await p.screenshot({ path: `${out}/${w}-1-first-load-full.png`, fullPage: true });
   await p.getByRole("button", { name: "Play", exact: true }).click();
   await p.waitForTimeout(600);
+  // A real send removes the welcome messages. The fixture doesn't send, so do the same here.
+  await p.evaluate(() => {
+    document.body.classList.remove("fresh");
+    document.querySelectorAll(".msg.welcome").forEach((el) => el.remove());
+  });
   await p.evaluate(() => window.bandDev.reply("@gus bouncier", "drums", { density: 1, swing: 1, mood: "happy" }, "on_device", 1480));
   await p.waitForTimeout(900);
   await p.screenshot({ path: `${out}/${w}-2-member-reply.png` });
