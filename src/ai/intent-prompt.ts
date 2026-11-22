@@ -53,6 +53,8 @@ export function editPrompt(message: string): string {
     `reply: one short, friendly line from that band member saying what they'll change, in under 12 words. No emoji, no semicolons.`,
     ``,
     `Message: "${message.replace(/"/g, "'")}"`,
+    ``,
+    `Leave a setting at 0 unless the message asks for it.`,
   ].join("\n");
 }
 

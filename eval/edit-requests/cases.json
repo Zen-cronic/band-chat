@@ -1,0 +1,698 @@
+{
+  "version": 1,
+  "writtenBy": "independent case-author agent (claude-opus-5-5)",
+  "writtenAt": "2026-11-22T05:17:55Z",
+  "cases": [
+    {
+      "id": "plain-01",
+      "group": "plain",
+      "message": "@gus can you hit a bit harder",
+      "member": "drums",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "same",
+        "brightness": "up"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-02",
+      "group": "plain",
+      "message": "Nell, move the bass up an octave maybe?",
+      "member": "bass",
+      "expect": {
+        "density": "same",
+        "register": "up",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-03",
+      "group": "plain",
+      "message": "drums are way too much rn, can u chill out a bit",
+      "member": "drums",
+      "expect": {
+        "density": "down",
+        "register": "any",
+        "swing": "any",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-04",
+      "group": "plain",
+      "message": "otis make those chords sparkle, take them up top",
+      "member": "keys",
+      "expect": {
+        "density": "any",
+        "register": "up",
+        "swing": "same",
+        "brightness": "up"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-05",
+      "group": "plain",
+      "message": "the drummer should lay off the cymbals a bit",
+      "member": "drums",
+      "expect": {
+        "density": "any",
+        "register": "down",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-06",
+      "group": "plain",
+      "message": "wren the tune needs to go higher",
+      "member": "lead",
+      "expect": {
+        "density": "same",
+        "register": "up",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-07",
+      "group": "plain",
+      "message": "bass line's kinda stiff, give it some groove",
+      "member": "bass",
+      "expect": {
+        "density": "any",
+        "register": "same",
+        "swing": "up",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-08",
+      "group": "plain",
+      "message": "Gus, keep it dead straight, no shuffle",
+      "member": "drums",
+      "expect": {
+        "density": "any",
+        "register": "same",
+        "swing": "down",
+        "brightness": "same"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-09",
+      "group": "plain",
+      "message": "keys quieter pls",
+      "member": "keys",
+      "expect": {
+        "density": "any",
+        "register": "same",
+        "swing": "same",
+        "brightness": "down"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-10",
+      "group": "plain",
+      "message": "@wren dont leave so much empty space between phrases, keep it going",
+      "member": "lead",
+      "expect": {
+        "density": "up",
+        "register": "same",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-11",
+      "group": "plain",
+      "message": "Nell go deeper, like really low and rumbly",
+      "member": "bass",
+      "expect": {
+        "density": "same",
+        "register": "down",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-12",
+      "group": "plain",
+      "message": "otis just hold each chord and let it ring out, don't keep re-hitting",
+      "member": "keys",
+      "expect": {
+        "density": "down",
+        "register": "same",
+        "swing": "any",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-13",
+      "group": "plain",
+      "message": "drums, louder",
+      "member": "drums",
+      "expect": {
+        "density": "same",
+        "register": "same",
+        "swing": "same",
+        "brightness": "up"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-14",
+      "group": "plain",
+      "message": "wren play it softer and gentler",
+      "member": "lead",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "same",
+        "brightness": "down"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-15",
+      "group": "plain",
+      "message": "can the bass get a bit more punch",
+      "member": "bass",
+      "expect": {
+        "density": "same",
+        "register": "any",
+        "swing": "same",
+        "brightness": "up"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-16",
+      "group": "plain",
+      "message": "@otis add some little fills between the chords, keep it moving",
+      "member": "keys",
+      "expect": {
+        "density": "up",
+        "register": "any",
+        "swing": "any",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-17",
+      "group": "plain",
+      "message": "gus more ride and hats, less tom stuff",
+      "member": "drums",
+      "expect": {
+        "density": "any",
+        "register": "up",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-18",
+      "group": "plain",
+      "message": "the melody should sit lower, under the chords",
+      "member": "lead",
+      "expect": {
+        "density": "same",
+        "register": "down",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-19",
+      "group": "plain",
+      "message": "Nell keep the bass right on the beat, stop pushing it around",
+      "member": "bass",
+      "expect": {
+        "density": "any",
+        "register": "same",
+        "swing": "down",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "plain-20",
+      "group": "plain",
+      "message": "wren can the melody have more of a shuffle feel, kinda lazy and off the beat",
+      "member": "lead",
+      "expect": {
+        "density": "same",
+        "register": "same",
+        "swing": "up",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "scene-01",
+      "group": "scene",
+      "message": "@gus play it like it's 5pm friday and the whole office is heading out",
+      "member": "drums",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "up"
+      },
+      "mood": [
+        "happy"
+      ]
+    },
+    {
+      "id": "scene-02",
+      "group": "scene",
+      "message": "nell give me a bassline for reading in a quiet cafe on a sunday",
+      "member": "bass",
+      "expect": {
+        "density": "down",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "calm",
+        "dreamy"
+      ]
+    },
+    {
+      "id": "scene-03",
+      "group": "scene",
+      "message": "otis chords like you just walked out of a job interview that went really well",
+      "member": "keys",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "up"
+      },
+      "mood": [
+        "happy"
+      ]
+    },
+    {
+      "id": "scene-04",
+      "group": "scene",
+      "message": "Wren, melody for lying on a rooftop looking at stars after a night out",
+      "member": "lead",
+      "expect": {
+        "density": "down",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "dreamy",
+        "calm"
+      ]
+    },
+    {
+      "id": "scene-05",
+      "group": "scene",
+      "message": "drums, it's an hour before the group project is due and nobody's started",
+      "member": "drums",
+      "expect": {
+        "density": "up",
+        "register": "any",
+        "swing": "any",
+        "brightness": "any"
+      },
+      "mood": [
+        "tense"
+      ]
+    },
+    {
+      "id": "scene-06",
+      "group": "scene",
+      "message": "@nell play it like getting ready to go out with friends on saturday",
+      "member": "bass",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "up"
+      },
+      "mood": [
+        "happy"
+      ]
+    },
+    {
+      "id": "scene-07",
+      "group": "scene",
+      "message": "keys, this is the last class of the day and the clock isn't moving",
+      "member": "keys",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "sad",
+        "calm",
+        "tense"
+      ]
+    },
+    {
+      "id": "scene-08",
+      "group": "scene",
+      "message": "wren the melody for a road trip with the windows down",
+      "member": "lead",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "up"
+      },
+      "mood": [
+        "happy"
+      ]
+    },
+    {
+      "id": "scene-09",
+      "group": "scene",
+      "message": "gus play it like a lazy sunday doing laundry",
+      "member": "drums",
+      "expect": {
+        "density": "down",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "calm"
+      ]
+    },
+    {
+      "id": "scene-10",
+      "group": "scene",
+      "message": "@nell my friend just cancelled plans on me last minute, play it like that",
+      "member": "bass",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "sad"
+      ]
+    },
+    {
+      "id": "scene-11",
+      "group": "scene",
+      "message": "otis it's the first snow of the year and i'm walking to class",
+      "member": "keys",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "dreamy",
+        "calm",
+        "happy"
+      ]
+    },
+    {
+      "id": "scene-12",
+      "group": "scene",
+      "message": "wren play the tune like you just got dumped over text",
+      "member": "lead",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "sad"
+      ]
+    },
+    {
+      "id": "scene-13",
+      "group": "scene",
+      "message": "Gus, dancing in the kitchen with my roommates while we make dinner",
+      "member": "drums",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "up"
+      },
+      "mood": [
+        "happy"
+      ]
+    },
+    {
+      "id": "scene-14",
+      "group": "scene",
+      "message": "nell play it like you just won the office trivia night",
+      "member": "bass",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "up"
+      },
+      "mood": [
+        "happy"
+      ]
+    },
+    {
+      "id": "scene-15",
+      "group": "scene",
+      "message": "wren tune for being half asleep in a 9am lecture",
+      "member": "lead",
+      "expect": {
+        "density": "down",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "calm",
+        "dreamy",
+        "sad"
+      ]
+    },
+    {
+      "id": "indirect-01",
+      "group": "indirect",
+      "message": "@gus not so loud, the neighbours",
+      "member": "drums",
+      "expect": {
+        "density": "any",
+        "register": "same",
+        "swing": "same",
+        "brightness": "down"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-02",
+      "group": "indirect",
+      "message": "nell less notes but more punch",
+      "member": "bass",
+      "expect": {
+        "density": "down",
+        "register": "same",
+        "swing": "same",
+        "brightness": "up"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-03",
+      "group": "indirect",
+      "message": "the bass is kinda drowning out the melody",
+      "member": "bass",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-04",
+      "group": "indirect",
+      "message": "keys sound muddy, everything's stuck down at the bottom",
+      "member": "keys",
+      "expect": {
+        "density": "any",
+        "register": "up",
+        "swing": "same",
+        "brightness": "up"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-05",
+      "group": "indirect",
+      "message": "wren the melody's tripping over itself, way too many notes",
+      "member": "lead",
+      "expect": {
+        "density": "down",
+        "register": "same",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-06",
+      "group": "indirect",
+      "message": "gus the beat's not stiff enough lol, it's swinging all over the place",
+      "member": "drums",
+      "expect": {
+        "density": "same",
+        "register": "same",
+        "swing": "down",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-07",
+      "group": "indirect",
+      "message": "otis higher but quieter",
+      "member": "keys",
+      "expect": {
+        "density": "same",
+        "register": "up",
+        "swing": "same",
+        "brightness": "down"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-08",
+      "group": "indirect",
+      "message": "drums are too thin, it's all hihat and no kick",
+      "member": "drums",
+      "expect": {
+        "density": "any",
+        "register": "down",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-09",
+      "group": "indirect",
+      "message": "nell make it more like the drums, tight and on the grid",
+      "member": "bass",
+      "expect": {
+        "density": "any",
+        "register": "same",
+        "swing": "down",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "indirect-10",
+      "group": "indirect",
+      "message": "the melody's sleepier than the chords, wake it up a bit",
+      "member": "lead",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "up"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "band-01",
+      "group": "band",
+      "message": "everyone bring it down a notch, it's getting loud",
+      "member": "everyone",
+      "expect": {
+        "density": "any",
+        "register": "same",
+        "swing": "same",
+        "brightness": "down"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "band-02",
+      "group": "band",
+      "message": "ok whole band, more energy!!",
+      "member": "everyone",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "up"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "band-03",
+      "group": "band",
+      "message": "y'all this is too happy for my mood today, can it be a bit more moody",
+      "member": "everyone",
+      "expect": {
+        "density": "any",
+        "register": "any",
+        "swing": "any",
+        "brightness": "down"
+      },
+      "mood": [
+        "sad",
+        "tense"
+      ]
+    },
+    {
+      "id": "band-04",
+      "group": "band",
+      "message": "let's give it more swing, everybody loosen up",
+      "member": "everyone",
+      "expect": {
+        "density": "any",
+        "register": "same",
+        "swing": "up",
+        "brightness": "any"
+      },
+      "mood": "any"
+    },
+    {
+      "id": "band-05",
+      "group": "band",
+      "message": "too many things going on at once, can everyone leave more room",
+      "member": "everyone",
+      "expect": {
+        "density": "down",
+        "register": "same",
+        "swing": "same",
+        "brightness": "any"
+      },
+      "mood": "any"
+    }
+  ]
+}

@@ -18,14 +18,19 @@ async function save(name: string, body: unknown) {
   await fetch(`/__evalsave?name=${encodeURIComponent(name)}`, { method: "POST", body: JSON.stringify(body, null, 1) });
 }
 
-async function run(mode: JamMode, label: string) {
-  const cases = await loadCases();
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+// ids: only these cases (a rerun of calls that failed for a harness reason); gapMs: wait between calls,
+// because the free cloud tier allows 15 requests a minute.
+async function run(mode: JamMode, label: string, ids?: string[], gapMs = 0) {
+  const cases = (await loadCases()).filter((c) => !ids || ids.includes(c.id));
   const chrome = /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1];
   const status = await onDeviceStatus();
   const startedAt = new Date().toISOString();
   log(`Run ${label}: ${cases.length} cases, mode ${mode}, Chrome ${chrome}, built-in model ${status}`);
   const runs: CaseRun[] = [];
   for (const c of cases) {
+    if (gapMs && c !== cases[0]) await sleep(gapMs);
     try {
       const a = await askEdit(c.message, mode);
       runs.push({ id: c.id, raw: a.raw, source: a.source, model: a.model, ms: a.ms });

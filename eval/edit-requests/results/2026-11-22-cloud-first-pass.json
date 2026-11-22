@@ -1,0 +1,863 @@
+{
+ "label": "2026-11-22-cloud-first-pass",
+ "mode": "only_in_cloud",
+ "chrome": "158",
+ "onDevice": "available",
+ "startedAt": "2026-11-22T05:19:50.395Z",
+ "finishedAt": "2026-11-22T05:20:32.335Z",
+ "runs": [
+  {
+   "id": "plain-01",
+   "raw": "{\n  \"member\": \"drums\",\n  \"density\": 0,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": 2,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I will hit the kit harder now.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 9335
+  },
+  {
+   "id": "plain-02",
+   "raw": "{\n  \"member\": \"bass\",\n  \"density\": 0,\n  \"register\": 2,\n  \"swing\": 0,\n  \"brightness\": 0,\n  \"mood\": \"unchanged\",\n  \"reply\": \"Sure thing, I am taking the bass line higher now.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 1554
+  },
+  {
+   "id": "plain-03",
+   "raw": "{\n  \"member\": \"drums\",\n  \"density\": -2,\n  \"register\": -1,\n  \"swing\": 0,\n  \"brightness\": -2,\n  \"mood\": \"calm\",\n  \"reply\": \"Got it, I will quiet down and keep it simple.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 3283
+  },
+  {
+   "id": "plain-04",
+   "raw": "{\n  \"member\": \"keys\",\n  \"density\": 0,\n  \"register\": 2,\n  \"swing\": 0,\n  \"brightness\": 1,\n  \"mood\": \"dreamy\",\n  \"reply\": \"I am sending these chords way up high.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 935
+  },
+  {
+   "id": "plain-05",
+   "raw": "{\n  \"member\": \"drums\",\n  \"density\": -1,\n  \"register\": -1,\n  \"swing\": 0,\n  \"brightness\": -1,\n  \"mood\": \"unchanged\",\n  \"reply\": \"Got it, I will ease up on the cymbals.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 847
+  },
+  {
+   "id": "plain-06",
+   "raw": "{\n  \"member\": \"lead\",\n  \"density\": 0,\n  \"register\": 2,\n  \"swing\": 0,\n  \"brightness\": 0,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I am taking my melody way up high now.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 11405
+  },
+  {
+   "id": "plain-07",
+   "raw": "{\n  \"member\": \"bass\",\n  \"density\": 0,\n  \"register\": 0,\n  \"swing\": 2,\n  \"brightness\": 0,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I will add more groove to the bass line.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 841
+  },
+  {
+   "id": "plain-08",
+   "raw": "{\n  \"member\": \"drums\",\n  \"density\": 0,\n  \"register\": 0,\n  \"swing\": -2,\n  \"brightness\": 0,\n  \"mood\": \"unchanged\",\n  \"reply\": \"Got it, locking in a dead straight beat right now.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 975
+  },
+  {
+   "id": "plain-09",
+   "raw": "{\n  \"member\": \"keys\",\n  \"density\": 0,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": -1,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I will turn down the volume right away.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 766
+  },
+  {
+   "id": "plain-10",
+   "raw": "{\n  \"member\": \"lead\",\n  \"density\": 1,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": 0,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I will fill the gaps and keep the melody flowing.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 821
+  },
+  {
+   "id": "plain-11",
+   "raw": "{\n  \"member\": \"bass\",\n  \"density\": 0,\n  \"register\": -2,\n  \"swing\": 0,\n  \"brightness\": 0,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I am dropping my bass lines way down into the rumbly depths.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 767
+  },
+  {
+   "id": "plain-12",
+   "raw": "{\n  \"member\": \"keys\",\n  \"density\": -2,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": -1,\n  \"mood\": \"calm\",\n  \"reply\": \"Got it, I will hold the chords and let them ring.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 871
+  },
+  {
+   "id": "plain-13",
+   "raw": "{\n  \"member\": \"drums\",\n  \"density\": 0,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": 1,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I am turning up my volume right now.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 895
+  },
+  {
+   "id": "plain-14",
+   "raw": "{\n  \"member\": \"lead\",\n  \"density\": 0,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": -2,\n  \"mood\": \"calm\",\n  \"reply\": \"I will play softer and gentler for you right now.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 845
+  },
+  {
+   "id": "plain-15",
+   "raw": "{\n  \"member\": \"bass\",\n  \"density\": 0,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": 1,\n  \"mood\": \"unchanged\",\n  \"reply\": \"Got it, I will bring some more punch to the low end.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 922
+  },
+  {
+   "id": "plain-16",
+   "raw": "{\n  \"member\": \"keys\",\n  \"density\": 1,\n  \"register\": 0,\n  \"swing\": 1,\n  \"brightness\": 0,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I will add some nice little fills to keep things moving.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 796
+  },
+  {
+   "id": "plain-17",
+   "raw": "{\n  \"member\": \"drums\",\n  \"density\": 1,\n  \"register\": 2,\n  \"swing\": 0,\n  \"brightness\": 1,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I will bring up the ride and hats right now.\"\n}",
+   "source": "in_cloud",
+   "model": "gemini-3.5-flash-lite",
+   "ms": 841
+  },
+  {
+   "id": "plain-18",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 32.75975618s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"32s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "plain-19",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 32.599024296s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"32s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "plain-20",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 32.333555425s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"32s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-01",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 32.175079674s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"32s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-02",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 32.001079857s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"32s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-03",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.883632167s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"31s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-04",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.733511476s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"31s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-05",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.575998903s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"31s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-06",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.388019556s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"31s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-07",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.240458593s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"31s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-08",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 31.092684066s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"31s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-09",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 30.92704473s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"30s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-10",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 30.67139978s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"30s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-11",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 30.524782462s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"30s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-12",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 30.361469322s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"30s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-13",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 30.209212839s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"30s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-14",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 30.062067448s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"30s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "scene-15",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 29.907310787s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"29s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-01",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 29.745606258s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"29s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-02",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 29.605382299s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"29s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-03",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 29.45337027s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"29s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-04",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 29.29882542s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"29s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-05",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 29.176611254s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"29s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-06",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 29.028059316s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"29s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-07",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 28.803852592s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"28s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-08",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 28.672864409s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"28s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-09",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 28.536320138s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"28s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "indirect-10",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 28.382031778s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"28s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "band-01",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 28.238129843s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"28s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "band-02",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 28.095074972s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"model\\\":\\\"gemini-3.5-flash-lite\\\",\\\"location\\\":\\\"global\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"28s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "band-03",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 27.943004783s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"27s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "band-04",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 27.798200759s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"27s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  },
+  {
+   "id": "band-05",
+   "error": "{\"name\":\"FirebaseError\",\"code\":\"fetch-error\",\"message\":\"AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/build-hybrid-ai-2026/models/gemini-3.5-flash-lite:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.5-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 27.671253464s. [{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.Help\\\",\\\"links\\\":[{\\\"description\\\":\\\"Learn more about Gemini API quotas\\\",\\\"url\\\":\\\"https://aistudio.google.com/docs/rate-limits\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.QuotaFailure\\\",\\\"violations\\\":[{\\\"description\\\":\\\"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\",\\\"quotaMetric\\\":\\\"generativelanguage.googleapis.com/generate_content_free_tier_requests\\\",\\\"quotaId\\\":\\\"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\\\",\\\"quotaDimensions\\\":{\\\"location\\\":\\\"global\\\",\\\"model\\\":\\\"gemini-3.5-flash-lite\\\"},\\\"quotaValue\\\":\\\"15\\\"}]},{\\\"@type\\\":\\\"type.googleapis.com/google.rpc.RetryInfo\\\",\\\"retryDelay\\\":\\\"27s\\\"}] (AI/fetch-error)\",\"httpStatus\":429}"
+  }
+ ],
+ "baseline": [
+  {
+   "id": "plain-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-02",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-03",
+   "edit": {
+    "density": -2,
+    "register": 0,
+    "swing": 0,
+    "brightness": -2,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-06",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-07",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-10",
+   "edit": {
+    "density": -2,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-11",
+   "edit": {
+    "density": 0,
+    "register": -2,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-12",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-13",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-14",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-15",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-16",
+   "edit": {
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-17",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-18",
+   "edit": {
+    "density": 0,
+    "register": -1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-19",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-20",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "dreamy",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-06",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-07",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-10",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-11",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-12",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-13",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-14",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-15",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-04",
+   "edit": {
+    "density": 0,
+    "register": -1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-06",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-07",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-10",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "happy",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  }
+ ]
+}

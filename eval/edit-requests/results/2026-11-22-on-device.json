@@ -1,0 +1,962 @@
+{
+ "label": "2026-11-22-on-device",
+ "mode": "only_on_device",
+ "chrome": "158",
+ "onDevice": "available",
+ "startedAt": "2026-11-22T05:18:14.285Z",
+ "finishedAt": "2026-11-22T05:19:31.955Z",
+ "runs": [
+  {
+   "id": "plain-01",
+   "raw": "{\"member\": \"drums\", \"density\": 2, \"register\": -1, \"swing\": 0, \"brightness\": 1, \"mood\": \"tense\", \"reply\": \"Hitting harder, bringing more energy to the drums!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1520
+  },
+  {
+   "id": "plain-02",
+   "raw": "{\"member\": \"bass\", \"density\": -1, \"register\": 2, \"swing\": 0, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"Bass goes up an octave for a brighter feel.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1495
+  },
+  {
+   "id": "plain-03",
+   "raw": "{\"member\": \"drums\", \"density\": -2, \"register\": 0, \"swing\": -1, \"brightness\": -1, \"mood\": \"unchanged\", \"reply\": \"I'll dial back the intensity, chilling out a bit.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1555
+  },
+  {
+   "id": "plain-04",
+   "raw": "{\"member\": \"keys\", \"density\": 1, \"register\": 2, \"swing\": 0, \"brightness\": 2, \"mood\": \"happy\", \"reply\": \"I'll make those chords sparkle up top!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1475
+  },
+  {
+   "id": "plain-05",
+   "raw": "{\"member\": \"drums\", \"density\": -1, \"register\": -1, \"swing\": 0, \"brightness\": 0, \"mood\": \"unchanged\", \"reply\": \"Laying off cymbals. I'll focus on the groove instead.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1618
+  },
+  {
+   "id": "plain-06",
+   "raw": "{\"member\": \"lead\", \"density\": -1, \"register\": 1, \"swing\": 0, \"brightness\": 1, \"mood\": \"dreamy\", \"reply\": \"I'll move the melody to a higher, brighter place.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1548
+  },
+  {
+   "id": "plain-07",
+   "raw": "{\"member\":\"bass\", \"density\":1, \"register\":0, \"swing\":1, \"brightness\":1, \"mood\":\"happy\", \"reply\":\"Adding some groove to my bass line, got it!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1377
+  },
+  {
+   "id": "plain-08",
+   "raw": "{\"member\": \"drums\", \"density\": -1, \"register\": 0, \"swing\": -2, \"brightness\": 0, \"mood\": \"unchanged\", \"reply\": \"Staying dead straight, no shuffle for this message.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1498
+  },
+  {
+   "id": "plain-09",
+   "raw": "{\"member\": \"keys\", \"density\": -1, \"register\": 0, \"swing\": 0, \"brightness\": -1, \"mood\": \"calm\", \"reply\": \"Keys will be softer, more gentle and calmer.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1504
+  },
+  {
+   "id": "plain-10",
+   "raw": "{\"member\": \"lead\", \"density\": -1, \"register\": 0, \"swing\": 1, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"I'll add more notes to fill those phrases up!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1513
+  },
+  {
+   "id": "plain-11",
+   "raw": "{\"member\": \"bass\", \"density\": 2, \"register\": -1, \"swing\": 0, \"brightness\": 0, \"mood\": \"unchanged\", \"reply\": \"Deeper rumble coming right up!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1450
+  },
+  {
+   "id": "plain-12",
+   "raw": "{\"member\": \"keys\", \"density\": 1, \"register\": 0, \"swing\": -1, \"brightness\": 0, \"mood\": \"calm\", \"reply\": \"I will hold the chords and let them resonate.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1499
+  },
+  {
+   "id": "plain-13",
+   "raw": "{\"member\": \"drums\", \"density\": 2, \"register\": -1, \"swing\": 0, \"brightness\": 1, \"mood\": \"tense\", \"reply\": \"Bringing the energy! Louder drums incoming.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1470
+  },
+  {
+   "id": "plain-14",
+   "raw": "{\"member\": \"lead\", \"density\": -1, \"register\": 0, \"swing\": 0, \"brightness\": -1, \"mood\": \"dreamy\", \"reply\": \"Playing softer and gentler, like a whispered secret.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1507
+  },
+  {
+   "id": "plain-15",
+   "raw": "{\"member\": \"bass\", \"density\": 1, \"register\": 0, \"swing\": 0, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"I'll add some punchy notes for sure!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1493
+  },
+  {
+   "id": "plain-16",
+   "raw": "{\"member\": \"keys\", \"density\": 1, \"register\": 1, \"swing\": 1, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"Adding fills to keep the energy flowing!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1436
+  },
+  {
+   "id": "plain-17",
+   "raw": "{\"member\": \"drums\", \"density\": 1, \"register\": 1, \"swing\": 0, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"More ride and hats coming right up!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1445
+  },
+  {
+   "id": "plain-18",
+   "raw": "{\"member\": \"lead\", \"density\": -1, \"register\": -1, \"swing\": 0, \"brightness\": 0, \"mood\": \"unchanged\", \"reply\": \"My melody will be lower, following the chords now.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1505
+  },
+  {
+   "id": "plain-19",
+   "raw": "{\"member\": \"bass\", \"density\": -1, \"register\": 0, \"swing\": -2, \"brightness\": 0, \"mood\": \"unchanged\", \"reply\": \"Staying grounded, keeping it tight and steady.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1487
+  },
+  {
+   "id": "plain-20",
+   "raw": "{\n  \"member\": \"lead\",\n  \"density\": 1,\n  \"register\": 0,\n  \"swing\": 2,\n  \"brightness\": 1,\n  \"mood\": \"dreamy\",\n  \"reply\": \"I'll add a shuffle feel to my melody for a lazy vibe.\"\n}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1879
+  },
+  {
+   "id": "scene-01",
+   "raw": "{\"member\": \"drums\", \"density\": 2, \"register\": -1, \"swing\": 1, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"More energy, busier drums, and a slightly higher register.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1512
+  },
+  {
+   "id": "scene-02",
+   "raw": "{\n  \"member\": \"bass\",\n  \"density\": -1,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": 0,\n  \"mood\": \"calm\",\n  \"reply\": \"I'll create a mellow bassline for a quiet cafe feel.\"\n}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1874
+  },
+  {
+   "id": "scene-03",
+   "raw": "{\n  \"member\": \"keys\",\n  \"density\": 1,\n  \"register\": 0,\n  \"swing\": 1,\n  \"brightness\": 1,\n  \"mood\": \"happy\",\n  \"reply\": \"I'll add some brighter, groovier chords to celebrate!\"\n}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1842
+  },
+  {
+   "id": "scene-04",
+   "raw": "{\"member\": \"lead\", \"density\": -1, \"register\": 2, \"swing\": 0, \"brightness\": 1, \"mood\": \"dreamy\", \"reply\": \"Soaring melody, a brighter, more expansive feel.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1518
+  },
+  {
+   "id": "scene-05",
+   "raw": "{\"member\": \"drums\", \"density\": 2, \"register\": -1, \"swing\": -2, \"brightness\": 1, \"mood\": \"tense\", \"reply\": \"More energy, busier, and a darker feel to match the stress.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1558
+  },
+  {
+   "id": "scene-06",
+   "raw": "{\"member\": \"bass\", \"density\": -1, \"register\": 0, \"swing\": 1, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"I'll add some groove! Time to get ready for fun.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1550
+  },
+  {
+   "id": "scene-07",
+   "raw": "{\"member\": \"keys\", \"density\": -1, \"register\": -1, \"swing\": -2, \"brightness\": -1, \"mood\": \"dreamy\", \"reply\": \"I'll be softer, lower, and slower, like a fading dream.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1609
+  },
+  {
+   "id": "scene-08",
+   "raw": "{\n  \"member\": \"lead\",\n  \"density\": 1,\n  \"register\": 1,\n  \"swing\": 1,\n  \"brightness\": 1,\n  \"mood\": \"happy\",\n  \"reply\": \"I'll add some brighter, more driving melodies for the journey!\"\n}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1852
+  },
+  {
+   "id": "scene-09",
+   "raw": "{\"member\": \"drums\", \"density\": 1, \"register\": 0, \"swing\": 1, \"brightness\": -1, \"mood\": \"calm\", \"reply\": \"More notes and a relaxed swing, gentle and subdued.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1523
+  },
+  {
+   "id": "scene-10",
+   "raw": "{\"member\": \"bass\", \"density\": 2, \"register\": -1, \"swing\": 1, \"brightness\": -1, \"mood\": \"sad\", \"reply\": \"I'll make the bass line heavier and more mournful.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1540
+  },
+  {
+   "id": "scene-11",
+   "raw": "{\n  \"member\": \"keys\",\n  \"density\": 1,\n  \"register\": 2,\n  \"swing\": -1,\n  \"brightness\": 1,\n  \"mood\": \"dreamy\",\n  \"reply\": \"I'll add some shimmering arpeggios, feel the snow.\"\n}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1892
+  },
+  {
+   "id": "scene-12",
+   "raw": "{\"member\": \"lead\", \"density\": 1, \"register\": 1, \"swing\": 2, \"brightness\": -2, \"mood\": \"sad\", \"reply\": \"I'll make the melody heartbroken and full of pain.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1516
+  },
+  {
+   "id": "scene-13",
+   "raw": "{\n  \"member\": \"drums\",\n  \"density\": 1,\n  \"register\": 1,\n  \"swing\": 1,\n  \"brightness\": 1,\n  \"mood\": \"happy\",\n  \"reply\": \"More cymbals and hi-hats for the lively kitchen vibe!\"\n}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1859
+  },
+  {
+   "id": "scene-14",
+   "raw": "{\"member\": \"bass\", \"density\": 1, \"register\": 0, \"swing\": 1, \"brightness\": 2, \"mood\": \"happy\", \"reply\": \"I'll be lively and punchy, really driving the groove!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1562
+  },
+  {
+   "id": "scene-15",
+   "raw": "{\"member\": \"lead\", \"density\": -1, \"register\": 1, \"swing\": 1, \"brightness\": -1, \"mood\": \"dreamy\", \"reply\": \"Gentle melody, a little fuzzy, dreamy feel for the lecture.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1577
+  },
+  {
+   "id": "indirect-01",
+   "raw": "{\"member\": \"drums\", \"density\": -1, \"register\": 1, \"swing\": 0, \"brightness\": -1, \"mood\": \"unchanged\", \"reply\": \"Quieter drums, less cymbal crashes for the neighbors.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1555
+  },
+  {
+   "id": "indirect-02",
+   "raw": "{\"member\": \"bass\", \"density\": -1, \"register\": 0, \"swing\": 0, \"brightness\": 2, \"mood\": \"unchanged\", \"reply\": \"I'll reduce notes and add a lot of punch!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1557
+  },
+  {
+   "id": "indirect-03",
+   "raw": "{\n  \"member\": \"bass\",\n  \"density\": -1,\n  \"register\": 0,\n  \"swing\": 0,\n  \"brightness\": -1,\n  \"mood\": \"unchanged\",\n  \"reply\": \"I'll be a bit quieter to let the melody shine through.\"\n}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1859
+  },
+  {
+   "id": "indirect-04",
+   "raw": "{\"member\": \"keys\", \"density\": -1, \"register\": 1, \"swing\": -1, \"brightness\": -2, \"mood\": \"sad\", \"reply\": \"Adding some high notes to clear things up.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1464
+  },
+  {
+   "id": "indirect-05",
+   "raw": "{\"member\": \"lead\", \"density\": -2, \"register\": 0, \"swing\": -1, \"brightness\": 0, \"mood\": \"tense\", \"reply\": \"I'll simplify my melody, fewer notes please.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1509
+  },
+  {
+   "id": "indirect-06",
+   "raw": "{\"member\": \"drums\", \"density\": -1, \"register\": 1, \"swing\": -2, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"I'll loosen up my beat and add more energy!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1526
+  },
+  {
+   "id": "indirect-07",
+   "raw": "{\"member\": \"keys\", \"density\": -1, \"register\": 1, \"swing\": 0, \"brightness\": -1, \"mood\": \"calm\", \"reply\": \"Quieter keys, a little higher, just how you like it.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1576
+  },
+  {
+   "id": "indirect-08",
+   "raw": "{\"member\": \"drums\", \"density\": 1, \"register\": -2, \"swing\": 0, \"brightness\": 0, \"mood\": \"tense\", \"reply\": \"More kick, less hi-hat, for a fuller sound.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1537
+  },
+  {
+   "id": "indirect-09",
+   "raw": "{\"member\": \"bass\", \"density\": -1, \"register\": 0, \"swing\": -1, \"brightness\": 1, \"mood\": \"tense\", \"reply\": \"Tightening up, following Gus's grid now.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1511
+  },
+  {
+   "id": "indirect-10",
+   "raw": "{\"member\": \"lead\", \"density\": -1, \"register\": 1, \"swing\": 0, \"brightness\": 2, \"mood\": \"dreamy\", \"reply\": \"I'll make the melody brighter and more awake!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1523
+  },
+  {
+   "id": "band-01",
+   "raw": "{\"member\": \"everyone\", \"density\": -1, \"register\": 0, \"swing\": -1, \"brightness\": -1, \"mood\": \"calm\", \"reply\": \"Quieter and smoother, softening the overall sound.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1522
+  },
+  {
+   "id": "band-02",
+   "raw": "{\"member\":\"everyone\",\"density\":2,\"register\":1,\"swing\":1,\"brightness\":1,\"mood\":\"happy\",\"reply\":\"Adding lots of energy! Here we go!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1228
+  },
+  {
+   "id": "band-03",
+   "raw": "{\"member\": \"everyone\", \"density\": 1, \"register\": -1, \"swing\": -1, \"brightness\": -1, \"mood\": \"tense\", \"reply\": \"Adding some tension; making it darker and smaller vibes.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1510
+  },
+  {
+   "id": "band-04",
+   "raw": "{\"member\": \"everyone\", \"density\": 1, \"register\": 0, \"swing\": 2, \"brightness\": 1, \"mood\": \"happy\", \"reply\": \"Time to loosen up and groove more!\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1451
+  },
+  {
+   "id": "band-05",
+   "raw": "{\"member\":\"everyone\",\"density\":-1,\"register\":0,\"swing\":0,\"brightness\":1,\"mood\":\"tense\",\"reply\":\"Leaving room for everyone, dialing back the intensity.\"}",
+   "source": "on_device",
+   "model": "Gemini Nano in Chrome",
+   "ms": 1281
+  }
+ ],
+ "baseline": [
+  {
+   "id": "plain-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-02",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-03",
+   "edit": {
+    "density": -2,
+    "register": 0,
+    "swing": 0,
+    "brightness": -2,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-06",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-07",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-10",
+   "edit": {
+    "density": -2,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-11",
+   "edit": {
+    "density": 0,
+    "register": -2,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-12",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-13",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-14",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-15",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-16",
+   "edit": {
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-17",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-18",
+   "edit": {
+    "density": 0,
+    "register": -1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-19",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-20",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "dreamy",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-06",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-07",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-10",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-11",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-12",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-13",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-14",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-15",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-04",
+   "edit": {
+    "density": 0,
+    "register": -1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-06",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-07",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-10",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "happy",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  }
+ ]
+}
