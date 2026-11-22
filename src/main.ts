@@ -11,7 +11,6 @@ import { midiFileName, songToMidi } from "./music/midi.ts";
 const band = new Band();
 const engine = band.engine;
 
-const TAGLINE = "Text your tiny band what to play, even with no signal.";
 // The public repository's address. Set VITE_SOURCE_URL once the repository has its final name.
 const REPO_URL = (import.meta.env as Record<string, string | undefined>).VITE_SOURCE_URL ?? "https://github.com/Zen-cronic";
 
@@ -134,22 +133,18 @@ async function refreshStatus() {
   statusEl.classList.toggle("offline", offline);
   statusText.textContent = local
     ? offline
-      ? "Offline. Replies still run on this computer"
-      : "Replies run on this computer"
+      ? "Offline, on this computer"
+      : "On this computer"
     : deviceStatus === "downloadable" || deviceStatus === "downloading"
-      ? "Built-in model downloading. Replies use the cloud for now"
+      ? "Model downloading"
       : offline
-        ? "Offline, and this browser has no built-in model"
-        : "No built-in model in this browser. Replies use the cloud";
+        ? "Offline"
+        : "Using the cloud";
   produceBtn.disabled = offline;
   producer.classList.toggle("off", offline);
-  produceNote.textContent = offline
-    ? "You're offline. The Producer works in the cloud, so it's back when you are. The band keeps playing."
-    : "Turns your loop into a whole song with an intro, verses and an ending. Works in the cloud.";
+  produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
   offlineBar.hidden = !offline;
-  offlineBar.textContent = local
-    ? "You're offline. The band still answers on this computer. The Producer needs the internet."
-    : "You're offline, and this browser has no built-in model, so the band can answer again when you're back online.";
+  offlineBar.textContent = local ? "Offline. The band still answers." : "Offline. Replies are back when you are.";
 }
 
 // Start here: three messages, one tap each.
@@ -172,7 +167,7 @@ function tryList(onPick?: () => void): HTMLElement {
           "button",
           { type: "button", class: `try-step${doneSteps.has(k) ? " done" : ""}`, "data-step": String(k), onclick: () => { onPick?.(); void send(s.send); } },
           h("span", { class: "try-n", "aria-hidden": "true" }, String(k + 1)),
-          h("span", { class: "try-body" }, h("span", { class: "try-text" }, s.text), h("span", { class: "try-what" }, s.what)),
+          h("span", { class: "try-body" }, h("span", { class: "try-text" }, s.text)),
         ),
       ),
     ),
@@ -187,7 +182,7 @@ function markStep(text: string) {
   for (const l of tryLists) l.querySelector(`[data-step="${k}"]`)?.classList.add("done");
 }
 
-const tryPop = h("div", { class: "try-pop", id: "try-pop", hidden: true, role: "dialog", "aria-label": "Try it in 3 messages" }, h("p", { class: "try-title" }, "Try it in 3 messages"), tryList(() => closeTry()));
+const tryPop = h("div", { class: "try-pop", id: "try-pop", hidden: true, role: "dialog", "aria-label": "Try it in 3 messages" }, tryList(() => closeTry()));
 const tryBtn = h("button", { class: "btn dark try-btn", type: "button", "aria-expanded": "false", "aria-controls": "try-pop", onclick: () => (tryPop.hidden ? openTry() : closeTry()) }, "Try it in 3 messages");
 function openTry() {
   tryPop.hidden = false;
@@ -212,24 +207,41 @@ document.addEventListener("click", (e) => {
 const logo = () =>
   svg(`<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24 C8 6 32 6 32 24" fill="none" stroke="var(--signal)" stroke-width="5" stroke-linecap="round"/><rect x="4" y="20" width="9" height="15" rx="4.5" fill="var(--signal)" stroke="currentColor" stroke-width="2.5"/><rect x="27" y="20" width="9" height="15" rx="4.5" fill="var(--signal)" stroke="currentColor" stroke-width="2.5"/></svg>`);
 
+// The detail behind "More": where each reply runs, what is sent, what is kept.
+const more = h(
+  "details",
+  { class: "more" },
+  h("summary", {}, "More"),
+  h(
+    "div",
+    { class: "more-pop" },
+    h("p", { class: "more-title" }, "Where replies run"),
+    h("div", { class: "segmented", role: "group", "aria-label": "Where replies run" }, modeButtons.prefer_on_device, modeButtons.only_on_device),
+    h(
+      "ul",
+      {},
+      h("li", {}, "Chrome's built-in model reads each message on this computer. Without it, gemini-3.5-flash-lite reads it in the cloud. Every reply says which."),
+      h("li", {}, "Code writes every note. No AI makes the sound."),
+      h("li", {}, "To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud."),
+      h("li", {}, "No account, nothing stored. Your loop stays in this tab until you download it."),
+    ),
+  ),
+);
+
+const tempoCtl = h(
+  "span",
+  { class: "meta tempo" },
+  h("button", { type: "button", "aria-label": "Slower", onclick: () => setTempo(-4) }, "-"),
+  tempoLabel,
+  h("button", { type: "button", "aria-label": "Faster", onclick: () => setTempo(4) }, "+"),
+);
+
 const header = h(
   "header",
   { class: "top" },
   h("h1", { class: "wordmark" }, logo(), "Band Chat"),
-  h(
-    "div",
-    { class: "transport" },
-    playBtn,
-    h(
-      "span",
-      { class: "meta tempo" },
-      h("button", { type: "button", "aria-label": "Slower", onclick: () => setTempo(-4) }, "-"),
-      tempoLabel,
-      h("button", { type: "button", "aria-label": "Faster", onclick: () => setTempo(4) }, "+"),
-    ),
-    h("span", { class: "meta key" }, keyName(band.key)),
-  ),
-  h("div", { class: "where" }, statusEl, h("div", { class: "segmented", role: "group", "aria-label": "Where replies run" }, modeButtons.prefer_on_device, modeButtons.only_on_device)),
+  h("div", { class: "transport" }, playBtn),
+  h("div", { class: "where" }, statusEl, more),
   h("div", { class: "try-wrap" }, tryBtn, tryPop),
 );
 
@@ -240,7 +252,7 @@ const stageStart = h(
   "button",
   { class: "btn stage-start", type: "button", onclick: () => togglePlay() },
   icon.play(),
-  h("span", {}, "Press Play to hear the band"),
+  h("span", {}, "Press Play"),
 );
 const stageFigures = h(
   "div",
@@ -257,7 +269,7 @@ const stageEl = h(
   { class: "stage-room" },
   h("div", { class: "rug", "aria-hidden": "true" }),
   stageFigures,
-  h("div", { class: "stage-cta" }, stageStart, h("p", {}, "Browsers wait for a click before they play sound.")),
+  h("div", { class: "stage-cta" }, stageStart),
 );
 
 const lanes = new Map<Instrument, { lane: HTMLElement; grid: HTMLElement }>();
@@ -304,7 +316,7 @@ function downloadMidi(title: string, arrangement?: Arrangement) {
 }
 
 const produceBtn = h("button", { class: "btn dark", type: "button", onclick: () => void send("@producer make it a song") }, "Make it a song");
-const loopMidiBtn = h("button", { class: "chip-btn midi-loop", type: "button", onclick: () => downloadMidi("Band Chat loop") }, "Download the loop (MIDI)");
+const loopMidiBtn = h("button", { class: "chip-btn midi-loop", type: "button", title: "A MIDI file of the loop", onclick: () => downloadMidi("Band Chat loop") }, "Download loop (MIDI)");
 const produceNote = h("p", { class: "producer-note" }, "");
 const producer = h(
   "div",
@@ -317,8 +329,8 @@ const producer = h(
 const stage = h(
   "section",
   { class: "stage", "aria-label": "The band" },
-  h("h2", { class: "hero-line" }, TAGLINE),
-  h("div", { class: "room-card" }, stageEl, h("div", { class: "mixer" }, ...INSTRUMENTS.map(lane))),
+  h("div", { class: "hero" }, h("h2", { class: "hero-line" }, "Text your tiny band."), h("p", { class: "hero-sub" }, "They play what you ask, even with no signal.")),
+  h("div", { class: "room-card" }, stageEl, h("div", { class: "mixer" }, h("div", { class: "mixer-head" }, tempoCtl, h("span", { class: "meta key" }, keyName(band.key))), ...INSTRUMENTS.map(lane))),
   producer,
 );
 
@@ -327,7 +339,7 @@ const stage = h(
 const thread = h("div", { class: "thread", role: "log", "aria-live": "polite" });
 const offlineBar = h("p", { class: "offline-bar", hidden: true });
 const input = h("input", { type: "text", placeholder: "Message the band", "aria-label": "Message", autocomplete: "off" });
-const QUICK = ["@gus bouncier", "@otis like a rainy walk to school", "@nell lower and softer", "@wren more notes, keep it going", "everyone: Friday night out", "@producer make it a song"];
+const QUICK = ["@nell lower and softer", "@wren more notes", "everyone: Friday night out", "@producer make it a song"];
 
 function prefill(text: string) {
   input.value = text;
@@ -510,7 +522,7 @@ function wholeSentences(text: string): string {
 
 let activeTimeline: HTMLElement | null = null;
 function producerReply(r: ProducerResult) {
-  const bubble = h("div", { class: "bubble" }, h("div", { class: "who" }, "Producer", h("span", {}, "works in the cloud")));
+  const bubble = h("div", { class: "bubble" }, h("div", { class: "who" }, "Producer"));
   const c = r.check;
   if (r.error || !c) {
     bubble.append(h("div", { class: "check rejected" }, `No song this time, because ${r.error ?? "the model didn't answer"}.`));
@@ -537,7 +549,7 @@ function producerReply(r: ProducerResult) {
     );
     card.append(
       c.status === "ok"
-        ? h("div", { class: "check ok" }, icon.check(), h("span", {}, `Checked: same key (${a.key}), same tempo (${a.tempo} BPM), ${c.seconds} seconds long.`))
+        ? h("div", { class: "check ok" }, icon.check(), h("span", {}, "Checked: same key, same tempo."))
         : h("div", { class: "check fixed" }, "The checker changed the plan:", h("ul", {}, ...c.changes.map((x) => h("li", {}, x.message)))),
     );
     bubble.append(card);
@@ -612,7 +624,7 @@ const chat = h(
     "div",
     { class: "chat-head" },
     h("div", { class: "faces" }, ...INSTRUMENTS.map(avatar), producerAvatar()),
-    h("div", {}, h("h2", { class: "chat-title" }, "Band chat"), h("div", { class: "chat-sub" }, `${BAND.map((m) => m.name).join(", ")} and the Producer`)),
+    h("div", {}, h("h2", { class: "chat-title" }, "Band chat")),
   ),
   offlineBar,
   thread,
@@ -626,15 +638,13 @@ const footTry = h("button", { class: "btn primary", type: "button", onclick: () 
 const footer = h(
   "footer",
   { class: "foot" },
-  h("div", { class: "foot-brand" }, h("p", { class: "wordmark foot-mark" }, logo(), "Band Chat"), h("p", { class: "foot-tag" }, TAGLINE), footTry),
+  h("div", { class: "foot-brand" }, h("p", { class: "wordmark foot-mark" }, logo(), "Band Chat"), footTry),
   h(
     "nav",
     { class: "foot-cols", "aria-label": "Footer" },
-    h("div", {}, h("h3", {}, "Product"), h("ul", {}, h("li", {}, h("a", { href: `${REPO_URL}#how-it-works` }, "How it works")), h("li", {}, h("a", { href: "#top" }, "Open the practice room")))),
-    h("div", {}, h("h3", {}, "Developers"), h("ul", {}, h("li", {}, h("a", { href: REPO_URL }, "Source code")), h("li", {}, h("a", { href: `${REPO_URL}/blob/main/LICENSE` }, "Licence, Apache 2.0")))),
-    h("div", {}, h("h3", {}, "Credits"), h("ul", {}, h("li", {}, "Sounds: FluidR3 GM by Frank Wen, CC BY 3.0"), h("li", {}, "Drums made in code"))),
+    h("ul", {}, h("li", {}, h("a", { href: `${REPO_URL}#how-it-works` }, "How it works")), h("li", {}, h("a", { href: REPO_URL }, "Source code")), h("li", {}, h("a", { href: `${REPO_URL}/blob/main/LICENSE` }, "Licence"))),
   ),
-  h("div", { class: "foot-base" }, h("p", {}, "Built with Firebase AI Logic, Chrome's built-in model and Tone.js"), h("p", {}, "© 2026 Band Chat")),
+  h("div", { class: "foot-base" }, h("p", {}, "Built with Firebase AI Logic and Tone.js. Sounds: FluidR3 GM by Frank Wen, CC BY 3.0."), h("p", {}, "© 2026 Band Chat")),
 );
 
 // Playhead, bounce and the drummer's sticks
@@ -662,13 +672,24 @@ document.getElementById("root")!.append(header, h("main", { class: "app", id: "t
 for (const i of INSTRUMENTS) setFace(i, "sleep");
 setPlayLabel();
 setTempo(0);
-system(`${BAND.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")} are jamming in ${keyName(band.key)}.`);
 // The band says hello in the chat, each with one message to try. They go away after your first message.
 const WELCOME: [Instrument | "producer", string, string][] = [
-  ["drums", "Tell me how the beat should feel and I'll change it from the next bar.", "@gus bouncier"],
-  ["keys", "Give me a place or a feeling and I'll find the chords.", "@otis like a rainy walk to school"],
-  ["producer", "When you like the loop, I'll turn it into a whole song.", "@producer make it a song"],
+  ["drums", "How should the beat feel?", "@gus bouncier"],
+  ["keys", "Give me a feeling.", "@otis like a rainy walk to school"],
+  ["producer", "I make it a song.", "@producer make it a song"],
 ];
+// A tiny picture of how it works: a message, what was heard, the loop it makes.
+thread.append(
+  h(
+    "div",
+    { class: "msg welcome how", "aria-label": "Example: a message, what the band heard, and the new loop" },
+    h("span", { class: "how-msg" }, h("span", { class: "mention" }, "@gus"), " bouncier"),
+    h("span", { class: "how-arrow", "aria-hidden": "true" }),
+    h("span", { class: "heard-chip how-chip" }, "Bouncier"),
+    h("span", { class: "how-arrow", "aria-hidden": "true" }),
+    h("div", { class: "how-loop" }, grid(engine.part("drums"))),
+  ),
+);
 for (const [who, line, msg] of WELCOME) {
   const name = who === "producer" ? "Producer" : band.member(who).name;
   thread.append(

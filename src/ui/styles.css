@@ -1794,3 +1794,140 @@ body.fresh .quick {
   background: none;
   padding: 0;
 }
+
+/* Text cut: a short headline and one line, controls where they belong, detail behind More */
+.hero {
+  margin: 8px 0 10px;
+}
+.hero .hero-line {
+  margin: 0;
+}
+.hero-sub {
+  margin: 8px 0 0;
+  font-size: 19px;
+  color: var(--ink-2);
+}
+.mixer-head {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+.more {
+  position: relative;
+}
+.more summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+}
+.more summary::-webkit-details-marker {
+  display: none;
+}
+.more[open] summary {
+  background: var(--ink);
+  color: var(--surface);
+}
+.more-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(360px, 86vw);
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  z-index: 20;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.more-title {
+  margin: 0 0 8px;
+  font: 800 16px/1 var(--display);
+}
+.more-pop ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+/* No scroll fades: a flat ground and a hard rule. Idea chips wrap instead of running off the edge. */
+.thread,
+.quick {
+  mask-image: none;
+}
+.quick {
+  flex-wrap: wrap;
+  overflow: visible;
+  padding-bottom: 2px;
+}
+
+/* The empty chat shows one tiny example of the whole idea */
+.msg.how {
+  align-self: center;
+  align-items: center;
+  gap: 10px;
+  max-width: none;
+  margin-bottom: 18px;
+}
+.how-msg {
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: var(--r-pill);
+  padding: 7px 14px;
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.how-arrow {
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  position: relative;
+}
+.how-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border: 5px solid transparent;
+  border-left: 7px solid var(--ink);
+  border-right: 0;
+}
+.how-chip {
+  cursor: default;
+}
+.how-loop {
+  width: 150px;
+}
+.how-loop .grid {
+  gap: 1px;
+}
+.how-loop .cell {
+  height: 14px;
+}
+@media (max-width: 720px) {
+  .msg.how {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  /* On a phone the chat is as tall as what's in it, up to most of a screen */
+  .chat {
+    height: auto;
+    min-height: 0;
+  }
+  .thread {
+    flex: none;
+    max-height: 78svh;
+  }
+  .msg.how .how-arrow:last-of-type {
+    display: none;
+  }
+}
