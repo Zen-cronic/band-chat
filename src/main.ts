@@ -2,13 +2,17 @@ import "./ui/styles.css";
 import { Band, editWords, parseMessage, replyFor, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
 import { onDeviceStatus, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
-import { characterSvg } from "./ui/characters.ts";
+import { characterSvg, figureSvg, producerSvg } from "./ui/characters.ts";
 import { BAND, LOOP_BARS } from "./music/seed.ts";
 import { INSTRUMENTS, STEPS_PER_BAR, keyName, type Instrument } from "./music/theory.ts";
 import type { Arrangement, Part } from "./music/schema.ts";
 
 const band = new Band();
 const engine = band.engine;
+
+const TAGLINE = "Text your tiny band what to play, even with no signal.";
+// The public repository's address. Set VITE_SOURCE_URL once the repository has its final name.
+const REPO_URL = (import.meta.env as Record<string, string | undefined>).VITE_SOURCE_URL ?? "https://github.com/Zen-cronic";
 
 type Attrs = Record<string, string | boolean | ((e: Event) => void)>;
 function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...kids: (Node | string | null | undefined | false)[]): HTMLElementTagNameMap[K] {
@@ -26,7 +30,32 @@ const svg = (markup: string) => {
   wrap.innerHTML = markup;
   return wrap.firstElementChild as SVGElement;
 };
-const avatar = (instrument: Instrument) => h("div", { class: `avatar a-${instrument}` }, svg(characterSvg(instrument, band.member(instrument).name)));
+
+// Faces: every picture of a member reacts together (stage, mixer, chat).
+type Face = "idle" | "sleep" | "think" | "happy";
+const FACES: Face[] = ["idle", "sleep", "think", "happy"];
+const faceOf = new Map<Instrument | "producer", Face>();
+function faceClass(who: Instrument | "producer"): string {
+  return `st-${faceOf.get(who) ?? "idle"}`;
+}
+function setFace(who: Instrument | "producer", face: Face) {
+  faceOf.set(who, face);
+  document.querySelectorAll<HTMLElement>(`[data-who="${who}"]`).forEach((el) => {
+    for (const f of FACES) el.classList.toggle(`st-${f}`, f === face);
+  });
+}
+const avatar = (instrument: Instrument) =>
+  h("div", { class: `avatar ${faceClass(instrument)}`, "data-who": instrument }, svg(characterSvg(instrument, band.member(instrument).name)));
+const producerAvatar = () => h("div", { class: `avatar producer-face ${faceClass("producer")}`, "data-who": "producer" }, svg(producerSvg()));
+
+const icon = {
+  play: () => h("span", { class: "play-icon", "aria-hidden": "true" }),
+  stop: () => h("span", { class: "stop-icon", "aria-hidden": "true" }),
+  x: () => svg(`<svg class="i-x" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5"/><path d="M5.5 5.5 L10.5 10.5 M10.5 5.5 L5.5 10.5"/></svg>`),
+  check: () => svg(`<svg class="i-check" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4.5"/></svg>`),
+  laptop: () => svg(`<svg class="i-where" viewBox="0 0 20 16" aria-hidden="true"><rect x="3" y="2" width="14" height="9" rx="1.5"/><path d="M1 13.5 H19"/></svg>`),
+  cloud: () => svg(`<svg class="i-where" viewBox="0 0 20 16" aria-hidden="true"><path d="M5.5 13.5 H15 A3.5 3.5 0 0 0 15 6.5 A5 5 0 0 0 5.6 6 A3.8 3.8 0 0 0 5.5 13.5 Z"/></svg>`),
+};
 
 // Step grid
 
@@ -37,7 +66,7 @@ function grid(part: Part, live = false): HTMLElement {
   const on = new Set(part.steps.map((s) => s.index));
   for (let i = 0; i < span; i++) {
     const at = i % (part.bars * STEPS_PER_BAR);
-    const c = h("div", { class: `cell${i % 4 === 0 ? " beat" : ""}${on.has(at) ? " on" : ""}${loud.has(at) ? " accent" : ""}` });
+    const c = h("div", { class: `cell${i % 4 === 0 ? " beat" : ""}${i % STEPS_PER_BAR === 0 ? " bar" : ""}${on.has(at) ? " on" : ""}${loud.has(at) ? " accent" : ""}` });
     g.append(c);
   }
   return g;
@@ -45,26 +74,39 @@ function grid(part: Part, live = false): HTMLElement {
 
 // Header
 
-const playBtn = h("button", { class: "btn primary", type: "button", onclick: () => togglePlay() });
-const tempoLabel = h("span", {}, `${band.tempo} BPM`);
-const statusEl = h("span", { class: "status" }, h("span", { class: "led" }), h("span", { class: "status-text" }, "Checking this computer's model"));
+const playBtn = h("button", { class: "btn primary play", type: "button", onclick: () => togglePlay() });
+const tempoLabel = h("span", { class: "tempo-value" }, `${band.tempo} BPM`);
+const statusText = h("span", { class: "status-text" }, "Checking for a built-in model");
+const statusEl = h("span", { class: "status" }, h("span", { class: "led", "aria-hidden": "true" }), statusText);
 const modeButtons: Record<"prefer_on_device" | "only_on_device", HTMLButtonElement> = {
-  prefer_on_device: h("button", { type: "button", "aria-pressed": "true", onclick: () => setMode("prefer_on_device") }, "Auto"),
-  only_on_device: h("button", { type: "button", "aria-pressed": "false", onclick: () => setMode("only_on_device") }, "This computer only"),
+  prefer_on_device: h("button", { type: "button", "aria-pressed": "true", title: "On this computer when it can, the cloud when it can't", onclick: () => setMode("prefer_on_device") }, "Auto"),
+  only_on_device: h("button", { type: "button", "aria-pressed": "false", title: "Never send a message to the cloud", onclick: () => setMode("only_on_device") }, "This computer only"),
 };
 
+let started = false;
 function setPlayLabel() {
-  playBtn.replaceChildren(h("span", { class: engine.playing ? "stop-icon" : "play-icon" }), engine.playing ? "Stop" : "Play");
+  playBtn.replaceChildren(engine.playing ? icon.stop() : icon.play(), engine.playing ? "Stop" : "Play");
   document.body.classList.toggle("playing", engine.playing);
+  document.body.classList.toggle("started", started);
+}
+
+function wake() {
+  if (started) return;
+  started = true;
+  document.body.classList.add("started");
+  for (const i of INSTRUMENTS) setFace(i, "idle");
 }
 
 async function togglePlay() {
   if (engine.playing) engine.stop();
   else {
     playBtn.disabled = true;
+    stageStart.disabled = true;
     playBtn.replaceChildren("Loading sounds");
     await engine.start();
     playBtn.disabled = false;
+    stageStart.disabled = false;
+    wake();
   }
   setPlayLabel();
 }
@@ -82,34 +124,97 @@ function setMode(mode: JamMode) {
 }
 
 let deviceStatus: OnDeviceStatus = "unsupported";
+let statusOverride: OnDeviceStatus | undefined;
 async function refreshStatus() {
-  deviceStatus = await onDeviceStatus();
-  const text = statusEl.querySelector(".status-text")!;
-  statusEl.classList.toggle("local", deviceStatus === "available");
+  deviceStatus = statusOverride ?? (await onDeviceStatus());
+  const local = deviceStatus === "available";
   const offline = !navigator.onLine;
-  text.textContent =
-    deviceStatus === "available"
-      ? offline
-        ? "Offline. The band runs on this computer"
-        : "The band runs on this computer"
-      : deviceStatus === "downloadable" || deviceStatus === "downloading"
-        ? "This computer's model is downloading. Replies use the cloud"
+  statusEl.classList.toggle("local", local);
+  statusEl.classList.toggle("offline", offline);
+  statusText.textContent = local
+    ? offline
+      ? "Offline. Replies still run on this computer"
+      : "Replies run on this computer"
+    : deviceStatus === "downloadable" || deviceStatus === "downloading"
+      ? "Built-in model downloading. Replies use the cloud for now"
+      : offline
+        ? "Offline, and this browser has no built-in model"
         : "No built-in model in this browser. Replies use the cloud";
   produceBtn.disabled = offline;
+  producer.classList.toggle("off", offline);
   produceNote.textContent = offline
-    ? "The Producer needs the internet. The band keeps jamming offline."
-    : "The Producer turns your loop into a whole song with an intro, verses and an ending.";
+    ? "You're offline. The Producer works in the cloud, so it's back when you are. The band keeps playing."
+    : "Turns your loop into a whole song with an intro, verses and an ending. Works in the cloud.";
+  offlineBar.hidden = !offline;
+  offlineBar.textContent = local
+    ? "You're offline. The band still answers on this computer. The Producer needs the internet."
+    : "You're offline, and this browser has no built-in model, so the band can answer again when you're back online.";
 }
+
+// Start here: three messages, one tap each.
+const TRY: { text: string; send: string; what: string }[] = [
+  { text: "@gus bouncier", send: "@gus bouncier", what: "Gus swings the drums" },
+  { text: "@otis like a rainy walk to school", send: "@otis like a rainy walk to school", what: "Otis turns a feeling into chords" },
+  { text: "Make it a song", send: "@producer make it a song", what: "The Producer arranges the loop into a song" },
+];
+const doneSteps = new Set<number>();
+const tryLists: HTMLElement[] = [];
+function tryList(onPick?: () => void): HTMLElement {
+  const list = h(
+    "ol",
+    { class: "try-steps" },
+    ...TRY.map((s, k) =>
+      h(
+        "li",
+        {},
+        h(
+          "button",
+          { type: "button", class: `try-step${doneSteps.has(k) ? " done" : ""}`, "data-step": String(k), onclick: () => { onPick?.(); void send(s.send); } },
+          h("span", { class: "try-n", "aria-hidden": "true" }, String(k + 1)),
+          h("span", { class: "try-body" }, h("span", { class: "try-text" }, s.text), h("span", { class: "try-what" }, s.what)),
+        ),
+      ),
+    ),
+  );
+  tryLists.push(list);
+  return list;
+}
+function markStep(text: string) {
+  const k = TRY.findIndex((s) => s.send.toLowerCase() === text.toLowerCase());
+  if (k < 0) return;
+  doneSteps.add(k);
+  for (const l of tryLists) l.querySelector(`[data-step="${k}"]`)?.classList.add("done");
+}
+
+const tryPop = h("div", { class: "try-pop", id: "try-pop", hidden: true, role: "dialog", "aria-label": "Try it in 3 messages" }, h("p", { class: "try-title" }, "Try it in 3 messages"), tryList(() => closeTry()));
+const tryBtn = h("button", { class: "btn dark try-btn", type: "button", "aria-expanded": "false", "aria-controls": "try-pop", onclick: () => (tryPop.hidden ? openTry() : closeTry()) }, "Try it in 3 messages");
+function openTry() {
+  tryPop.hidden = false;
+  tryBtn.setAttribute("aria-expanded", "true");
+  tryPop.querySelector("button")?.focus();
+}
+function closeTry() {
+  tryPop.hidden = true;
+  tryBtn.setAttribute("aria-expanded", "false");
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !tryPop.hidden) {
+    closeTry();
+    tryBtn.focus();
+  }
+});
+document.addEventListener("click", (e) => {
+  const t = e.target as Node;
+  if (!tryPop.hidden && !tryPop.contains(t) && !tryBtn.contains(t) && !footTry.contains(t)) closeTry();
+});
+
+const logo = () =>
+  svg(`<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24 C8 6 32 6 32 24" fill="none" stroke="var(--signal)" stroke-width="5" stroke-linecap="round"/><rect x="4" y="20" width="9" height="15" rx="4.5" fill="var(--signal)" stroke="currentColor" stroke-width="2.5"/><rect x="27" y="20" width="9" height="15" rx="4.5" fill="var(--signal)" stroke="currentColor" stroke-width="2.5"/></svg>`);
 
 const header = h(
   "header",
   { class: "top" },
-  h(
-    "h1",
-    { class: "wordmark" },
-    svg(`<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24 C8 6 32 6 32 24" fill="none" stroke="var(--signal)" stroke-width="5" stroke-linecap="round"/><rect x="4" y="20" width="9" height="15" rx="4.5" fill="var(--signal)" stroke="var(--ink)" stroke-width="2.5"/><rect x="27" y="20" width="9" height="15" rx="4.5" fill="var(--signal)" stroke="var(--ink)" stroke-width="2.5"/></svg>`),
-    "Band Chat",
-  ),
+  h("h1", { class: "wordmark" }, logo(), "Band Chat"),
   h(
     "div",
     { class: "transport" },
@@ -121,58 +226,93 @@ const header = h(
       tempoLabel,
       h("button", { type: "button", "aria-label": "Faster", onclick: () => setTempo(4) }, "+"),
     ),
-    h("span", { class: "meta" }, keyName(band.key)),
+    h("span", { class: "meta key" }, keyName(band.key)),
   ),
   h("div", { class: "where" }, statusEl, h("div", { class: "segmented", role: "group", "aria-label": "Where replies run" }, modeButtons.prefer_on_device, modeButtons.only_on_device)),
+  h("div", { class: "try-wrap" }, tryBtn, tryPop),
 );
 
-// Stage
+// Stage: the four members on one rug, then the mixer with each loop.
 
-const memberCards = new Map<Instrument, { card: HTMLElement; grid: HTMLElement; avatar: HTMLElement }>();
+const figures = new Map<Instrument, HTMLElement>();
+const stageStart = h(
+  "button",
+  { class: "btn primary stage-start", type: "button", onclick: () => togglePlay() },
+  icon.play(),
+  h("span", {}, "Press Play to hear the band"),
+);
+const stageFigures = h(
+  "div",
+  { class: "figures" },
+  ...INSTRUMENTS.map((i) => {
+    const m = band.member(i);
+    const fig = h("div", { class: `fig fig-${i} ${faceClass(i)}`, "data-who": i }, h("div", { class: "fig-art" }, svg(figureSvg(i, `${m.name}, ${m.role}`))));
+    figures.set(i, fig);
+    return h("div", { class: "spot" }, fig, h("p", { class: "fig-name" }, m.name, h("span", {}, m.role)));
+  }),
+);
+const stageEl = h(
+  "div",
+  { class: "stage-room" },
+  h("div", { class: "rug", "aria-hidden": "true" }),
+  stageFigures,
+  h("div", { class: "stage-cta" }, stageStart, h("p", {}, "Browsers wait for a click before they play sound.")),
+);
 
-function memberCard(instrument: Instrument): HTMLElement {
+const lanes = new Map<Instrument, { lane: HTMLElement; grid: HTMLElement }>();
+function lane(instrument: Instrument): HTMLElement {
   const m = band.member(instrument);
-  const av = avatar(instrument);
   const g = grid(engine.part(instrument), true);
-  const mute = h("button", { class: "chip-btn", type: "button", "aria-pressed": "false" }, "Mute");
+  const mute = h("button", { class: "chip-btn", type: "button", "aria-pressed": "false", "aria-label": `Mute ${m.name}` }, "Mute");
   mute.addEventListener("click", () => {
     const muted = !engine.muted.has(instrument);
     engine.setMuted(instrument, muted);
     mute.setAttribute("aria-pressed", String(muted));
-    card.classList.toggle("muted", muted);
+    mute.textContent = muted ? "Muted" : "Mute";
+    el.classList.toggle("muted", muted);
+    figures.get(instrument)?.classList.toggle("muted", muted);
   });
-  const ask = h("button", { class: "chip-btn ask", type: "button", onclick: () => prefill(`@${m.name.toLowerCase()} `) }, "Message");
-  const card = h(
-    "article",
-    { class: "member", "aria-label": `${m.name}, ${m.role}` },
-    h("div", { class: "member-head" }, av, h("div", {}, h("p", { class: "member-name" }, m.name), h("div", { class: "member-role" }, m.role)), h("div", { class: "member-actions" }, mute, ask)),
+  const ask = h("button", { class: "chip-btn ask", type: "button", "aria-label": `Message ${m.name}`, onclick: () => prefill(`@${m.name.toLowerCase()} `) }, "Message");
+  const el = h(
+    "div",
+    { class: "lane", role: "group", "aria-label": `${m.name}, ${m.role}` },
+    h("div", { class: "lane-who" }, h("span", { class: "lane-name" }, m.name), h("span", { class: "lane-role" }, m.role)),
     g,
+    h("div", { class: "lane-actions" }, mute, ask),
   );
-  memberCards.set(instrument, { card, grid: g, avatar: av });
-  return card;
+  lanes.set(instrument, { lane: el, grid: g });
+  return el;
 }
 
 function refreshGrid(instrument: Instrument) {
-  const entry = memberCards.get(instrument)!;
+  const entry = lanes.get(instrument)!;
   const next = grid(engine.part(instrument), true);
   entry.grid.replaceWith(next);
   entry.grid = next;
 }
 
-const produceBtn = h("button", { class: "btn dark", type: "button", onclick: () => send("@producer make it a song") }, "Make it a song");
-const produceNote = h("p", {}, "");
+const produceBtn = h("button", { class: "btn dark", type: "button", onclick: () => void send("@producer make it a song") }, "Make it a song");
+const produceNote = h("p", { class: "producer-note" }, "");
+const producer = h(
+  "div",
+  { class: "producer-panel" },
+  producerAvatar(),
+  h("div", { class: "producer-copy" }, h("h3", {}, "The Producer"), produceNote),
+  produceBtn,
+);
+
 const stage = h(
   "section",
   { class: "stage", "aria-label": "The band" },
-  h("h2", { class: "section-title" }, "The practice room"),
-  h("div", { class: "room" }, ...INSTRUMENTS.map(memberCard)),
-  h("div", { class: "song" }, h("div", { class: "song-row" }, produceBtn), produceNote),
-  h("p", { class: "credit" }, "Sounds: FluidR3 GM by Frank Wen (CC BY 3.0) and drums made in code. Replies by Firebase AI Logic."),
+  h("h2", { class: "hero-line" }, TAGLINE),
+  h("div", { class: "room-card" }, stageEl, h("div", { class: "mixer" }, ...INSTRUMENTS.map(lane))),
+  producer,
 );
 
 // Chat
 
 const thread = h("div", { class: "thread", role: "log", "aria-live": "polite" });
+const offlineBar = h("p", { class: "offline-bar", hidden: true });
 const input = h("input", { type: "text", placeholder: "Message the band, like @gus bouncier", "aria-label": "Message", autocomplete: "off" });
 const QUICK = ["@gus bouncier", "@otis like a rainy walk to school", "@nell lower and softer", "@wren more notes, keep it going", "everyone: Friday night out", "@producer make it a song"];
 
@@ -183,6 +323,7 @@ function prefill(text: string) {
 
 function scrollDown() {
   thread.scrollTop = thread.scrollHeight;
+  requestAnimationFrame(() => (thread.scrollTop = thread.scrollHeight));
 }
 
 function system(text: string) {
@@ -197,51 +338,73 @@ function myMessage(text: string) {
   scrollDown();
 }
 
+function bandFaces() {
+  return h("div", { class: "faces small" }, ...INSTRUMENTS.map(avatar));
+}
+
 function typing(instrument: Instrument | "producer" | "band"): HTMLElement {
   const who = instrument === "producer" ? "Producer" : instrument === "band" ? "The band" : band.member(instrument).name;
-  const face = instrument === "producer" ? producerAvatar() : instrument === "band" ? h("div", { class: "faces small" }, ...INSTRUMENTS.map(avatar)) : avatar(instrument);
+  const face = instrument === "producer" ? producerAvatar() : instrument === "band" ? bandFaces() : avatar(instrument);
+  const reading = instrument === "producer" ? "is writing a song plan" : "is reading your message";
   const el = h(
     "div",
     { class: "msg" },
     face,
-    h("div", { class: "bubble" }, h("div", { class: "who" }, who), h("div", { class: "typing", "aria-label": `${who} is writing` }, h("i"), h("i"), h("i"))),
+    h(
+      "div",
+      { class: "bubble" },
+      h("div", { class: "who" }, who),
+      h("div", { class: "typing-row" }, h("div", { class: "typing", "aria-label": `${who} ${reading}` }, h("i"), h("i"), h("i")), h("span", {}, reading)),
+    ),
   );
   thread.append(el);
   scrollDown();
   return el;
 }
 
-function producerAvatar(): HTMLElement {
-  return h("div", { class: "avatar" }, svg(`<svg viewBox="0 0 120 120" class="character" role="img" aria-label="Producer"><rect x="14" y="14" width="92" height="92" rx="26" fill="var(--signal)" stroke="var(--ink)" stroke-width="3"/><circle cx="44" cy="58" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><circle cx="76" cy="58" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/><circle cx="44" cy="58" r="3" fill="var(--ink)"/><circle cx="76" cy="58" r="3" fill="var(--ink)"/><path d="M40 84 H80" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>`));
-}
-
 function ranLine(source: "on_device" | "in_cloud", model: string, ms: number): HTMLElement {
-  const where = source === "on_device" ? "On this computer" : "In the cloud";
-  return h("div", { class: `ran${source === "on_device" ? " local" : ""}` }, h("span", { class: "led" }), `${where}, ${model}, ${(ms / 1000).toFixed(1)} s`);
+  const local = source === "on_device";
+  return h(
+    "div",
+    { class: `ran${local ? " local" : ""}` },
+    local ? icon.laptop() : icon.cloud(),
+    h("span", {}, h("b", {}, local ? "On this computer" : "In the cloud"), ", ", h("span", { class: "ran-model" }, `${model}, ${(ms / 1000).toFixed(1)} s`)),
+  );
 }
 
-// One part card: the new loop, what changed, and the old part one tap away.
-function partCard(c: PartChange): HTMLElement {
+// One loop card: the new loop, what changed, and the old part one tap away.
+function partCard(c: PartChange, many: boolean): HTMLElement {
   const i = c.member.instrument;
-  const card = h("div", { class: "part-card" }, h("div", { class: "part-who" }, c.member.name));
-  card.append(grid(c.after));
-  if (c.summary.length) card.append(h("div", { class: "tags" }, ...c.summary.map((s) => h("span", { class: "tag" }, s))));
+  const title = many ? `${c.member.name}'s new loop` : "The new loop";
   let showingNew = true;
+  let g = grid(c.after);
+  const label = h("span", { class: "part-who" }, title);
   const swap = h("button", { class: "chip-btn", type: "button" }, "Hear the old part");
+  const card = h("div", { class: "part-card" }, h("div", { class: "part-head" }, label, swap), g);
   swap.addEventListener("click", () => {
     showingNew = !showingNew;
     engine.setPart(i, showingNew ? c.after : c.before);
     refreshGrid(i);
     swap.textContent = showingNew ? "Hear the old part" : "Back to the new part";
+    label.textContent = showingNew ? title : "Playing the old part";
+    card.classList.toggle("old", !showingNew);
+    const next = grid(showingNew ? c.after : c.before);
+    g.replaceWith(next);
+    g = next;
   });
-  card.append(h("div", {}, swap));
+  if (c.summary.length) card.append(h("p", { class: "part-sum" }, `${c.summary.join(". ")}.`));
   if (c.fixes.length) card.append(h("div", { class: "check fixed" }, "The checker fixed a few notes:", h("ul", {}, ...c.fixes.map((x) => h("li", {}, x)))));
   return card;
 }
 
+function react(who: Instrument[], face: Face, ms = 0) {
+  for (const i of who) setFace(i, face);
+  if (ms) setTimeout(() => react(who, started ? "idle" : "sleep"), ms);
+}
+
 function directReply(r: DirectResult) {
   const one = r.changes.length === 1 ? r.changes[0].member : undefined;
-  const face = one ? avatar(one.instrument) : h("div", { class: "faces small" }, ...INSTRUMENTS.map(avatar));
+  const face = one ? avatar(one.instrument) : bandFaces();
   const bubble = h("div", { class: "bubble" }, h("div", { class: "who" }, one ? one.name : "The band", h("span", {}, one ? one.role : "everyone")));
   const msg = h("div", { class: "msg" }, face, bubble);
   if (r.error || !r.edit) {
@@ -251,11 +414,11 @@ function directReply(r: DirectResult) {
     return;
   }
   const edit = r.edit;
-  bubble.append(h("div", { class: "reply-text" }, r.reply));
-  // What the model heard, as chips. Tapping one takes that change back out; code rewrites the notes.
+  const replyEl = h("div", { class: "reply-text" }, r.reply);
+  bubble.append(replyEl);
+  // What the model heard, as chips. Tapping one takes that change back out, and code rewrites the notes.
   const heard = h("div", { class: "heard" });
   const cards = h("div", { class: "cards" });
-  const replyEl = bubble.querySelector(".reply-text")!;
   const render = () => {
     replyEl.textContent = replyFor(edit);
     const words = editWords(edit);
@@ -263,11 +426,11 @@ function directReply(r: DirectResult) {
       h("span", { class: "heard-label" }, words.length ? "Heard" : "Heard no change"),
       ...SETTINGS.filter((s) => edit[s] !== 0).map((s) => {
         const word = editWords({ ...NO_EDIT, member: edit.member, reply: "", [s]: edit[s] })[0];
-        return h("button", { class: "heard-chip", type: "button", title: "Take this change out", onclick: () => undo(s) }, word, h("span", { "aria-hidden": "true" }, " x"));
+        return h("button", { class: "heard-chip", type: "button", title: "Take this change out", "aria-label": `${word}, take this change out`, onclick: () => undo(s) }, word, icon.x());
       }),
       ...(edit.mood !== "unchanged" ? [h("span", { class: "heard-chip mood" }, `Mood: ${edit.mood}`)] : []),
     );
-    cards.replaceChildren(...r.changes.map(partCard));
+    cards.replaceChildren(...r.changes.map((c) => partCard(c, r.changes.length > 1)));
     for (const c of r.changes) refreshGrid(c.member.instrument);
   };
   const undo = (s: (typeof SETTINGS)[number]) => {
@@ -292,16 +455,27 @@ function timeline(a: Arrangement): HTMLElement {
       h(
         "div",
         { class: `sec ${s.energy}`, "data-section": String(k), style: `flex:${s.bars / total}` },
+        h("div", { class: "sec-bar" }, h("div", { class: "who-plays", title: s.instruments.map((i) => band.member(i).name).join(", ") }, ...INSTRUMENTS.map((i) => h("i", { class: s.instruments.includes(i) ? "in" : "" })))),
         h("b", {}, s.name),
-        h("div", { class: "who-plays", title: s.instruments.join(", ") }, ...INSTRUMENTS.map((i) => h("i", { class: s.instruments.includes(i) ? "in" : "" }))),
       ),
     ),
   );
 }
 
+// The model's reply can arrive cut short. Show whole sentences, never half a word.
+function wholeSentences(text: string): string {
+  const t = text.trim();
+  if (!/(\.\.\.|…)$/.test(t)) return t;
+  const body = t.replace(/(\.\.\.|…)$/, "");
+  const end = Math.max(body.lastIndexOf(". "), body.lastIndexOf("! "), body.lastIndexOf("? "));
+  if (end > 20) return body.slice(0, end + 1);
+  const space = body.lastIndexOf(" ");
+  return `${(space > 0 ? body.slice(0, space) : body).replace(/[,\s]+$/, "")}.`;
+}
+
 let activeTimeline: HTMLElement | null = null;
 function producerReply(r: ProducerResult) {
-  const bubble = h("div", { class: "bubble" }, h("div", { class: "who" }, "Producer", h("span", {}, "joins when you're online")));
+  const bubble = h("div", { class: "bubble" }, h("div", { class: "who" }, "Producer", h("span", {}, "works in the cloud")));
   const c = r.check;
   if (r.error || !c) {
     bubble.append(h("div", { class: "check rejected" }, `No song this time, because ${r.error ?? "the model didn't answer"}.`));
@@ -310,23 +484,28 @@ function producerReply(r: ProducerResult) {
     if (r.model && r.ms) bubble.append(ranLine("in_cloud", r.model, r.ms));
   } else {
     const a = c.arrangement;
-    bubble.append(h("div", { class: "reply-text" }, a.reply));
+    bubble.append(h("div", { class: "reply-text" }, wholeSentences(a.reply)));
     const tl = timeline(a);
-    const card = h("div", { class: "part-card" }, h("div", { class: "song-title" }, a.title), h("div", { class: "ran" }, `${a.sections.length} sections, ${c.seconds} seconds, ${a.key}, ${a.tempo} BPM`), tl);
-    const play = h("button", { class: "btn primary", type: "button" }, h("span", { class: "play-icon" }), "Play the song");
+    const play = h("button", { class: "btn primary", type: "button" }, icon.play(), "Play the song");
     play.addEventListener("click", async () => {
+      wake();
       activeTimeline = tl;
       await engine.playSong(a);
       setPlayLabel();
     });
-    card.append(h("div", {}, play));
+    const card = h(
+      "div",
+      { class: "part-card song-card" },
+      h("div", { class: "song-head" }, h("div", {}, h("div", { class: "song-title" }, a.title), h("div", { class: "song-meta" }, `${a.sections.length} sections, ${c.seconds} seconds`)), play),
+      tl,
+    );
     card.append(
       c.status === "ok"
-        ? h("div", { class: "check ok" }, `Checked: same key (${a.key}), same tempo (${a.tempo}), ${c.seconds} seconds long.`)
+        ? h("div", { class: "check ok" }, icon.check(), h("span", {}, `Checked: same key (${a.key}), same tempo (${a.tempo} BPM), ${c.seconds} seconds long.`))
         : h("div", { class: "check fixed" }, "The checker changed the plan:", h("ul", {}, ...c.changes.map((x) => h("li", {}, x.message)))),
     );
-    if (r.model && r.ms) card.append(ranLine("in_cloud", r.model, r.ms));
     bubble.append(card);
+    if (r.model && r.ms) bubble.append(ranLine("in_cloud", r.model, r.ms));
   }
   thread.append(h("div", { class: "msg" }, producerAvatar(), bubble));
   scrollDown();
@@ -345,23 +524,32 @@ async function send(text: string) {
   if (!t || busy) return;
   busy = true;
   input.value = "";
+  markStep(t);
   myMessage(t);
   const { target, message } = parseMessage(t);
   try {
     if (target === "producer") {
       if (!navigator.onLine) {
-        system("The Producer needs the internet. The band keeps jamming offline.");
+        system("The Producer needs the internet. The band keeps playing offline.");
         return;
       }
       const wait = typing("producer");
+      setFace("producer", "think");
       const r = await band.produce(/make it a song/i.test(message) ? undefined : message);
       wait.remove();
+      setFace("producer", r.check?.arrangement ? "happy" : "idle");
       producerReply(r);
+      setTimeout(() => setFace("producer", "idle"), 2400);
       return;
     }
+    const who: Instrument[] = target && target !== "everyone" ? [target] : [...INSTRUMENTS];
     const wait = typing(target === "everyone" || !target ? "band" : target);
+    react(who, "think");
     const r = await band.direct(message, target);
     wait.remove();
+    react(who, started ? "idle" : "sleep");
+    const answered = r.changes.map((c) => c.member.instrument);
+    if (answered.length) react(answered, "happy", 2400);
     directReply(r);
     if (!engine.playing && !hintedPlay) {
       hintedPlay = true;
@@ -372,7 +560,7 @@ async function send(text: string) {
   }
 }
 
-const composer = h("form", { class: "composer" }, input, h("button", { class: "btn primary", type: "submit" }, "Send"));
+const composer = h("form", { class: "composer" }, input, h("button", { class: "btn dark", type: "submit" }, "Send"));
 composer.addEventListener("submit", (e) => {
   e.preventDefault();
   void send(input.value);
@@ -384,37 +572,88 @@ const chat = h(
   h(
     "div",
     { class: "chat-head" },
-    h("div", { class: "faces" }, ...INSTRUMENTS.map(avatar)),
+    h("div", { class: "faces" }, ...INSTRUMENTS.map(avatar), producerAvatar()),
     h("div", {}, h("h2", { class: "chat-title" }, "Band chat"), h("div", { class: "chat-sub" }, `${BAND.map((m) => m.name).join(", ")} and the Producer`)),
   ),
+  offlineBar,
   thread,
-  h("div", { class: "quick" }, ...QUICK.map((q) => h("button", { type: "button", onclick: () => void send(q) }, q))),
+  h("div", { class: "quick", role: "group", "aria-label": "Message ideas" }, ...QUICK.map((q) => h("button", { type: "button", onclick: () => void send(q) }, q))),
   composer,
 );
 
-// Playhead and bounce
+// Footer
+
+const footTry = h("button", { class: "btn primary", type: "button", onclick: () => { window.scrollTo({ top: 0, behavior: "smooth" }); openTry(); } }, "Try it in 3 messages");
+const footer = h(
+  "footer",
+  { class: "foot" },
+  h("div", { class: "foot-brand" }, h("p", { class: "wordmark foot-mark" }, logo(), "Band Chat"), h("p", { class: "foot-tag" }, TAGLINE), footTry),
+  h(
+    "nav",
+    { class: "foot-cols", "aria-label": "Footer" },
+    h("div", {}, h("h3", {}, "Product"), h("ul", {}, h("li", {}, h("a", { href: `${REPO_URL}#how-it-works` }, "How it works")), h("li", {}, h("a", { href: "#top" }, "Open the practice room")))),
+    h("div", {}, h("h3", {}, "Developers"), h("ul", {}, h("li", {}, h("a", { href: REPO_URL }, "Source code")), h("li", {}, h("a", { href: `${REPO_URL}/blob/main/LICENSE` }, "Licence, Apache 2.0")))),
+    h("div", {}, h("h3", {}, "Credits"), h("ul", {}, h("li", {}, "Sounds: FluidR3 GM by Frank Wen, CC BY 3.0"), h("li", {}, "Drums made in code"))),
+  ),
+  h("div", { class: "foot-base" }, h("p", {}, "Built with Firebase AI Logic, Chrome's built-in model and Tone.js"), h("p", {}, "© 2026 Band Chat")),
+);
+
+// Playhead, bounce and the drummer's sticks
 
 engine.onStep((step) => {
   for (const i of INSTRUMENTS) {
-    const g = memberCards.get(i)!.grid;
+    const g = lanes.get(i)!.grid;
     const span = g.children.length;
     g.querySelector(".now")?.classList.remove("now");
     g.children[step % span]?.classList.add("now");
   }
+  if (step % 4 === 0) {
+    const gus = figures.get("drums")!;
+    gus.classList.add("tap");
+    setTimeout(() => gus.classList.remove("tap"), 110);
+  }
 });
 engine.onNote((i) => {
-  const av = memberCards.get(i)!.avatar;
-  av.classList.add("hit");
-  setTimeout(() => av.classList.remove("hit"), 90);
+  const fig = figures.get(i)!;
+  fig.classList.add("hit");
+  setTimeout(() => fig.classList.remove("hit"), 100);
 });
 
-document.getElementById("root")!.append(header, h("main", { class: "app" }, stage, chat));
+document.getElementById("root")!.append(header, h("main", { class: "app", id: "top" }, stage, chat), footer);
+for (const i of INSTRUMENTS) setFace(i, "sleep");
 setPlayLabel();
 setTempo(0);
-system(`${BAND.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")} are in the practice room, jamming in ${keyName(band.key)}. Press Play, then message one of them.`);
+system(`${BAND.map((m) => m.name).join(", ").replace(/, ([^,]*)$/, " and $1")} are jamming in ${keyName(band.key)}. Message one of them to change their part, or start here:`);
+thread.append(h("div", { class: "try-card" }, h("p", { class: "try-title" }, "Try it in 3 messages"), tryList()));
 void refreshStatus();
 window.addEventListener("online", () => void refreshStatus());
 window.addEventListener("offline", () => void refreshStatus());
 
 // For screenshots and manual testing.
 (window as unknown as { bandChat: unknown }).bandChat = { band, send, refreshStatus, status: () => deviceStatus };
+
+// Dev only: render replies from fixtures, so screenshots need no model call.
+if (import.meta.env.DEV) {
+  void import("./ui/dev-fixtures.ts").then((m) =>
+    m.install({
+      band,
+      myMessage,
+      markStep,
+      directReply: (r: DirectResult) => {
+        directReply(r);
+        react(r.changes.map((c) => c.member.instrument), "happy");
+      },
+      producerReply: (r: ProducerResult) => {
+        producerReply(r);
+        setFace("producer", "happy");
+      },
+      think: (who: Instrument | "producer") => (who === "producer" ? setFace("producer", "think") : react([who], "think")),
+      typing: (who: Instrument | "producer") => void typing(who),
+      wake,
+      setStatus: (s?: OnDeviceStatus) => {
+        statusOverride = s;
+        return refreshStatus();
+      },
+    }),
+  );
+}
