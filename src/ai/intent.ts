@@ -1,0 +1,60 @@
+// Reads a message on this computer: Chrome's built-in model, through Firebase AI Logic hybrid inference,
+// answers with an edit request constrained by a JSON schema. It falls back to the cloud model when the
+// built-in model isn't there (or always uses one side, if asked).
+
+import { getGenerativeModel, InferenceMode, type GenerativeModel } from "firebase/ai";
+import { ai } from "./firebase.ts";
+import { modelName } from "./models.ts";
+import { editPrompt, editSchema } from "./intent-prompt.ts";
+import type { JamMode } from "./jam.ts";
+
+export interface EditAnswer {
+  raw: string;
+  source: "on_device" | "in_cloud";
+  model: string;
+  ms: number;
+}
+
+const CREATE_OPTIONS = {
+  expectedInputs: [{ type: "text" as const, languages: ["en"] }],
+  expectedOutputs: [{ type: "text" as const, languages: ["en"] }],
+};
+
+const MODE: Record<JamMode, InferenceMode> = {
+  prefer_on_device: InferenceMode.PREFER_ON_DEVICE,
+  only_on_device: InferenceMode.ONLY_ON_DEVICE,
+  only_in_cloud: InferenceMode.ONLY_IN_CLOUD,
+};
+
+const cache = new Map<string, GenerativeModel>();
+
+async function editModel(mode: JamMode): Promise<{ model: GenerativeModel; cloud: string }> {
+  const cloud = await modelName("bandchat_jam_cloud_model");
+  const k = `${mode}:${cloud}`;
+  let model = cache.get(k);
+  if (!model) {
+    model = getGenerativeModel(ai, {
+      mode: MODE[mode],
+      onDeviceParams: { createOptions: CREATE_OPTIONS, promptOptions: { responseConstraint: editSchema("device") } },
+      inCloudParams: {
+        model: cloud,
+        generationConfig: { responseMimeType: "application/json", responseJsonSchema: editSchema("cloud"), temperature: 0 },
+      },
+    });
+    cache.set(k, model);
+  }
+  return { model, cloud };
+}
+
+export async function askEdit(message: string, mode: JamMode): Promise<EditAnswer> {
+  const started = performance.now();
+  const { model, cloud } = await editModel(mode);
+  const result = await model.generateContent(editPrompt(message));
+  const source = result.response.inferenceSource === "on_device" ? "on_device" : "in_cloud";
+  return {
+    raw: result.response.text(),
+    source,
+    model: source === "on_device" ? "Gemini Nano in Chrome" : cloud,
+    ms: Math.round(performance.now() - started),
+  };
+}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Edit requests: measurement run</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; max-width: 900px; }
+      pre { background: #f2f2ee; padding: 12px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Edit requests: measurement run</h1>
+    <p>Runs every case in <code>cases.json</code> once through Firebase AI Logic and through the word list, then saves the raw answers. Start it from the console: <code>measure.run("only_on_device", "label")</code>.</p>
+    <pre id="out">Loading</pre>
+    <script type="module" src="/src/eval/run-page.ts"></script>
+  </body>
+</html>

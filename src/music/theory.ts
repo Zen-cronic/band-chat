@@ -23,9 +23,9 @@ export const LENGTHS = ["sixteenth", "eighth", "quarter", "half", "whole"] as co
 export type NoteLength = (typeof LENGTHS)[number];
 export const LENGTH_STEPS: Record<NoteLength, number> = { sixteenth: 1, eighth: 2, quarter: 4, half: 8, whole: 16 };
 
-export const VELOCITIES = ["soft", "medium", "loud"] as const;
+export const VELOCITIES = ["faint", "soft", "medium", "loud"] as const;
 export type Velocity = (typeof VELOCITIES)[number];
-export const VELOCITY_GAIN: Record<Velocity, number> = { soft: 0.45, medium: 0.7, loud: 0.95 };
+export const VELOCITY_GAIN: Record<Velocity, number> = { faint: 0.28, soft: 0.45, medium: 0.7, loud: 0.95 };
 
 // General MIDI drum numbers 36-51. Every one maps to a sound in the kit.
 export const DRUM_SOUNDS: Record<number, string> = {

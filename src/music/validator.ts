@@ -94,7 +94,7 @@ function parse(raw: unknown): unknown {
 // Strong steps are the beats: 0, 4, 8, 12 in each bar.
 const strength = (index: number) => (index % 4 === 0 ? 3 : index % 2 === 0 ? 2 : 1);
 
-function soundingAt(part: Part, index: number): number[] {
+export function soundingAt(part: Part, index: number): number[] {
   const loop = part.bars * STEPS_PER_BAR;
   const at = index % loop;
   return part.steps
@@ -105,7 +105,7 @@ function soundingAt(part: Part, index: number): number[] {
     .map((s) => s.pitch);
 }
 
-const clashes = (a: number, b: number) => {
+export const clashes = (a: number, b: number) => {
   const iv = Math.abs(a - b) % 12;
   return iv === 1 || iv === 11;
 };
