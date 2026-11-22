@@ -8,6 +8,8 @@ Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melod
 
 ## How it works
 
+![How Band Chat works: the model on your computer picks what to change, code writes the notes, and the cloud arranges the song](docs/architecture.png)
+
 The model on your computer only decides **who** a message is for and **which way** four settings move. Code writes every note.
 
 | Step | Where it runs | What it does |
