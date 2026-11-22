@@ -1,7 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAI, GoogleAIBackend } from "firebase/ai";
-import { firebaseConfig } from "./firebase-config.ts";
+import { firebaseConfig, recaptchaSiteKey } from "./firebase-config.ts";
 
 // On localhost App Check uses a registered debug token from .env.local (ignored by git).
 // With `true`, the SDK prints a fresh token to the console to register instead.
@@ -13,7 +13,7 @@ export const app = initializeApp(firebaseConfig);
 
 // A hosted build needs a reCAPTCHA Enterprise site key registered for this web app. Without one, App Check
 // isn't started: the band still answers on this computer, and cloud calls fail with a plain message.
-const siteKey = import.meta.env.VITE_RECAPTCHA_ENTERPRISE_SITE_KEY;
+const siteKey = recaptchaSiteKey;
 export const appCheck =
   import.meta.env.DEV || siteKey
     ? initializeAppCheck(app, {
