@@ -132,6 +132,7 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
   const tally = new Map<ChangeKind, number>();
   const note = (kind: ChangeKind, n = 1) => tally.set(kind, (tally.get(kind) ?? 0) + n);
   const touched = new Set<number>(); // input positions that were moved, shortened or dropped
+  const repeats = new Set<number>(); // exact repeats of a note already there (the model wrote a step twice)
 
   const rawSteps = data.steps as unknown[];
   const notesIn = rawSteps.length;
@@ -208,6 +209,7 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
     if (seen.has(k)) {
       note("duplicate");
       touched.add(s.from);
+      repeats.add(s.from);
       return false;
     }
     seen.add(k);
@@ -288,8 +290,12 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
   if (onsetsTotal < spec.minOnsetsPerBar) {
     return reject("Nothing playable was left after the checks.", notesIn);
   }
-  if (notesIn > 0 && touched.size / notesIn > MAX_CHANGED_SHARE) {
-    return reject(`Too much had to change (${touched.size} of ${notesIn} notes).`, notesIn);
+  // Dropping a repeated note changes nothing you can hear, so repeats don't count toward the limit.
+  // (notesChanged still counts them.)
+  const audible = [...touched].filter((i) => !repeats.has(i)).length;
+  const distinct = notesIn - repeats.size;
+  if (distinct > 0 && audible / distinct > MAX_CHANGED_SHARE) {
+    return reject(`Too much had to change (${audible} of ${distinct} notes).`, notesIn);
   }
 
   steps.sort((a, b) => a.index - b.index || a.pitch - b.pitch);

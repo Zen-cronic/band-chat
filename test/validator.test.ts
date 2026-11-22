@@ -147,3 +147,17 @@ test("too-short plans are lengthened, too-long ones shortened, tiny ones rejecte
   assert.equal(long.arrangement!.sections.length, 6);
   assert.equal(checkArrangement(plan({ sections: [{ name: "verse", bars: 8, instruments: ["drums"], energy: "low", fill: false }] }), jam).status, "rejected");
 });
+
+test("a velocity-only change is not the same part", () => {
+  const softer = { ...SEED_PARTS.lead, steps: SEED_PARTS.lead.steps.map((s) => ({ ...s, velocity: "soft" as const })) };
+  assert.equal(similarity(softer, SEED_PARTS.lead), 1);
+  assert.ok(similarity(softer, SEED_PARTS.lead, "full") < 0.9);
+});
+
+test("a part written out twice keeps one copy instead of being refused", () => {
+  const once = [0, 4, 8, 12].map((index) => ({ index, pitch: 38, length: "eighth", velocity: "medium" }));
+  const r = checkPart(reply({ instrument: "bass", steps: [...once, ...once.map((s) => ({ ...s, length: "quarter" }))] }), "bass", ctx("bass"));
+  assert.equal(r.status, "fixed");
+  assert.equal(r.part!.steps.length, 4);
+  assert.equal(r.notesChanged, 4);
+});

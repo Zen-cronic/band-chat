@@ -53,12 +53,14 @@ export function jamPrompt(input: JamPromptInput): string {
     `The rest of the band:`,
     others,
     ``,
-    `Your part now, as [index, pitch, length, velocity]: ${compact(parts[instrument])}`,
+    take
+      ? `Your old part was ${describe(parts[instrument])}. Your last answer copied it note for note, so start from a fresh idea and don't reuse those steps.`
+      : `Your part now, as [index, pitch, length, velocity]: ${compact(parts[instrument])}`,
     ``,
     `Message: "${message.replace(/"/g, "'")}"`,
     ``,
     `Answer in JSON with your whole new part. In "reply", say what you changed in under 12 words, like a bandmate in a group chat. ${HOUSE_STYLE}`,
-    take ? `Your last answer was the same as before. Try a clearly different idea this time (take ${take}).` : "",
+    take ? `Write a clearly different part this time (take ${take}).` : "",
   ]
     .filter((l, i, a) => l !== "" || a[i - 1] !== "")
     .join("\n")

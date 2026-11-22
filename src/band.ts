@@ -106,14 +106,14 @@ export class Band {
         result.check = check;
         result.ms += answer.ms;
         // A common failure: two different requests get the same part. If the part didn't really change, ask once more.
-        if (check.part && take === 1 && similarity(check.part, before) >= SAME_PART_THRESHOLD) {
+        if (check.part && take === 1 && similarity(check.part, before, "full") >= SAME_PART_THRESHOLD) {
           result.retried = true;
           continue;
         }
         break;
       }
       const check = result.check!;
-      result.same = !!check.part && similarity(check.part, before) >= SAME_PART_THRESHOLD;
+      result.same = !!check.part && similarity(check.part, before, "full") >= SAME_PART_THRESHOLD;
       if (check.part) {
         result.after = check.part;
         this.engine.setPart(instrument, check.part);
@@ -136,6 +136,10 @@ export class Band {
       entry.changes = [JSON.stringify(describeError(e))];
     }
     this.log.push(entry);
+    if (import.meta.env.DEV) {
+      const ua = /Chrome\/(\d+)/.exec(navigator.userAgent)?.[1];
+      void fetch("/__runlog", { method: "POST", body: JSON.stringify({ ...entry, chrome: ua, mode: this.mode }) }).catch(() => undefined);
+    }
     return result;
   }
 
