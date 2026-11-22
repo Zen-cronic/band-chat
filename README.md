@@ -12,7 +12,7 @@ The model on your computer only decides **who** a message is for and **which way
 
 | Step | Where it runs | What it does |
 |---|---|---|
-| Read the message | **On this computer**: Chrome's built-in model through Firebase AI Logic hybrid inference (`InferenceMode.PREFER_ON_DEVICE`; "This computer only" uses `ONLY_ON_DEVICE`). A JSON schema (`responseConstraint`) constrains the answer. Without the built-in model, `gemini-3.5-flash-lite` answers in the cloud | Returns the member, density, register, swing and brightness (each from -2 to 2), and a mood |
+| Read the message | **On this computer**: Chrome's built-in model through Firebase AI Logic hybrid inference (`InferenceMode.PREFER_ON_DEVICE`, or `ONLY_ON_DEVICE` with "This computer only"). A JSON schema (`responseConstraint`) constrains the answer. Without the built-in model, `gemini-3.5-flash-lite` answers in the cloud | Returns the member, density, register, swing and brightness (each from -2 to 2), and a mood |
 | Write the notes | Code, in the browser (`src/music/compose.ts`) | Moves each setting's own measure the asked way: notes per bar, average pitch, share of notes off the beat, and how hard notes are played. A seed from the message picks among equally good choices, so "Another take" sounds different |
 | Check | Code (`src/music/validator.ts`) | Key, range, grid, notes per step, and clashes on the beat. The composer keeps clear of every check, and any fix would show in the chat |
 | Arrange a song | **In the cloud**: Firebase AI Logic with the Gemini Developer API. The model name comes from Remote Config (`bandchat_producer_model`, default `gemini-3.5-flash-lite`) | Plans 3 to 6 sections: who plays in each, the energy, and drum fills. Code keeps the key, the tempo and a length of 45 to 120 seconds |
@@ -30,7 +30,7 @@ The model on your computer only decides **who** a message is for and **which way
 | Product | Job |
 |---|---|
 | Firebase AI Logic (hybrid inference, web) | Reads every message on the device, with the cloud as the fallback. Arranges songs in the cloud |
-| Firebase App Check (reCAPTCHA Enterprise; a debug token on localhost) | Protects the cloud model calls |
+| Firebase App Check (reCAPTCHA Enterprise, or a debug token on localhost) | Protects the cloud model calls |
 | Firebase Remote Config | Holds the cloud model names, so they can change without a release |
 | Firebase Hosting | Serves the web app |
 
@@ -41,9 +41,9 @@ Not used, on purpose:
 ## How we measured it
 
 `eval/edit-requests/` holds 50 messages written by a separate author. The author worked from a short spec (the four settings, the band and the labelling rules) and never saw the prompt or the word list. The mix:
-- 20 plain edits ("@gus can you hit a bit harder");
-- 15 everyday scenes ("gus play it like a lazy sunday doing laundry");
-- 10 negations and complaints ("the bass is kinda drowning out the melody");
+- 20 plain edits ("@gus can you hit a bit harder"),
+- 15 everyday scenes ("gus play it like a lazy sunday doing laundry"),
+- 10 negations and complaints ("the bass is kinda drowning out the melody"),
 - 5 for the whole band ("too many things going on at once, can everyone leave more room").
 
 Each message has the expected member and, for each setting, one of: up, down, "leave it" or "either way". A message counts as right when the member is right and every expected up or down moved that way. The pass bars were set before the run.
@@ -76,7 +76,7 @@ The composer has its own tests (`test/compose.test.ts`). For every member, setti
 
 1. `npm install`
 2. Set up App Check on localhost:
-   - register a debug token for the web app: `npx firebase-tools appcheck:debugtokens:create <uuid> --app <web app id> --no-save-local --project <project id>`;
+   - register a debug token for the web app: `npx firebase-tools appcheck:debugtokens:create <uuid> --app <web app id> --no-save-local --project <project id>`,
    - put it in `.env.local` (ignored by git) as `VITE_APPCHECK_DEBUG_TOKEN=<uuid>`. See `.env.example`.
 3. `npm run dev`, then open http://localhost:5419 in Chrome on desktop (139 or newer).
 
