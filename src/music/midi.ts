@@ -84,7 +84,7 @@ export interface MidiInput {
   loopBars: number;
 }
 
-export function songToMidi({ title, tempo, parts, arrangement, loopBars }: MidiInput): Uint8Array {
+export function songToMidi({ title, tempo, parts, arrangement, loopBars }: MidiInput): Uint8Array<ArrayBuffer> {
   const sections = arrangement?.sections ?? [{ name: "verse" as const, bars: loopBars * 4, instruments: INSTRUMENTS, energy: "medium" as const, fill: false }];
   const notes: Record<Instrument, NoteEvent[]> = { drums: [], bass: [], keys: [], lead: [] };
   let bar = 0;

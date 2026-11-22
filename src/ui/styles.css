@@ -5,7 +5,10 @@
 @import "@fontsource/figtree/700.css";
 @import "@fontsource/martian-mono/500.css";
 
-/* Tokens. One loud colour (--signal) on a neutral room. Text never sits in --signal on a light ground. */
+/* Tokens. One loud colour (--signal, cue pink) on a neutral room.
+   Contrast: ink on pink 5.33, pink on ink 5.33 (both pass AA for small text). White on pink is 3.39, so text on
+   pink is always ink. Pink on the light room is 2.90-3.39, so pink shapes carry a 2px ink edge and pink is never
+   text on a light ground; use --signal-deep (5.05 on --bg) if small pink text on light is ever needed. */
 :root {
   --bg: #ededeb;
   --bg-2: #e1e1de;
@@ -13,9 +16,10 @@
   --ink: #161616;
   --ink-2: #4f4f4a;
   --line: #cfcec7;
-  --signal: #ffc414;
+  --signal: #ff3d77;
+  --signal-deep: #c4134d;
   --on-signal: #161616;
-  --notice: #ffe7a3;
+  --notice: #ffd9e5;
   --felt-charcoal: #3a3936;
   --felt-grey: #d3d2cc;
   --wall: #e5e5e2;
@@ -1658,4 +1662,19 @@ button {
   width: 26px;
   height: 26px;
   margin-right: -8px;
+}
+
+/* Producer actions: make a song, or keep the loop as a MIDI file */
+.producer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+@media (max-width: 720px) {
+  .producer-actions {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }

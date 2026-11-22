@@ -6,6 +6,7 @@ import { characterSvg, figureSvg, producerSvg } from "./ui/characters.ts";
 import { BAND, LOOP_BARS } from "./music/seed.ts";
 import { INSTRUMENTS, STEPS_PER_BAR, keyName, type Instrument } from "./music/theory.ts";
 import type { Arrangement, Part } from "./music/schema.ts";
+import { midiFileName, songToMidi } from "./music/midi.ts";
 
 const band = new Band();
 const engine = band.engine;
@@ -291,14 +292,26 @@ function refreshGrid(instrument: Instrument) {
   entry.grid = next;
 }
 
+// A MIDI file of the loop or the song, saved by the browser. Code only, no model.
+function downloadMidi(title: string, arrangement?: Arrangement) {
+  const bytes = songToMidi({ title, tempo: band.tempo, parts: engine.allParts(), arrangement, loopBars: LOOP_BARS });
+  const url = URL.createObjectURL(new Blob([bytes], { type: "audio/midi" }));
+  const a = h("a", { href: url, download: midiFileName(title) });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
 const produceBtn = h("button", { class: "btn dark", type: "button", onclick: () => void send("@producer make it a song") }, "Make it a song");
+const loopMidiBtn = h("button", { class: "chip-btn midi-loop", type: "button", onclick: () => downloadMidi("Band Chat loop") }, "Download the loop (MIDI)");
 const produceNote = h("p", { class: "producer-note" }, "");
 const producer = h(
   "div",
   { class: "producer-panel" },
   producerAvatar(),
   h("div", { class: "producer-copy" }, h("h3", {}, "The Producer"), produceNote),
-  produceBtn,
+  h("div", { class: "producer-actions" }, produceBtn, loopMidiBtn),
 );
 
 const stage = h(
@@ -360,6 +373,28 @@ function typing(instrument: Instrument | "producer" | "band"): HTMLElement {
   thread.append(el);
   scrollDown();
   return el;
+}
+
+// While a cloud call waits under the free limit, the typing line says so and counts down. The loop keeps playing.
+function waitNotice(el: HTMLElement, who: string) {
+  let timer: ReturnType<typeof setInterval> | undefined;
+  return (seconds: number) => {
+    const line = el.querySelector(".typing-row span");
+    if (!line) return;
+    clearInterval(timer);
+    let left = seconds;
+    const show = () => (line.textContent = `${who} is busy, trying again in ${left} s`);
+    show();
+    timer = setInterval(() => {
+      left -= 1;
+      if (left <= 0 || !el.isConnected) {
+        clearInterval(timer);
+        if (el.isConnected) line.textContent = `${who} is trying again`;
+        return;
+      }
+      show();
+    }, 1000);
+  };
 }
 
 function ranLine(source: "on_device" | "in_cloud", model: string, ms: number): HTMLElement {
@@ -498,6 +533,7 @@ function producerReply(r: ProducerResult) {
       { class: "part-card song-card" },
       h("div", { class: "song-head" }, h("div", {}, h("div", { class: "song-title" }, a.title), h("div", { class: "song-meta" }, `${a.sections.length} sections, ${c.seconds} seconds`)), play),
       tl,
+      h("div", { class: "row" }, h("button", { class: "chip-btn midi-song", type: "button", onclick: () => downloadMidi(a.title, a) }, "Download the song (MIDI)")),
     );
     card.append(
       c.status === "ok"
@@ -505,7 +541,8 @@ function producerReply(r: ProducerResult) {
         : h("div", { class: "check fixed" }, "The checker changed the plan:", h("ul", {}, ...c.changes.map((x) => h("li", {}, x.message)))),
     );
     bubble.append(card);
-    if (r.model && r.ms) bubble.append(ranLine("in_cloud", r.model, r.ms));
+    if (r.cached) bubble.append(h("div", { class: "ran" }, "Same loop as before, so this is the plan you already have. No new cloud call."));
+    else if (r.model && r.ms) bubble.append(ranLine("in_cloud", r.model, r.ms));
   }
   thread.append(h("div", { class: "msg" }, producerAvatar(), bubble));
   scrollDown();
@@ -535,7 +572,7 @@ async function send(text: string) {
       }
       const wait = typing("producer");
       setFace("producer", "think");
-      const r = await band.produce(/make it a song/i.test(message) ? undefined : message);
+      const r = await band.produce(/make it a song/i.test(message) ? undefined : message, waitNotice(wait, "The Producer"));
       wait.remove();
       setFace("producer", r.check?.arrangement ? "happy" : "idle");
       producerReply(r);
@@ -545,7 +582,7 @@ async function send(text: string) {
     const who: Instrument[] = target && target !== "everyone" ? [target] : [...INSTRUMENTS];
     const wait = typing(target === "everyone" || !target ? "band" : target);
     react(who, "think");
-    const r = await band.direct(message, target);
+    const r = await band.direct(message, target, waitNotice(wait, "The cloud model"));
     wait.remove();
     react(who, started ? "idle" : "sleep");
     const answered = r.changes.map((c) => c.member.instrument);

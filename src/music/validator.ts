@@ -70,7 +70,7 @@ const MAX_CHANGED_SHARE = 0.5;
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 // Model-written chat lines follow the UI's house style: short, no middle dots, no semicolons, no emoji.
-export function cleanReply(text: unknown, fallback: string): string {
+export function cleanReply(text: unknown, fallback: string, max = 90): string {
   if (typeof text !== "string") return fallback;
   const cleaned = text
     .replace(/\s*[\u00B7\u2022;]\s*/g, ", ")
@@ -78,7 +78,12 @@ export function cleanReply(text: unknown, fallback: string): string {
     .replace(/\s+/g, " ")
     .trim();
   if (!cleaned) return fallback;
-  return cleaned.length > 90 ? `${cleaned.slice(0, 87).trimEnd()}...` : cleaned;
+  if (cleaned.length <= max) return cleaned;
+  // Too long: keep whole sentences, or else whole words, and end with a full stop. Never half a word.
+  const head = cleaned.slice(0, max);
+  const end = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+  if (end > max / 3) return head.slice(0, end + 1);
+  return `${head.slice(0, head.lastIndexOf(" ")).replace(/[,\s]+$/, "")}.`;
 }
 
 function parse(raw: unknown): unknown {
@@ -419,7 +424,7 @@ export function checkArrangement(raw: unknown, jam: { key: Key; tempo: number; l
     key: jamKey,
     tempo: jam.tempo,
     sections,
-    reply: cleanReply(data.reply, "Here's a full song from your jam."),
+    reply: cleanReply(data.reply, "Here's a full song from your jam.", 280),
   };
   return { status: changes.length ? "fixed" : "ok", arrangement, changes, seconds: Math.round(total()) };
 }
