@@ -1931,3 +1931,213 @@ body.fresh .quick {
     display: none;
   }
 }
+
+/* Round 2: the band is the hero on open ground. The chat is a conversation, not a panel. */
+
+@media (min-width: 761px) {
+  .app {
+    grid-template-columns: minmax(560px, 1.3fr) minmax(400px, 1fr);
+    gap: 64px;
+    padding: 28px 56px 32px;
+  }
+}
+
+/* The room: no frame and no wall. The band stands on its rug on the page itself. */
+.room-card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.stage-room {
+  background: none;
+  border-bottom: 0;
+  height: clamp(250px, 22vw, 320px);
+}
+.rug {
+  bottom: 12px;
+}
+
+/* The mixer: open rows on a hairline, under the band */
+.mixer {
+  padding: 18px 0 0;
+  border-top: 2px solid var(--ink);
+  background: none;
+}
+.lane + .lane {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+/* The Producer sits on a soft ground, no outline */
+.producer-panel {
+  border: 0;
+  background: var(--bg-2);
+  border-radius: var(--r-xl);
+  padding: 14px 18px 14px 14px;
+}
+
+/* Chat: messages on the page, a floating composer */
+.chat {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.chat-head {
+  border-bottom: 0;
+  padding: 4px 0 8px;
+}
+.chat-head .faces {
+  display: none;
+}
+.chat-title {
+  font-size: 18px;
+  margin: 0;
+  color: var(--ink-2);
+}
+.thread {
+  background: none;
+  padding: 8px 2px 16px;
+}
+.quick {
+  border-top: 0;
+  padding: 0 0 8px;
+}
+.composer {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  padding: 6px 6px 6px 8px;
+  margin-top: 4px;
+}
+.composer input {
+  border: 0;
+  background: none;
+}
+.composer input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.composer:focus-within {
+  box-shadow: 0 0 0 4px var(--signal);
+}
+
+/* Each welcome message wears its player's trait */
+.welcome-drums .bubble {
+  border-radius: 28px 28px 28px 8px;
+  padding-top: 22px;
+  position: relative;
+}
+.welcome-drums .bubble::before {
+  /* four beats, the first one loud */
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 14px;
+  width: 58px;
+  height: 8px;
+  background:
+    radial-gradient(circle, var(--signal) 0 3.5px, transparent 4px) 0 0 / 16px 8px no-repeat,
+    radial-gradient(circle, var(--ink) 0 3px, transparent 3.5px) 16px 0 / 42px 8px repeat-x;
+  background-size: 16px 8px, 14px 8px;
+}
+.welcome-keys .bubble {
+  border-radius: 18px 18px 6px 6px;
+  padding-bottom: 26px;
+  position: relative;
+  overflow: hidden;
+}
+.welcome-keys .bubble::after {
+  /* a strip of piano keys along the bottom edge */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  border-top: 2px solid var(--ink);
+  background:
+    repeating-linear-gradient(to right, transparent 0 9px, var(--ink) 9px 15px, transparent 15px 16px, transparent 16px 25px, var(--ink) 25px 31px, transparent 31px 48px) top / 100% 8px no-repeat,
+    repeating-linear-gradient(to right, var(--surface) 0 15px, var(--ink) 15px 16px);
+}
+.welcome-producer .bubble {
+  /* a cassette label: square corners, two reels */
+  border-radius: 10px;
+  background: var(--bg-2);
+  position: relative;
+  padding-right: 74px;
+}
+.welcome-producer .bubble::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 48px;
+  height: 22px;
+  background:
+    radial-gradient(circle, var(--ink) 0 3px, var(--surface) 3.5px 8px, var(--ink) 8.5px 10px, transparent 10.5px) 0 0 / 22px 22px no-repeat,
+    radial-gradient(circle, var(--ink) 0 3px, var(--surface) 3.5px 8px, var(--ink) 8.5px 10px, transparent 10.5px) 26px 0 / 22px 22px no-repeat;
+}
+
+/* Phone: two header rows. Logo and Play, then where replies run, More, and the start-here button. */
+@media (max-width: 760px) {
+  .top {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo . play" "where where try";
+    align-items: center;
+    row-gap: 8px;
+  }
+  .wordmark {
+    grid-area: logo;
+  }
+  .transport {
+    grid-area: play;
+    width: auto;
+  }
+  .transport .play {
+    flex: none;
+    padding: 8px 18px;
+  }
+  .where {
+    grid-area: where;
+    width: auto;
+    justify-content: flex-start;
+  }
+  .try-wrap {
+    grid-area: try;
+    margin-left: 0;
+  }
+  .status {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .more-pop {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* Empty steps read as slots on the open ground */
+.mixer .cell {
+  background: var(--wall-2);
+}
+.mixer .cell.beat {
+  background: var(--floor);
+}
+.mixer .cell.on {
+  background: var(--ink);
+}
+@media (min-width: 761px) {
+  .stage-room {
+    height: clamp(230px, 18vw, 280px);
+  }
+  .stage {
+    gap: 10px;
+  }
+  .hero {
+    margin-top: 0;
+  }
+}

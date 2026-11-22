@@ -695,7 +695,7 @@ for (const [who, line, msg] of WELCOME) {
   thread.append(
     h(
       "div",
-      { class: "msg welcome" },
+      { class: `msg welcome welcome-${who}` },
       who === "producer" ? producerAvatar() : avatar(who),
       h("div", { class: "bubble" }, h("div", { class: "who" }, name), h("div", { class: "reply-text" }, line), h("div", { class: "row" }, h("button", { class: "chip-btn suggest", type: "button", onclick: () => void send(msg) }, msg.replace("@producer make it a song", "Make it a song")))),
     ),
