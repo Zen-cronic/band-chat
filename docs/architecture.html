@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Band Chat: how it works</title>
+<style>
+  :root {
+    --bg: #eeeeea; --surface: #ffffff; --ink: #161616; --muted: #5c5c57; --signal: #ff4a1c; --line: #d8d7d1;
+    --display: "Baloo 2", "Arial Rounded MT Bold", sans-serif; --body: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); }
+  .frame { width: 1600px; height: 1000px; box-sizing: border-box; padding: 56px 64px; display: grid; grid-template-rows: auto 1fr auto; gap: 28px; }
+  h1 { font: 800 56px/1 var(--display); margin: 0; }
+  h1 em { font-style: normal; color: var(--signal); }
+  .lanes { display: grid; grid-template-rows: 1fr 1fr; gap: 26px; }
+  .lane { border: 3px solid var(--ink); border-radius: 28px; padding: 22px 26px 26px; background: var(--surface); position: relative; }
+  .lane.cloud { background: var(--bg); border-style: dashed; }
+  .lane-label { font: 800 24px/1 var(--display); margin: 0 0 16px; display: flex; gap: 12px; align-items: center; }
+  .pill { font: 700 15px/1 var(--body); padding: 7px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--signal); }
+  .lane.cloud .pill { background: var(--surface); }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; align-items: stretch; }
+  .box { border: 3px solid var(--ink); border-radius: 20px; padding: 16px 18px; background: var(--surface); position: relative; }
+  .box.model { background: var(--signal); }
+  .box b { display: block; font: 800 24px/1.05 var(--display); margin-bottom: 6px; }
+  .box p { margin: 0; font-size: 17px; line-height: 1.3; }
+  .box small { display: block; margin-top: 8px; font: 600 13px/1.2 ui-monospace, monospace; color: var(--ink); opacity: .75; }
+  .box:not(:last-child)::after { content: ""; position: absolute; right: -19px; top: 50%; width: 18px; height: 3px; background: var(--ink); }
+  .who { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .foot { display: flex; justify-content: space-between; font-size: 17px; color: var(--muted); }
+  .foot b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <h1>The model picks <em>what to change</em>. Code writes the notes.</h1>
+  <div class="lanes">
+    <section class="lane">
+      <div class="lane-label">On this computer <span class="pill">offline, every message</span></div>
+      <div class="row">
+        <div class="box"><span class="who">You</span><b>"@gus bouncier"</b><p>A message to one band member, or everyone.</p></div>
+        <div class="box model"><span class="who">Firebase AI Logic, hybrid</span><b>Chrome's built-in model</b><p>Reads it into who, and which way four settings move.</p><small>responseConstraint schema</small></div>
+        <div class="box"><span class="who">You see it</span><b>Heard: Bouncier</b><p>Each change is a chip. Tap one to take it out.</p></div>
+        <div class="box"><span class="who">Code</span><b>Composer + checker</b><p>Writes the notes, in key and in time. Same request, new take.</p></div>
+        <div class="box"><span class="who">Code</span><b>The band plays it</b><p>From the next bar. Tone.js, bundled samples.</p></div>
+      </div>
+    </section>
+    <section class="lane cloud">
+      <div class="lane-label">In the cloud <span class="pill">when you're online</span></div>
+      <div class="row">
+        <div class="box"><span class="who">You</span><b>"Make it a song"</b><p>The whole band's loop goes to the Producer.</p></div>
+        <div class="box model"><span class="who">Firebase AI Logic</span><b>gemini-3.5-flash-lite</b><p>Plans 3 to 6 sections, who plays, energy, fills.</p><small>model name in Remote Config</small></div>
+        <div class="box"><span class="who">Code</span><b>Song check</b><p>Same key, same tempo, 45 to 120 seconds.</p></div>
+        <div class="box"><span class="who">Yours to keep</span><b>MIDI file</b><p>Open it in any music app.</p></div>
+      </div>
+    </section>
+  </div>
+  <div class="foot"><span><b>App Check</b> protects every cloud call. No accounts: songs stay on your computer.</span><span><b>43/50</b> messages read right on this computer (a word list: 14/50)</span></div>
+</div>
+</body>
+</html>
