@@ -55,6 +55,8 @@ Each message has the expected member and, for each setting, one of: up, down, "l
 | Settings moved that should have been left alone | 16/47 | 0/47 | 0/47 |
 | Median time | 1.5 s | instant | 3.5 s |
 
+Apple's on-device model, called through the Firebase AI Logic iOS SDK with the same prompts, got 30 of 50 (it tended to move every setting the same way). That is why Band Chat is a web app for now.
+
 The word list (`src/ai/keywords.ts`) was written before the messages existed. Raw answers and per-message results are in `eval/edit-requests/results/`.
 
 To rerun:
