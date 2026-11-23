@@ -304,11 +304,12 @@ const tempoCtl = h(
 // the number is the recorded test result, the count is tallied from each reply's inferenceSource.
 const tally = { local: 0, cloud: 0 };
 const tallyLines: HTMLElement[] = [];
-function countReply(source: "on_device" | "in_cloud" | undefined) {
+function countReply(source: "on_device" | "in_cloud" | undefined, cloudToo = false) {
   if (!source) return;
   if (source === "on_device") tally.local += 1;
-  // On iPhone an on-device answer is a split: Apple picked who, the cloud read the settings. Count both halves.
-  if (source === "in_cloud" || nativeAI()) tally.cloud += 1;
+  // On iPhone an on-device answer is a split: Apple picked who, the cloud read the settings. Count the cloud half
+  // only when it answered (with no signal it doesn't).
+  if (source === "in_cloud" || cloudToo) tally.cloud += 1;
   for (const el of tallyLines) el.textContent = tallyText();
 }
 function tallyText(): string {
@@ -736,7 +737,7 @@ async function send(text: string) {
     react(who, started ? "idle" : "sleep");
     const answered = r.changes.map((c) => c.member.instrument);
     if (answered.length) react(answered, "happy", 2400);
-    countReply(r.answer?.source);
+    countReply(r.answer?.source, r.answer?.cloud);
     directReply(r);
     if (!engine.playing && !hintedPlay) {
       hintedPlay = true;
