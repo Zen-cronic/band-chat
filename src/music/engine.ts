@@ -198,6 +198,9 @@ export class BandEngine {
   }
 
   async start() {
+    // Play through the speaker even with the iPhone's silent switch on (WebKit's Audio Session API).
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = "playback";
     await Tone.start();
     await this.load();
     if (this.playing) return;

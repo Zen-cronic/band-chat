@@ -1,3 +1,4 @@
+import AVFoundation
 import FirebaseAppCheck
 import FirebaseCore
 import SwiftUI
@@ -7,6 +8,8 @@ import SwiftUI
 @main
 struct BandChatApp: App {
   init() {
+    // The band is the app's sound, so it plays with the silent switch on.
+    try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
     #if DEBUG
       // The Simulator and Xcode installs use a registered debug token (AppCheckDebugToken in the scheme).
       AppCheck.setAppCheckProviderFactory(AppCheckDebugProviderFactory())
