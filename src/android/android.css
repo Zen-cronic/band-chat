@@ -1,0 +1,7 @@
+/* Android app only. On a phone-width WebView (412 px on a Pixel 8a) the one-column layout's 1fr track grew
+   to its widest child and pushed the page 8 px past the screen; minmax(0, 1fr) keeps it inside. */
+@media (max-width: 760px) {
+  main.app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
