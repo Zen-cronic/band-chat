@@ -48,7 +48,7 @@
             <div class="room-chat">
               <p class="room-title"><span class="heads" aria-hidden="true">{{HEADS}}</span> Band chat</p>
               <div class="thread">
-                <p class="msg me"><span class="at">@gus</span> bouncier</p>
+                <p class="msg me">{{HERO_MSG}}</p>
                 <div class="typing" aria-hidden="true">
                   <span class="head avatar st-think">{{GUS_HEAD_THINK}}</span>
                   <span class="dots"><i></i><i></i><i></i></span>
@@ -60,13 +60,11 @@
                     <p class="reply-text">{{REPLY}}</p>
                     <p class="heard">
                       <span class="heard-label">Heard</span>
-                      <span class="chip on">Busier <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg></span>
-                      <span class="chip on">Bouncier <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg></span>
-                      <span class="chip">Mood: happy</span>
+                      {{HERO_CHIPS}}
                     </p>
                     <p class="ran">
                       <svg viewBox="0 0 24 18" aria-hidden="true"><rect x="3" y="2" width="18" height="11" rx="2" /><path d="M1 16h22" /></svg>
-                      <span><b>On this computer</b>, Gemini Nano in Chrome, 1.5 s</span>
+                      <span><b>On this computer</b>, Gemini Nano in Chrome, {{SECONDS}} s</span>
                     </p>
                   </div>
                 </div>
@@ -179,11 +177,7 @@
               <p>Every reply shows what it heard. Tap a chip to take that change back.</p>
               <div class="viz with-head" aria-hidden="true">
                 {{GUS_HEAD}}
-                <span class="chips">
-                  <span class="chip on">Busier <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg></span>
-                  <span class="chip struck">Bouncier <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg></span>
-                  <span class="chip">Mood: happy</span>
-                </span>
+                <span class="chips">{{UNDO_CHIPS}}</span>
               </div>
             </article>
             <article class="tile t-take">

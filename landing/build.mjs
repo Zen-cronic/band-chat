@@ -21,7 +21,7 @@ const { figureSvg, characterSvg, producerSvg } = await import(path.join(src, "ui
 const { compose, NO_EDIT, seedFrom } = await import(path.join(src, "music/compose.ts"));
 const { SEED_PARTS, SEED_KEY, SEED_TEMPO, LOOP_BARS } = await import(path.join(src, "music/seed.ts"));
 const { describeChange } = await import(path.join(src, "music/analysis.ts"));
-const { replyFor } = await import(path.join(src, "chat-words.ts"));
+const { replyFor, editWords } = await import(path.join(src, "chat-words.ts"));
 const { midiFileName } = await import(path.join(src, "music/midi.ts"));
 const { LENGTH_STEPS, STEPS_PER_BAR } = await import(path.join(src, "music/theory.ts"));
 
@@ -32,10 +32,13 @@ const BAND = [
   { id: "lead", name: "Wren", role: "Melody" },
 ];
 
-// The hero message and what the app writes for it. The reading (busier, bouncier, happy) is what the app showed
-// for "@gus bouncier"; code writes the notes from it exactly as the app does (band.apply).
-const MESSAGE = "@gus bouncier";
-const EDIT = { ...NO_EDIT, member: "drums", reply: "", density: 1, swing: 1, mood: "happy" };
+// The hero message and its reading are a recorded on-device answer from the test run
+// (eval/edit-requests/results/2026-11-22-on-device.json, case scene-01: Gemini Nano in Chrome, 1512 ms).
+// Code writes the notes from that reading exactly as the app does (band.apply), and the reply line and chips
+// come from the app's own chat-words.ts.
+const MESSAGE = "@gus play it like it's 5pm friday and the whole office is heading out";
+const EDIT = { ...NO_EDIT, member: "drums", reply: "", density: 2, register: -1, swing: 1, brightness: 1, mood: "happy" };
+const SECONDS = (1512 / 1000).toFixed(1);
 const others = { ...SEED_PARTS };
 delete others.drums;
 const take = (n) => compose(SEED_PARTS.drums, EDIT, { key: SEED_KEY, others, seed: seedFrom(`${MESSAGE}:drums`, n) });
@@ -43,6 +46,11 @@ const take1 = take(1);
 const take2 = take(2);
 if (take1.changes.length || take2.changes.length) throw new Error("the checker had to fix the composed part");
 const REPLY = replyFor(EDIT);
+const WORDS = editWords(EDIT);
+const X = `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" /><path d="M5.5 5.5l5 5m0-5l-5 5" /></svg>`;
+const chip = (w, extra = "") => (w.startsWith("Mood:") ? `<span class="chip">${w}</span>` : `<span class="chip on ${extra}">${w} ${X}</span>`);
+// The undo tile takes back the one move the message didn't ask for (lower).
+const UNDO = WORDS.filter((w) => ["Much busier", "Lower", "Mood: happy"].includes(w)).map((w) => chip(w, w === "Lower" ? "struck" : "")).join("");
 const CHANGE = describeChange(SEED_PARTS.drums, take1.part).join(". ");
 
 // A part as 32 cells (two bars): "on" where a note starts, "hold" while it rings, "loud" for accents.
@@ -139,7 +147,10 @@ const replace = {
   WREN_HEAD: `<span class="st-happy">${characterSvg("lead", "Wren")}</span>`,
   ROLL: roll(),
   PRODUCER: producerSvg(),
-  MESSAGE,
+  HERO_MSG: `<span class="at">@gus</span> ${MESSAGE.replace(/^@gus /, "")}`,
+  HERO_CHIPS: WORDS.map((w) => chip(w)).join(""),
+  UNDO_CHIPS: UNDO,
+  SECONDS,
   REPLY,
   CHANGE,
   HERO_LANES: lanes("hero"),
