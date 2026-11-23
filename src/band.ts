@@ -32,6 +32,8 @@ export interface DirectResult {
   changes: PartChange[];
   take: number;
   error?: string;
+  // The member named at the start of the message, if any.
+  named?: Instrument | "everyone";
 }
 
 export interface ProducerResult {
@@ -54,7 +56,7 @@ export interface LogEntry {
   error?: string;
 }
 
-export { parseMessage, editWords, replyFor, type Target } from "./chat-words.ts";
+export { parseMessage, editWords, replyFor, replyFrom, noReplyLine, type Target } from "./chat-words.ts";
 import { replyFor } from "./chat-words.ts";
 
 export class Band {
@@ -89,7 +91,7 @@ export class Band {
   }
 
   async direct(text: string, named?: Instrument | "everyone", onWait?: WaitListener): Promise<DirectResult> {
-    const result: DirectResult = { message: text, reply: "", changes: [], take: 1 };
+    const result: DirectResult = { message: text, reply: "", changes: [], take: 1, named };
     const entry: LogEntry = { at: new Date().toISOString(), message: text, members: [], fixes: [] };
     try {
       const answer = await traced("band_edit", () => askEdit(text, this.mode, onWait), (a, err) => ({

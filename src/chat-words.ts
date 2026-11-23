@@ -82,3 +82,15 @@ function voice(member: EditRequest["member"], list: string, feel: string): strin
   }
 }
 
+
+// Who a reply comes from. One member when one part changed or the message named one; otherwise the band.
+export function replyFrom(named: Instrument | "everyone" | undefined, changed: Instrument[]): Instrument | undefined {
+  if (changed.length === 1) return changed[0];
+  if (changed.length === 0 && named && named !== "everyone") return named;
+  return undefined;
+}
+
+// The line when no reply came back. It says what the band is doing now, so it's true when stopped too.
+export function noReplyLine(error: string | undefined, playing: boolean): string {
+  return `No reply, because ${error ?? "the model didn't answer"}. ${playing ? "The old part keeps playing." : "The part stays as it was."}`;
+}
