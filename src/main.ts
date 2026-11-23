@@ -855,6 +855,14 @@ document.body.classList.add("fresh");
 void refreshStatus();
 window.addEventListener("online", () => void refreshStatus());
 window.addEventListener("offline", () => void refreshStatus());
+// The on-device model can finish downloading in the background (Chrome, or the phone's system), so look again when the
+// page comes back into view, and once a minute while it isn't here yet.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") void refreshStatus();
+});
+setInterval(() => {
+  if (deviceStatus !== "available" && document.visibilityState === "visible" && !warming) void refreshStatus();
+}, 60_000);
 
 // For screenshots and manual testing.
 (window as unknown as { bandChat: unknown }).bandChat = { band, send, refreshStatus, status: () => deviceStatus };
