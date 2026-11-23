@@ -69,3 +69,19 @@ export async function warmDeviceModel(mode: JamMode, onProgress?: (progress: num
   const { model } = await editModel(mode);
   await model.initializeDeviceModel(onProgress);
 }
+
+// Opens Chrome's built-in model ahead of the first message so that message doesn't pay the start-up time.
+// Its own ONLY_ON_DEVICE model with the same options: it can never go to the cloud. Not a reply: no log, no trace.
+let warmed: Promise<void> | undefined;
+export function warmSession(): Promise<void> {
+  warmed ??= (async () => {
+    const model = getGenerativeModel(ai, {
+      mode: InferenceMode.ONLY_ON_DEVICE,
+      onDeviceParams: { createOptions: CREATE_OPTIONS, promptOptions: { responseConstraint: editSchema("device") } },
+    });
+    await model.generateContent(editPrompt("warm up"));
+  })().catch(() => {
+    warmed = undefined;
+  });
+  return warmed;
+}

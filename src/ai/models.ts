@@ -14,6 +14,7 @@ type ModelKey = keyof typeof MODEL_DEFAULTS;
 export const FEATURE_DEFAULTS = {
   bandchat_warm_device_model: true, // start Chrome's built-in model on the first Play
   bandchat_traces: true, // a Performance Monitoring trace per reply
+  bandchat_warm_session: true, // open the on-device session on Play, before the first message
 } as const;
 type FeatureKey = keyof typeof FEATURE_DEFAULTS;
 

@@ -2,7 +2,7 @@ import "./ui/styles.css";
 import { Band, editWords, parseMessage, replyFor, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
 import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
-import { warmDeviceModel } from "./ai/intent.ts";
+import { warmDeviceModel, warmSession } from "./ai/intent.ts";
 import { featureOn } from "./ai/models.ts";
 import { characterSvg, figureSvg, producerSvg } from "./ui/characters.ts";
 import { BAND, LOOP_BARS } from "./music/seed.ts";
@@ -110,6 +110,7 @@ async function togglePlay() {
     stageStart.disabled = false;
     wake();
     void warmUp();
+    void warmSessionIfReady();
   }
   setPlayLabel();
 }
@@ -148,7 +149,16 @@ async function warmUp() {
     warmProgress = undefined;
     warming = false;
     await refreshStatus();
+    void warmSessionIfReady();
   }
+}
+
+// Once the model is here, open its session in the background so the first message is quick. Never waited on.
+async function warmSessionIfReady() {
+  if (deviceStatus !== "available" || band.mode === "only_in_cloud") return;
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has("nowarm")) return;
+  if (!(await featureOn("bandchat_warm_session"))) return;
+  void warmSession();
 }
 
 let deviceStatus: OnDeviceStatus = "unsupported";

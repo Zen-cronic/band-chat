@@ -27,6 +27,15 @@ The model on your computer only decides **who** a message is for and **which way
 - **The reply line:** code writes it from those chips, so it never claims a change the notes don't make.
 - **Where it ran:** each reply says, for example "On this computer, Gemini Nano in Chrome, 1.5 s" or "In the cloud, gemini-3.5-flash-lite, 1.6 s". This comes from the SDK's `inferenceSource`. The 43/50 was measured on Chrome's default Gemini Nano with no flags turned on.
 
+**The first message is quick too.** Chrome's built-in model takes several seconds to start after it has sat unused. Band Chat starts it in the background when you press Play (on this computer only, never in the cloud, and not counted as a reply). Measured on the same Mac after the model had been unused for 6 minutes:
+
+| First message | Without the start-up | With it |
+|---|---|---|
+| Sent 4 s after Play | 9.4 s, 11.9 s | 6.1 s, 8.4 s |
+| Sent 10 s after Play | not measured | 2.6 s |
+
+Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_warm_session`, turns the start-up off.
+
 **Why each step runs where it does:**
 - **Read a message: on this computer first** (`PREFER_ON_DEVICE`, "Auto"). It's free, works offline, has no usage limit, and answers in about 1.5 s against about 3.5 s in the cloud. The cloud model is a little more accurate (46 against 43 of 50), and the chips that undo each change are why the device is still the default. "This computer only" (`ONLY_ON_DEVICE`) keeps every message on the computer. Sending every message to the cloud (`PREFER_IN_CLOUD`) would win 3 of 50 at the cost of all of that.
 - **Arrange a song: in the cloud only.** The Producer needs the whole band at once and returns a longer plan than the on-device model is used for here.
