@@ -2755,3 +2755,23 @@ body.started .stage-room {
   background: var(--ink);
   color: var(--surface);
 }
+
+/* Small laptops and tablets: both columns fit without a sideways scroll */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .app {
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr);
+    gap: 18px 28px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .lane {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+  }
+  .lane-role {
+    display: none;
+  }
+  .msg.how {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
