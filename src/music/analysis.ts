@@ -40,12 +40,16 @@ export function similarity(a: Part, b: Part, mode: "notes" | "full" = "notes"): 
 
 export const SAME_PART_THRESHOLD = 0.9;
 
+export function notesABar(n: number): string {
+  return `${n} ${n === 1 ? "note" : "notes"} a bar`;
+}
+
 export function describeChange(before: Part, after: Part): string[] {
   const out: string[] = [];
   const nb = Math.round(onsetsPerBar(before));
   const na = Math.round(onsetsPerBar(after));
-  if (na > nb) out.push(`Busier, ${na} notes a bar, was ${nb}`);
-  else if (na < nb) out.push(`Sparser, ${na} notes a bar, was ${nb}`);
+  if (na > nb) out.push(`Busier, ${notesABar(na)}, was ${nb}`);
+  else if (na < nb) out.push(`Sparser, ${notesABar(na)}, was ${nb}`);
   if (before.instrument !== "drums") {
     const d = meanPitch(after) - meanPitch(before);
     if (d >= 3) out.push("Higher");

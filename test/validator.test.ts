@@ -161,3 +161,10 @@ test("a part written out twice keeps one copy instead of being refused", () => {
   assert.equal(r.part!.steps.length, 4);
   assert.equal(r.notesChanged, 4);
 });
+
+test("one note a bar reads as one note, not one notes", async () => {
+  const { notesABar } = await import("../src/music/analysis.ts");
+  assert.equal(notesABar(1), "1 note a bar");
+  assert.equal(notesABar(0), "0 notes a bar");
+  assert.equal(notesABar(5), "5 notes a bar");
+});
