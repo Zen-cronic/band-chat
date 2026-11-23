@@ -4,16 +4,19 @@
 // Contract (any native shell provides the same shape on window before the page's scripts run):
 //   window.bandChatNative = {
 //     platform: "ios" | "android",
-//     ask(kind: "edit" | "produce", prompt: string): Promise<string>   // resolves with the model's JSON text
-//     model(kind): string                                              // the cloud model name, for the chat line
+//     ask(kind: "edit" | "produce" | "who", prompt: string): Promise<string>   // resolves with the model's JSON text
+//     model(kind): string                                                      // the model name, for the chat line
+//     onDevice?: boolean    // the platform's own on-device model is available for "who"
 //   }
-// On iPhone the message is read in the cloud (Apple's on-device model didn't pass our test, 18 and 30 of 50),
-// so every reply from the bridge is "in the cloud". Code still writes and plays every note on the phone.
+// On iPhone the read is split. Apple's on-device model (through Firebase AI Logic) picks who the message is for and
+// the mood ("who"), which it got right 50 of 50 times in our test. How the settings move is read in the cloud
+// ("edit"), because Apple's model got that right only 18 and 30 of 50 times. Code writes and plays every note.
 
 export interface NativeAI {
   platform: "ios" | "android";
-  ask(kind: "edit" | "produce", prompt: string): Promise<string>;
-  model(kind: "edit" | "produce"): string;
+  ask(kind: "edit" | "produce" | "who", prompt: string): Promise<string>;
+  model(kind: "edit" | "produce" | "who"): string;
+  onDevice?: boolean;
 }
 
 export function nativeAI(): NativeAI | undefined {

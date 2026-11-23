@@ -1,19 +1,35 @@
 import FirebaseAILogic
 import Foundation
+import FoundationModels
 
-/// The two cloud jobs the page asks the app for. Messages are read in the cloud on iPhone: Apple's on-device
-/// model, asked the same question, got 30 and then 18 of 50 right in our test, so it isn't used.
+/// What the page asks the app for. The read is split on iPhone: Apple's on-device model, through Firebase AI Logic,
+/// picks who a message is for and its mood ("who", 50 of 50 members right in our test). Gemini in the cloud reads how
+/// the settings move ("edit"), which Apple's model got right only 18 and 30 of 50 times. The Producer is cloud only.
 enum NativeAI {
   static let editModel = "gemini-3.5-flash-lite"
   static let produceModel = "gemini-3.5-flash-lite"
+  static let whoModel = "Apple's on-device model"
 
-  enum Kind: String { case edit, produce }
+  enum Kind: String { case edit, produce, who }
 
-  static func modelName(_ kind: Kind) -> String { kind == .edit ? editModel : produceModel }
+  static func modelName(_ kind: Kind) -> String {
+    switch kind {
+    case .edit: editModel
+    case .produce: produceModel
+    case .who: whoModel
+    }
+  }
+
+  /// Apple Intelligence is on and the model is ready on this device.
+  static var onDeviceAvailable: Bool {
+    if case .available = FirebaseAI.SystemLanguageModel.default.availability { return true }
+    return false
+  }
 
   /// Sends the page's prompt to the cloud model with the matching JSON schema and returns the JSON text.
   static func ask(_ kind: Kind, prompt: String) async throws -> String {
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
+    if kind == .who { return try await who(ai, prompt: prompt) }
     let config = GenerationConfig(responseMIMEType: "application/json", responseSchema: kind == .edit ? editSchema : arrangementSchema)
     let model = ai.generativeModel(modelName: modelName(kind), generationConfig: config)
     let response = try await model.generateContent(prompt)
@@ -59,4 +75,35 @@ enum NativeAI {
     ],
     propertyOrdering: ["title", "key", "tempo", "sections", "reply"]
   )
+}
+
+/// The answer shape Apple's model fills on the device, in the same field order as the web schema. Only `member` and
+/// `mood` are used; the settings come from the cloud.
+@Generable
+struct EditIntent {
+  @Guide(.anyOf(["drums", "bass", "keys", "lead", "everyone"]))
+  var member: String
+  @Guide(.range(-2...2))
+  var density: Int
+  @Guide(.range(-2...2))
+  var register: Int
+  @Guide(.range(-2...2))
+  var swing: Int
+  @Guide(.range(-2...2))
+  var brightness: Int
+  @Guide(.anyOf(["unchanged", "happy", "sad", "calm", "tense", "dreamy"]))
+  var mood: String
+  var reply: String
+}
+
+extension NativeAI {
+  /// One fresh on-device session per message, greedy, as in the test that measured it.
+  static func who(_ ai: FirebaseAI, prompt: String) async throws -> String {
+    let session = ai.generativeModelSession(model: .systemModel())
+    let options = FoundationModels.GenerationOptions(sampling: .greedy, maximumResponseTokens: 300)
+    let r = try await session.respond(to: prompt, generating: EditIntent.self, options: options)
+    let body: [String: Any] = ["member": r.content.member, "mood": r.content.mood, "density": 0, "register": 0, "swing": 0,
+                               "brightness": 0, "reply": "", "modelVersion": r.rawResponse.modelVersion ?? ""]
+    return String(data: try JSONSerialization.data(withJSONObject: body), encoding: .utf8) ?? "{}"
+  }
 }

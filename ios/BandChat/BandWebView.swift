@@ -39,8 +39,10 @@ struct BandWebView: UIViewRepresentable {
       func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard ProcessInfo.processInfo.arguments.contains("-runSmoke") else { return }
         let script = """
+        for (let i = 0; i < 100 && !window.bandChat; i++) await new Promise((r) => setTimeout(r, 100));
         const t0 = performance.now();
         await window.bandChat.send('@gus bouncier');
+        await window.bandChat.send('the bass is too quiet to hear');
         await window.bandChat.send('@otis like a rainy walk to school');
         await window.bandChat.send('@producer make it a song');
         const song = [...document.querySelectorAll('.song-title')].map(e => e.textContent);
@@ -48,7 +50,8 @@ struct BandWebView: UIViewRepresentable {
         const playing = window.bandChat.band.engine.playing;
         window.bandChat.band.engine.stop();
         return JSON.stringify({ ms: Math.round(performance.now() - t0), song, playing,
-          log: window.bandLog.map(e => ({ m: e.message, source: e.source, ms: e.ms, err: e.error })) });
+          log: window.bandLog.map(e => ({ m: e.message, source: e.source, ms: e.ms, err: e.error, member: e.edit && e.edit.member, mood: e.edit && e.edit.mood })),
+          lines: [...document.querySelectorAll('.ran')].map(e => e.textContent) });
         """
         Task { @MainActor in
           do {
@@ -61,13 +64,14 @@ struct BandWebView: UIViewRepresentable {
       }
     #endif
 
-    static let installScript = """
+    static var installScript: String { """
     window.bandChatNative = {
       platform: "ios",
       ask: (kind, prompt) => window.webkit.messageHandlers.bandchat.postMessage({ kind, prompt }),
-      model: (kind) => kind === "edit" ? "\(NativeAI.editModel)" : "\(NativeAI.produceModel)",
+      model: (kind) => kind === "who" ? "\(NativeAI.whoModel)" : kind === "edit" ? "\(NativeAI.editModel)" : "\(NativeAI.produceModel)",
+      onDevice: \(NativeAI.onDeviceAvailable ? "true" : "false"),
     };
-    """
+    """ }
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) async -> (Any?, String?) {
       guard let body = message.body as? [String: Any],

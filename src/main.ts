@@ -170,7 +170,7 @@ async function refreshStatus() {
   const offline = !navigator.onLine;
   statusEl.classList.toggle("local", local);
   statusEl.classList.toggle("offline", offline);
-  statusText.textContent = statusWords(deviceStatus, offline, warmProgress, !!nativeAI());
+  statusText.textContent = statusWords(deviceStatus, offline, warmProgress, nativeAI()?.onDevice ? "split" : nativeAI() ? "cloud" : false);
   produceBtn.disabled = offline;
   producer.classList.toggle("off", offline);
   produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
@@ -259,15 +259,20 @@ const more = h(
   ),
 );
 
-// In the phone apps, messages are read in the cloud: say so, and drop the on-device switch.
+// In the phone apps, say where each part of a reply runs, drop the on-device switch, and (on narrow screens)
+// keep the start-here button in More so the header stays two rows.
 if (nativeAI()) {
+  document.body.classList.add("in-app");
   more.querySelector(".more-pop")!.replaceChildren(
+    h("button", { class: "btn try-in-more", type: "button", onclick: () => { more.removeAttribute("open"); openTry(); } }, "Try it in 3 messages"),
     h("p", { class: "more-title" }, "Where replies run"),
     h(
       "ul",
       {},
-      h("li", {}, "On a phone, each message is read in the cloud by gemini-3.5-flash-lite, through Firebase AI Logic. Every reply says so."),
-      h("li", {}, "Code writes and plays every note on the phone. Once the loop is set, the band plays with no signal."),
+      h("li", {}, nativeAI()?.onDevice
+        ? "On iPhone, Apple's on-device model (through Firebase AI Logic) picks which bandmate you mean and the mood. Gemini in the cloud reads how they should change. Every reply says which."
+        : "On a phone, each message is read in the cloud by gemini-3.5-flash-lite, through Firebase AI Logic. Every reply says so."),
+      h("li", {}, "Code writes and plays every note on the phone. With no signal, the band still plays and still picks up who you mean and the mood."),
       h("li", {}, "To plan a song, the Producer sends the band's notes to the cloud."),
       h("li", {}, "No account, nothing stored. Your loop stays on the phone until you save it."),
     ),
@@ -455,8 +460,9 @@ function waitNotice(el: HTMLElement, who: string) {
   };
 }
 
-function ranLine(source: "on_device" | "in_cloud", model: string, ms: number): HTMLElement {
+function ranLine(source: "on_device" | "in_cloud", model: string, ms: number, label?: string): HTMLElement {
   const local = source === "on_device";
+  if (label) return h("div", { class: `ran${local ? " local" : ""}` }, local ? icon.laptop() : icon.cloud(), h("span", {}, `${label}, ${(ms / 1000).toFixed(1)} s`));
   return h(
     "div",
     { class: `ran${local ? " local" : ""}` },
@@ -534,7 +540,7 @@ function directReply(r: DirectResult) {
   };
   const again = h("button", { class: "chip-btn", type: "button", onclick: () => { band.retake(r); render(); } }, "Another take");
   render();
-  bubble.append(heard, cards, h("div", { class: "row" }, again), r.answer ? ranLine(r.answer.source, r.answer.model, r.answer.ms) : "");
+  bubble.append(heard, cards, h("div", { class: "row" }, again), r.answer ? ranLine(r.answer.source, r.answer.model, r.answer.ms, r.answer.label) : "");
   thread.append(msg);
   scrollDown();
 }
