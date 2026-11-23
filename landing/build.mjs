@@ -2,7 +2,8 @@
 // The band members and the Producer are the app's own SVGs (src/ui/characters.ts), and every step grid on the
 // page is real output of the app's composer (src/music/compose.ts) for the messages shown. Nothing is drawn by hand.
 //
-// Run: node landing/build.mjs   (Node 22.18 or newer; it imports the app's TypeScript directly)
+// Run: node landing/build.mjs [--out <dir>]   (Node 22.18 or newer; it imports the app's TypeScript directly)
+// The app's `npm run build` runs it with --out dist/about, so the page ships at /about on the app's site.
 
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -10,11 +11,15 @@ import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.join(here, "..", "src");
-const out = path.join(here, "public");
+const outArg = process.argv.indexOf("--out");
+const out = outArg > 0 ? path.resolve(process.argv[outArg + 1]) : path.join(here, "public", "about");
 
-// Links. APP_URL is the hosted app; replace it with the live URL when the app goes live
-// (or build with BANDCHAT_APP_URL=https://... node landing/build.mjs).
-const APP_URL = process.env.BANDCHAT_APP_URL ?? "https://bandchat-hybrid-2026--preview-2r3h4tmj.web.app";
+// Links. The page lives at BASE on the same site as the app, and every link between them is a path, so the
+// site works unchanged on any domain. APP_URL is where "Try it" goes: the app at the site root.
+// SITE_URL is the one absolute address (used for the page's canonical link); change it when a custom domain is added.
+const BASE = process.env.BANDCHAT_LANDING_BASE ?? "/about/";
+const APP_URL = process.env.BANDCHAT_APP_URL ?? "/";
+const SITE_URL = process.env.BANDCHAT_SITE_URL ?? "https://bandchat-hybrid-2026.web.app";
 const REPO_URL = process.env.BANDCHAT_REPO_URL ?? "https://github.com/Zen-cronic/band-chat";
 
 const { figureSvg, characterSvg, producerSvg } = await import(path.join(src, "ui/characters.ts"));
@@ -135,7 +140,9 @@ function roll() {
 }
 
 const replace = {
+  BASE,
   APP_URL,
+  CANONICAL: `${SITE_URL}${BASE}`,
   REPO_URL,
   EVAL_URL: `${REPO_URL}/tree/main/eval/edit-requests`,
   MEASURE_URL: `${REPO_URL}#how-we-measured-it`,
@@ -173,10 +180,9 @@ function fill(html) {
 }
 
 await rm(out, { recursive: true, force: true });
-await mkdir(out, { recursive: true });
-for (const page of ["index.html", "privacy.html"]) {
-  await writeFile(path.join(out, page), fill(await readFile(path.join(here, "src", page), "utf8")));
-}
+await mkdir(path.join(out, "privacy"), { recursive: true });
+await writeFile(path.join(out, "index.html"), fill(await readFile(path.join(here, "src", "index.html"), "utf8")));
+await writeFile(path.join(out, "privacy", "index.html"), fill(await readFile(path.join(here, "src", "privacy.html"), "utf8")));
 for (const file of ["landing.css", "landing.js"]) await cp(path.join(here, "src", file), path.join(out, file));
 await cp(path.join(here, "fonts"), path.join(out, "fonts"), { recursive: true });
 await cp(path.join(here, "src", "favicon.svg"), path.join(out, "favicon.svg"));

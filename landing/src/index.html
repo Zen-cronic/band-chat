@@ -6,10 +6,11 @@
     <title>Band Chat: text your tiny band</title>
     <meta name="description" content="Text your tiny band what to play, even with no signal. A group chat with a cartoon band in Chrome." />
     <meta name="theme-color" content="#EDEDEB" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="landing.css" />
+    <link rel="canonical" href="{{CANONICAL}}" />
+    <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="{{BASE}}fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="{{BASE}}fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="{{BASE}}landing.css" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -203,7 +204,7 @@
           <div class="fact" id="privacy">
             <h2>What's sent and stored</h2>
             <p class="lead">No account and nothing stored. Messages are read on your computer when Chrome has its built-in model, and a song request sends the band's notes to the cloud.</p>
-            <a class="btn" href="privacy.html">Read the details</a>
+            <a class="btn" href="{{BASE}}privacy/">Read the details</a>
           </div>
           <div class="fact" id="built">
             <h2>Built with Firebase</h2>
@@ -256,7 +257,7 @@
           <a href="#how">How it works</a>
           <a href="#test">The test</a>
           <a href="#features">What you can do</a>
-          <a href="privacy.html">Privacy</a>
+          <a href="{{BASE}}privacy/">Privacy</a>
         </nav>
         <nav class="foot-col" aria-labelledby="f-dev">
           <h2 id="f-dev">Developers</h2>
@@ -269,6 +270,6 @@
       </div>
     </footer>
 
-    <script src="landing.js" defer></script>
+    <script src="{{BASE}}landing.js" defer></script>
   </body>
 </html>
