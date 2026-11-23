@@ -2676,6 +2676,27 @@ body.started .stage-room {
   background: var(--surface);
 }
 
+/* Header tools are plain words with a caret, so Play and Try it lead */
+.more summary {
+  border-color: transparent;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+.more summary:hover {
+  background: var(--bg-2);
+}
+
 /* Collage: the stage riser sits over the sequencer's top edge, and the cassette is set down on its corner */
 .stage-room {
   position: relative;
@@ -2727,4 +2748,10 @@ body.started .stage-room {
   .quick button {
     padding: 6px 10px;
   }
+}
+
+/* One pink action in the header. The footer's start-here button is ink. */
+.foot .btn.primary {
+  background: var(--ink);
+  color: var(--surface);
 }
