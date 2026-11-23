@@ -56,3 +56,14 @@ test("each bandmate has its own voice, and every line names exactly the changes"
   }
   for (const member of members) assert.doesNotMatch(replyFor(e({ member })), /[;\u00B7]/);
 });
+
+test("a failed reply names who was asked and says what is playing", async () => {
+  const { replyFrom, noReplyLine } = await import("../src/chat-words.ts");
+  assert.equal(replyFrom("bass", []), "bass");
+  assert.equal(replyFrom("everyone", []), undefined);
+  assert.equal(replyFrom(undefined, []), undefined);
+  assert.equal(replyFrom(undefined, ["keys"]), "keys");
+  assert.equal(replyFrom("everyone", ["drums", "bass", "keys", "lead"]), undefined);
+  assert.equal(noReplyLine(undefined, true), "No reply, because the model didn't answer. The old part keeps playing.");
+  assert.equal(noReplyLine("the cloud is busy", false), "No reply, because the cloud is busy. The part stays as it was.");
+});

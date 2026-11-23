@@ -54,9 +54,9 @@ export function install(hooks: Hooks) {
       const check = checkArrangement(raw, { key: band.key, tempo: band.tempo, loopBars: LOOP_BARS });
       hooks.producerReply({ check, model: MODELS.in_cloud, ms });
     },
-    error(text: string, why: string) {
+    error(text: string, why: string, named?: Instrument | "everyone") {
       hooks.myMessage(text);
-      hooks.directReply({ message: text, reply: "", changes: [], take: 1, error: why });
+      hooks.directReply({ message: text, reply: "", changes: [], take: 1, error: why, named });
     },
     think: hooks.think,
     typing: hooks.typing,

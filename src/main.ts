@@ -1,5 +1,5 @@
 import "./ui/styles.css";
-import { Band, editWords, parseMessage, replyFor, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
+import { Band, editWords, noReplyLine, parseMessage, replyFor, replyFrom, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
 import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
 import { warmDeviceModel, warmSession } from "./ai/intent.ts";
@@ -549,12 +549,13 @@ function react(who: Instrument[], face: Face, ms = 0) {
 }
 
 function directReply(r: DirectResult) {
-  const one = r.changes.length === 1 ? r.changes[0].member : undefined;
+  const from = replyFrom(r.named, r.changes.map((c) => c.member.instrument));
+  const one = from ? band.member(from) : undefined;
   const face = one ? avatar(one.instrument) : bandFaces();
   const bubble = h("div", { class: "bubble" }, h("div", { class: "who" }, one ? one.name : "The band", h("span", {}, one ? one.role : "everyone")));
   const msg = h("div", { class: "msg" }, face, bubble);
   if (r.error || !r.edit) {
-    bubble.append(h("div", { class: "check rejected" }, `No reply, because ${r.error ?? "the model didn't answer"}. The old part keeps playing.`));
+    bubble.append(h("div", { class: "check rejected" }, noReplyLine(r.error, engine.playing)));
     thread.append(msg);
     scrollDown();
     return;
