@@ -20,6 +20,7 @@ test("reads the server's retry time from a rate-limit error", () => {
   assert.equal(retryAfterMs(e), 32760);
   assert.equal(retryAfterMs(new Error("quota exceeded")), 30000);
   assert.equal(retryAfterMs(new Error("network down")), undefined);
+  assert.equal(retryAfterMs(new Error("Deadline exceeded")), undefined);
 });
 
 test("at most 12 calls go out in any minute", async () => {
@@ -56,5 +57,13 @@ test("other errors are not retried", async () => {
     calls++;
     throw new Error("App Check failed");
   }));
+  assert.equal(calls, 1);
+});
+
+test("a used-up daily quota fails at once instead of holding the chat", async () => {
+  const q = new CloudQueue(fakeClock());
+  let calls = 0;
+  const err = Object.assign(new Error("[429 ] quota. Please retry in 3600s."), { customErrorData: { status: 429 } });
+  await assert.rejects(q.run(async () => { calls += 1; throw err; }), /quota/);
   assert.equal(calls, 1);
 });

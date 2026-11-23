@@ -5,6 +5,8 @@
 export const MAX_PER_MINUTE = 12;
 const WINDOW_MS = 60_000;
 const MAX_TRIES = 3;
+// A longer "retry in" (a used-up daily quota) isn't worth holding the chat for: the reply fails at once instead.
+export const MAX_WAIT_MS = 60_000;
 
 export interface Clock {
   now(): number;
@@ -20,7 +22,7 @@ export const realClock: Clock = {
 export function retryAfterMs(error: unknown): number | undefined {
   const text = error instanceof Error ? error.message : String(error);
   const status = (error as { customErrorData?: { status?: number } })?.customErrorData?.status;
-  if (status !== 429 && !/\b429\b|quota|rate limit|exceeded/i.test(text)) return undefined;
+  if (status !== 429 && !/\b429\b|RESOURCE_EXHAUSTED|quota|rate limit/i.test(text)) return undefined;
   const m = /retry in ([\d.]+)\s*s/i.exec(text);
   return m ? Math.ceil(Number(m[1]) * 1000) : 30_000;
 }
@@ -58,7 +60,7 @@ export class CloudQueue {
         return await call();
       } catch (e) {
         const retry = retryAfterMs(e);
-        if (retry === undefined || attempt >= MAX_TRIES) throw e;
+        if (retry === undefined || retry > MAX_WAIT_MS || attempt >= MAX_TRIES) throw e;
         this.blockedUntil = this.clock.now() + retry;
       }
     }

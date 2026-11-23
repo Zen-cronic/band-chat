@@ -700,7 +700,11 @@ let busy = false;
 let hintedPlay = false;
 async function send(text: string) {
   const t = text.trim();
-  if (!t || busy) return;
+  if (!t) return;
+  if (busy) {
+    system("One moment: the band is still answering your last message.");
+    return;
+  }
   busy = true;
   input.value = "";
   markStep(t);
