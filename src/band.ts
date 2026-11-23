@@ -56,7 +56,7 @@ export interface LogEntry {
   error?: string;
 }
 
-export { parseMessage, editWords, replyFor, replyFrom, noReplyLine, type Target } from "./chat-words.ts";
+export { parseMessage, editWords, replyFor, replyFrom, noReplyLine, producerRequest, type Target } from "./chat-words.ts";
 import { replyFor } from "./chat-words.ts";
 
 export class Band {
@@ -123,9 +123,18 @@ export class Band {
     return result;
   }
 
+  // True while this reply's parts are still the ones playing (its new part, or its old part from "Hear the old part").
+  // Once a newer reply changes the same player, this reply's controls must not wind that change back.
+  isCurrent(r: DirectResult): boolean {
+    return r.changes.every((c) => {
+      const now = this.engine.part(c.member.instrument);
+      return now === c.after || now === c.before;
+    });
+  }
+
   // Another take of the same request: back to the parts from before it, then written again with a new seed.
   retake(r: DirectResult): PartChange[] {
-    if (!r.edit) return [];
+    if (!r.edit || !this.isCurrent(r)) return r.changes;
     for (const c of r.changes) this.engine.setPart(c.member.instrument, c.before);
     r.take += 1;
     r.changes = this.apply(r.edit, r.changes.map((c) => c.member.instrument), r.message, r.take);

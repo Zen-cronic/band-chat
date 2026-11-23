@@ -16,6 +16,7 @@ export interface EditAnswer {
   model: string;
   ms: number;
   label?: string; // a full where-it-ran line, when one sentence can't say it (the iPhone split)
+  cloud?: boolean; // the iPhone split: the cloud half answered too
 }
 
 const CREATE_OPTIONS = {
@@ -116,5 +117,5 @@ async function askSplit(message: string, native: NonNullable<ReturnType<typeof n
     : whoEdit
       ? "Who and mood on this iPhone (Apple's model). The settings need a signal"
       : `In the cloud, ${native.model("edit")}`;
-  return { raw: JSON.stringify(merged), source: whoEdit ? "on_device" : "in_cloud", model: whoEdit ? native.model("who") : native.model("edit"), ms, label };
+  return { raw: JSON.stringify(merged), source: whoEdit ? "on_device" : "in_cloud", model: whoEdit ? native.model("who") : native.model("edit"), ms, label, cloud: Boolean(howEdit) };
 }

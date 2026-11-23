@@ -32,6 +32,19 @@ export function parseMessage(text: string): { target: Target | undefined; messag
   return { target: undefined, message: t };
 }
 
+// What the Producer is asked for, beyond the song itself: the name and "make it a song" taken out.
+// "@producer make it a song" asks for nothing extra (undefined); "@producer make it a song with a long quiet intro"
+// asks for "with a long quiet intro".
+export function producerRequest(message: string): string | undefined {
+  const rest = message
+    .trim()
+    .replace(/^@\w+[\s,:]*/, "")
+    .replace(/^\w+\s*:\s*/, "")
+    .replace(/make it (?:a|into a) song[\s,.!]*/i, "")
+    .trim();
+  return rest || undefined;
+}
+
 // The edit in plain words, for the chips under a reply.
 export function editWords(edit: EditRequest): string[] {
   const words: Record<(typeof SETTINGS)[number], [string, string]> = {

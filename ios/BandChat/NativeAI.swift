@@ -1,4 +1,5 @@
 import FirebaseAILogic
+import FirebaseCore
 import Foundation
 import FoundationModels
 
@@ -28,6 +29,10 @@ enum NativeAI {
 
   /// Sends the page's prompt to the cloud model with the matching JSON schema and returns the JSON text.
   static func ask(_ kind: Kind, prompt: String) async throws -> String {
+    // Without Config/GoogleService-Info.plist there is no Firebase app; fail the reply instead of crashing.
+    guard FirebaseApp.app() != nil else {
+      throw NSError(domain: "BandChat", code: 2, userInfo: [NSLocalizedDescriptionKey: "Firebase isn't configured in this build"])
+    }
     let ai = FirebaseAI.firebaseAI(backend: .googleAI())
     if kind == .who { return try await who(ai, prompt: prompt) }
     let config = GenerationConfig(responseMIMEType: "application/json", responseSchema: kind == .edit ? editSchema : arrangementSchema)

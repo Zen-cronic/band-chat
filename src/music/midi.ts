@@ -34,7 +34,9 @@ const chunk = (type: string, body: number[]) => [...ascii(type), ...u32(body.len
 
 function trackBytes(name: string, channel: number, program: number | null, notes: NoteEvent[], tempo?: number): number[] {
   const events: { at: number; bytes: number[]; order: number }[] = [];
-  events.push({ at: 0, order: 0, bytes: [0xff, 0x03, ...varLen(name.length), ...ascii(name)] });
+  // The track name as UTF-8, with its byte length (a title with an accent or an emoji stays a valid file).
+  const nameBytes = [...new TextEncoder().encode(name)];
+  events.push({ at: 0, order: 0, bytes: [0xff, 0x03, ...varLen(nameBytes.length), ...nameBytes] });
   if (tempo) {
     const usPerQuarter = Math.round(60_000_000 / tempo);
     events.push({ at: 0, order: 0, bytes: [0xff, 0x51, 0x03, (usPerQuarter >> 16) & 0xff, (usPerQuarter >> 8) & 0xff, usPerQuarter & 0xff] });

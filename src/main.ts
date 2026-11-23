@@ -1,5 +1,5 @@
 import "./ui/styles.css";
-import { Band, editWords, noReplyLine, parseMessage, replyFor, replyFrom, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
+import { Band, editWords, noReplyLine, parseMessage, producerRequest, replyFor, replyFrom, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
 import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
 import { warmDeviceModel, warmSession } from "./ai/intent.ts";
@@ -106,12 +106,18 @@ async function togglePlay() {
     playBtn.disabled = true;
     stageStart.disabled = true;
     playBtn.replaceChildren("Loading sounds");
-    await engine.start();
-    playBtn.disabled = false;
-    stageStart.disabled = false;
-    wake();
+    // Start the model download while the click still counts (browsers allow it only right after one).
     void warmUp();
-    void warmSessionIfReady();
+    try {
+      await engine.start();
+      wake();
+      void warmSessionIfReady();
+    } catch {
+      system("The sounds didn't load. Check your connection and press Play again.");
+    } finally {
+      playBtn.disabled = false;
+      stageStart.disabled = false;
+    }
   }
   setPlayLabel();
 }
@@ -133,9 +139,13 @@ function setMode(mode: JamMode) {
 // While it downloads, replies keep going to the cloud and say so.
 let warmProgress: number | undefined;
 let warming = false;
+let warmFailed = false;
+const WARM_FAILED = "This computer's model isn't available here, so replies use the cloud";
+// Read the switch at page load, so pressing Play doesn't wait on the network before the download can start.
+const warmAllowed = featureOn("bandchat_warm_device_model");
 async function warmUp() {
   if (warming || !shouldWarm(deviceStatus) || band.mode === "only_in_cloud") return;
-  if (!(await featureOn("bandchat_warm_device_model"))) return;
+  if (!(await warmAllowed)) return;
   warming = true;
   warmProgress = 0;
   void refreshStatus();
@@ -144,8 +154,9 @@ async function warmUp() {
       warmProgress = p;
       statusText.textContent = statusWords(deviceStatus, !navigator.onLine, p);
     });
+    warmFailed = false;
   } catch {
-    statusText.textContent = "This computer's model isn't available here, so replies use the cloud";
+    warmFailed = true;
   } finally {
     warmProgress = undefined;
     warming = false;
@@ -171,6 +182,8 @@ async function refreshStatus() {
   statusEl.classList.toggle("local", local);
   statusEl.classList.toggle("offline", offline);
   statusText.textContent = statusWords(deviceStatus, offline, warmProgress, nativeAI()?.onDevice ? "split" : nativeAI() ? "cloud" : false);
+  // Keep the reason in view after a failed download start, until the model turns up.
+  if (warmFailed && !offline && !local) statusText.textContent = WARM_FAILED;
   produceBtn.disabled = offline;
   producer.classList.toggle("off", offline);
   produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
@@ -264,7 +277,7 @@ const more = h(
 if (nativeAI()) {
   document.body.classList.add("in-app");
   more.querySelector(".more-pop")!.replaceChildren(
-    h("button", { class: "btn try-in-more", type: "button", onclick: () => { more.removeAttribute("open"); openTry(); } }, "Try it in 3 messages"),
+    h("button", { class: "btn try-in-more", type: "button", onclick: (e: Event) => { e.stopPropagation(); more.removeAttribute("open"); openTry(); } }, "Try it in 3 messages"),
     h("p", { class: "more-title" }, "Where replies run"),
     h(
       "ul",
@@ -291,11 +304,12 @@ const tempoCtl = h(
 // the number is the recorded test result, the count is tallied from each reply's inferenceSource.
 const tally = { local: 0, cloud: 0 };
 const tallyLines: HTMLElement[] = [];
-function countReply(source: "on_device" | "in_cloud" | undefined) {
+function countReply(source: "on_device" | "in_cloud" | undefined, cloudToo = false) {
   if (!source) return;
   if (source === "on_device") tally.local += 1;
-  // On iPhone an on-device answer is a split: Apple picked who, the cloud read the settings. Count both halves.
-  if (source === "in_cloud" || nativeAI()) tally.cloud += 1;
+  // On iPhone an on-device answer is a split: Apple picked who, the cloud read the settings. Count the cloud half
+  // only when it answered (with no signal it doesn't).
+  if (source === "in_cloud" || cloudToo) tally.cloud += 1;
   for (const el of tallyLines) el.textContent = tallyText();
 }
 function tallyText(): string {
@@ -393,6 +407,14 @@ function refreshGrid(instrument: Instrument) {
 // A MIDI file of the loop or the song, saved by the browser. Code only, no model.
 function downloadMidi(title: string, arrangement?: Arrangement) {
   const bytes = songToMidi({ title, tempo: band.tempo, parts: engine.allParts(), arrangement, loopBars: LOOP_BARS });
+  // The iPhone web view can't save a file, so the app hands it to the share sheet instead.
+  const share = nativeAI()?.share;
+  if (share) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    share(midiFileName(title), btoa(bin), "audio/midi").catch((e) => console.warn("share failed", e));
+    return;
+  }
   const url = URL.createObjectURL(new Blob([bytes], { type: "audio/midi" }));
   const a = h("a", { href: url, download: midiFileName(title) });
   document.body.append(a);
@@ -528,6 +550,8 @@ function partCard(c: PartChange, many: boolean): HTMLElement {
   const swap = h("button", { class: "chip-btn", type: "button" }, "Hear the old part");
   const card = h("div", { class: "part-card" }, h("div", { class: "part-head" }, label, swap), g);
   swap.addEventListener("click", () => {
+    const now = engine.part(i);
+    if (now !== c.after && now !== c.before) return changedSince([c]);
     showingNew = !showingNew;
     engine.setPart(i, showingNew ? c.after : c.before);
     refreshGrid(i);
@@ -543,9 +567,21 @@ function partCard(c: PartChange, many: boolean): HTMLElement {
   return card;
 }
 
+// An older reply's controls would undo a newer change to the same player, so they say so instead.
+function changedSince(changes: PartChange[]) {
+  const names = [...new Set(changes.map((c) => c.member.name))].join(" and ");
+  system(`${names} changed since that reply. Send a new message to change them again.`);
+}
+
+// A face change cancels the player's pending "back to idle", so a smile from one reply can't end the next one's thinking face.
+const faceTimers = new Map<Instrument, ReturnType<typeof setTimeout>>();
 function react(who: Instrument[], face: Face, ms = 0) {
-  for (const i of who) setFace(i, face);
-  if (ms) setTimeout(() => react(who, started ? "idle" : "sleep"), ms);
+  for (const i of who) {
+    clearTimeout(faceTimers.get(i));
+    faceTimers.delete(i);
+    setFace(i, face);
+    if (ms) faceTimers.set(i, setTimeout(() => react([i], started ? "idle" : "sleep"), ms));
+  }
 }
 
 function directReply(r: DirectResult) {
@@ -581,12 +617,13 @@ function directReply(r: DirectResult) {
     for (const c of r.changes) refreshGrid(c.member.instrument);
   };
   const undo = (s: (typeof SETTINGS)[number]) => {
+    if (!band.isCurrent(r)) return changedSince(r.changes);
     edit[s] = 0;
     r.take -= 1; // keep the same take, only the settings change
     band.retake(r);
     render();
   };
-  const again = h("button", { class: "chip-btn", type: "button", onclick: () => { band.retake(r); render(); } }, "Another take");
+  const again = h("button", { class: "chip-btn", type: "button", onclick: () => { if (!band.isCurrent(r)) return changedSince(r.changes); band.retake(r); render(); } }, "Another take");
   render();
   bubble.append(heard, cards, h("div", { class: "row" }, again), r.answer ? ranLine(r.answer.source, r.answer.model, r.answer.ms, r.answer.label) : "");
   thread.append(msg);
@@ -636,8 +673,10 @@ function producerReply(r: ProducerResult) {
     const play = h("button", { class: "btn primary", type: "button" }, icon.play(), "Play the song");
     play.addEventListener("click", async () => {
       wake();
-      activeTimeline = tl;
+      // A song already playing is replaced: clear its lit section first.
+      activeTimeline?.querySelectorAll(".sec.now").forEach((el) => el.classList.remove("now"));
       await engine.playSong(a);
+      activeTimeline = tl;
       setPlayLabel();
     });
     const card = h(
@@ -670,7 +709,11 @@ let busy = false;
 let hintedPlay = false;
 async function send(text: string) {
   const t = text.trim();
-  if (!t || busy) return;
+  if (!t) return;
+  if (busy) {
+    system("One moment: the band is still answering your last message.");
+    return;
+  }
   busy = true;
   input.value = "";
   markStep(t);
@@ -686,7 +729,7 @@ async function send(text: string) {
       }
       const wait = typing("producer");
       setFace("producer", "think");
-      const r = await band.produce(/make it a song/i.test(message) ? undefined : message, waitNotice(wait, "The Producer"));
+      const r = await band.produce(producerRequest(message), waitNotice(wait, "The Producer"));
       wait.remove();
       setFace("producer", r.check?.arrangement ? "happy" : "idle");
       if (!r.cached && r.model) countReply("in_cloud");
@@ -702,7 +745,7 @@ async function send(text: string) {
     react(who, started ? "idle" : "sleep");
     const answered = r.changes.map((c) => c.member.instrument);
     if (answered.length) react(answered, "happy", 2400);
-    countReply(r.answer?.source);
+    countReply(r.answer?.source, r.answer?.cloud);
     directReply(r);
     if (!engine.playing && !hintedPlay) {
       hintedPlay = true;
@@ -812,6 +855,14 @@ document.body.classList.add("fresh");
 void refreshStatus();
 window.addEventListener("online", () => void refreshStatus());
 window.addEventListener("offline", () => void refreshStatus());
+// The on-device model can finish downloading in the background (Chrome, or the phone's system), so look again when the
+// page comes back into view, and once a minute while it isn't here yet.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") void refreshStatus();
+});
+setInterval(() => {
+  if (deviceStatus !== "available" && document.visibilityState === "visible" && !warming) void refreshStatus();
+}, 60_000);
 
 // For screenshots and manual testing.
 (window as unknown as { bandChat: unknown }).bandChat = { band, send, refreshStatus, status: () => deviceStatus };
