@@ -642,8 +642,10 @@ function producerReply(r: ProducerResult) {
     const play = h("button", { class: "btn primary", type: "button" }, icon.play(), "Play the song");
     play.addEventListener("click", async () => {
       wake();
-      activeTimeline = tl;
+      // A song already playing is replaced: clear its lit section first.
+      activeTimeline?.querySelectorAll(".sec.now").forEach((el) => el.classList.remove("now"));
       await engine.playSong(a);
+      activeTimeline = tl;
       setPlayLabel();
     });
     const card = h(

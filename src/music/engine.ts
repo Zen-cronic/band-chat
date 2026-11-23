@@ -236,7 +236,11 @@ export class BandEngine {
     }
     bounds.push(bar);
     await this.start();
-    const next = Math.ceil(this.step / STEPS_PER_BAR) * STEPS_PER_BAR;
+    // A new song replaces one that is still playing: close the old one first.
+    if (this.song) this.stopSong();
+    // Start on the first bar of the loop, so every section lines up with the parts (and the MIDI file).
+    const loop = Math.max(...INSTRUMENTS.map((i) => this.parts[i].bars)) * STEPS_PER_BAR;
+    const next = Math.ceil(this.step / loop) * loop;
     this.song = { arrangement, startStep: next, bounds };
   }
 
