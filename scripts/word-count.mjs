@@ -2,7 +2,7 @@
 // Usage: node scripts/word-count.mjs [label]
 import { chromium } from "playwright";
 const label = process.argv[2] ?? "now";
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ["--mute-audio"] });
 const count = (p) =>
   p.evaluate(() => {
     const words = (el) => (el ? el.innerText.split(/\s+/).filter((w) => /[A-Za-z0-9@]/.test(w)).length : 0);
@@ -14,7 +14,7 @@ const out = {};
 for (const state of ["first-load", "offline", "try-popover", "after-reply", "song"]) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const p = await ctx.newPage();
-  await p.goto("http://localhost:5419/");
+  await p.goto(process.env.BASE ?? "http://localhost:5419/");
   await p.waitForFunction(() => window.bandDev);
   await p.evaluate(() => window.bandDev.setStatus("available"));
   if (state === "offline") {
