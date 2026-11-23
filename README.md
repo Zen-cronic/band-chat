@@ -55,6 +55,21 @@ Not used, on purpose:
 - Authentication and Firestore: there are no accounts, and your songs stay on your computer.
 - Cloud Storage and Analytics.
 
+## On iPhone
+
+The iPhone app shows the same band and chat in a web view, and the app itself makes the AI calls with the Firebase AI Logic iOS SDK (`firebase-ios-sdk` 12.19.3), protected by App Check with App Attest.
+
+Each message goes two ways at once:
+- **Who and the mood, on the iPhone.** Apple's on-device model (`.systemModel()` through Firebase AI Logic) picks which bandmate the message is for and its mood. With no signal, this still works: the bandmate replays their part with the new mood.
+- **How the settings move, in the cloud.** gemini-3.5-flash-lite reads how much busier, higher, bouncier or louder. The Producer plans songs in the cloud, as on the web.
+
+Every reply says which part ran where.
+
+**Why it's split, in numbers** (the same 50 messages as above):
+- Apple's model read the full request (member and settings) right 30 of 50 times, then 18 of 50 with a second prompt. That's too few, so the settings come from the cloud.
+- Picking the member is what it does well. On the messages where the model actually decides, those that don't start with a name, it was right **9 of 9 in both runs**. A message that starts with a name ("@gus ...") is matched in code before any model sees it.
+- Across all 50 messages the first prompt got 46 of 50 members right, below the 48 we had set as the bar, and all 4 misses started with a name. The second prompt got 50 of 50. It was written and fixed before its own run, and we chose it for the app **after seeing both runs**.
+
 ## How we measured it
 
 `eval/edit-requests/` holds 50 messages written by a separate author. The author worked from a short spec (the four settings, the band and the labelling rules) and never saw the prompt or the word list. The mix:
@@ -72,7 +87,7 @@ Each message has the expected member and, for each setting, one of: up, down, "l
 | Settings moved that should have been left alone | 16/47 | 0/47 | 0/47 |
 | Median time | 1.5 s | instant | 3.5 s |
 
-Apple's on-device model, called through the Firebase AI Logic iOS SDK with the same prompts, got 30 of 50 (it tended to move every setting the same way). A second try, with worked examples and rules for "not" and complaints set before the run, got 18 of 50. So messages are never read on an iPhone's own model.
+Apple's on-device model, called through the Firebase AI Logic iOS SDK with the same prompts, got 30 of 50 (it tended to move every setting the same way). A second try, with worked examples and rules for "not" and complaints set before the run, got 18 of 50. So on iPhone the settings are read in the cloud, and Apple's model only picks who and the mood (see [On iPhone](#on-iphone)).
 
 The word list (`src/ai/keywords.ts`) was written before the messages existed. Raw answers and per-message results are in `eval/edit-requests/results/`.
 
@@ -102,6 +117,10 @@ Mapped to Firebase AI Logic's security checklist:
 - Not done yet: one-time App Check tokens (replay protection) and an API key limited to Band Chat's own addresses.
 
 ## Run it
+
+The iPhone app: `npm run build:ios`, then `cd ios && xcodegen generate` and open `ios/BandChat.xcodeproj` in Xcode 26. It needs the Firebase config for `com.kaungzinhein.bandchat` in `ios/BandChat/Config/GoogleService-Info.plist` and, on the Simulator, a registered App Check debug token (`BANDCHAT_APPCHECK_DEBUG_TOKEN`). Apple's on-device model needs Apple Intelligence turned on.
+
+### The web app
 
 1. `npm install`
 2. Set up App Check on localhost:
