@@ -1,0 +1,1126 @@
+{
+ "bars": [
+  {
+   "bar": "Valid answers",
+   "value": "50/50",
+   "pass": true,
+   "need": ">= 49/50"
+  },
+  {
+   "bar": "Answered on this computer",
+   "value": "50/50",
+   "pass": true,
+   "need": ">= 48/50"
+  },
+  {
+   "bar": "Right member and direction",
+   "value": "18/50",
+   "pass": false,
+   "need": ">= 38/50"
+  },
+  {
+   "bar": "Lead over the word list",
+   "value": "4 (18 vs 14)",
+   "pass": false,
+   "need": ">= 8"
+  },
+  {
+   "bar": "Settings left alone when they should be",
+   "value": "9/47 moved (19%)",
+   "pass": true,
+   "need": "<= 20% moved"
+  },
+  {
+   "bar": "Speed",
+   "value": "median 1514 ms, p90 1716 ms",
+   "pass": true,
+   "need": "median <= 4,000 ms, p90 <= 8,000 ms"
+  }
+ ],
+ "model": {
+  "n": 50,
+  "valid": 50,
+  "memberRight": 50,
+  "pass": 18,
+  "byGroup": {
+   "plain": {
+    "n": 20,
+    "pass": 7
+   },
+   "scene": {
+    "n": 15,
+    "pass": 6
+   },
+   "indirect": {
+    "n": 10,
+    "pass": 3
+   },
+   "band": {
+    "n": 5,
+    "pass": 2
+   }
+  },
+  "sameLabels": 47,
+  "sameMoved": 9,
+  "moodScored": 16,
+  "moodRight": 12
+ },
+ "words": {
+  "n": 50,
+  "valid": 50,
+  "memberRight": 44,
+  "pass": 14,
+  "byGroup": {
+   "plain": {
+    "n": 20,
+    "pass": 10
+   },
+   "scene": {
+    "n": 15,
+    "pass": 0
+   },
+   "indirect": {
+    "n": 10,
+    "pass": 2
+   },
+   "band": {
+    "n": 5,
+    "pass": 2
+   }
+  },
+  "sameLabels": 47,
+  "sameMoved": 0,
+  "moodScored": 16,
+  "moodRight": 2
+ },
+ "reference": {
+  "n": 50,
+  "valid": 50,
+  "memberRight": 46,
+  "pass": 30,
+  "byGroup": {
+   "plain": {
+    "n": 20,
+    "pass": 15
+   },
+   "scene": {
+    "n": 15,
+    "pass": 7
+   },
+   "indirect": {
+    "n": 10,
+    "pass": 3
+   },
+   "band": {
+    "n": 5,
+    "pass": 5
+   }
+  },
+  "sameLabels": 47,
+  "sameMoved": 36,
+  "moodScored": 16,
+  "moodRight": 11
+ },
+ "scores": [
+  {
+   "id": "plain-01",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Hit harder"
+   }
+  },
+  {
+   "id": "plain-02",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "bass",
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Move the bass up an octave maybe?"
+   }
+  },
+  {
+   "id": "plain-03",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": -1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "chill out a bit"
+   }
+  },
+  {
+   "id": "plain-04",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "keys",
+    "density": 2,
+    "register": 2,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "make those chords sparkle, take them up top"
+   }
+  },
+  {
+   "id": "plain-05",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": -1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Laying off cymbals a bit."
+   }
+  },
+  {
+   "id": "plain-06",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 2,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "lead",
+    "density": 1,
+    "register": 1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "I'll add some higher notes to the melody."
+   }
+  },
+  {
+   "id": "plain-07",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "bass",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Add some syncopation and swing to the bass line."
+   }
+  },
+  {
+   "id": "plain-08",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "I'll keep it steady and on time."
+   }
+  },
+  {
+   "id": "plain-09",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "keys",
+    "density": -1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Quieter pls"
+   }
+  },
+  {
+   "id": "plain-10",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "lead",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Keep it going!"
+   }
+  },
+  {
+   "id": "plain-11",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 2,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "bass",
+    "density": 2,
+    "register": -2,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "going deeper, rumbly"
+   }
+  },
+  {
+   "id": "plain-12",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "keys",
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "plain-13",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 3,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "plain-14",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "lead",
+    "density": -1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "play it softer and gentler"
+   }
+  },
+  {
+   "id": "plain-15",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "bass",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "plain-16",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "keys",
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Adding fills between chords, keeping it moving."
+   }
+  },
+  {
+   "id": "plain-17",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": 1,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "more ride and hats, less tom stuff"
+   }
+  },
+  {
+   "id": "plain-18",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "lead",
+    "density": -1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Lower the melody, under the chords."
+   }
+  },
+  {
+   "id": "plain-19",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "bass",
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "plain-20",
+   "group": "plain",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 2,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "lead",
+    "density": 1,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "dreamy",
+    "reply": "I'll add some shuffle patterns and make it a bit lazier."
+   }
+  },
+  {
+   "id": "scene-01",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "drums",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-02",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "bass",
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "calm",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-03",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": false,
+   "edit": {
+    "member": "keys",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "I'll add some more chords to make it sound more confident."
+   }
+  },
+  {
+   "id": "scene-04",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "lead",
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "dreamy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-05",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "drums",
+    "density": 2,
+    "register": -2,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "tense",
+    "reply": "Increase cymbals and hi-hats, add more kick and toms, make it bouncier and more off the beat."
+   }
+  },
+  {
+   "id": "scene-06",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "bass",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-07",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": false,
+   "edit": {
+    "member": "keys",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "I'll add a few more chords to keep the energy up."
+   }
+  },
+  {
+   "id": "scene-08",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "lead",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-09",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": false,
+   "edit": {
+    "member": "drums",
+    "density": 2,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "dreamy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-10",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": false,
+   "edit": {
+    "member": "bass",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-11",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "keys",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "happy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-12",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "lead",
+    "density": 1,
+    "register": -1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "sad",
+    "reply": "I'll play the tune slower and with fewer notes to match the mood."
+   }
+  },
+  {
+   "id": "scene-13",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "drums",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-14",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "bass",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "scene-15",
+   "group": "scene",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "lead",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "dreamy",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "indirect-01",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": -1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Turn down the volume a bit, please."
+   }
+  },
+  {
+   "id": "indirect-02",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "bass",
+    "density": -1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Less notes, more punch."
+   }
+  },
+  {
+   "id": "indirect-03",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "bass",
+    "density": -1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "reduce volume"
+   }
+  },
+  {
+   "id": "indirect-04",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "keys",
+    "density": 1,
+    "register": -1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Add more chords and make them brighter."
+   }
+  },
+  {
+   "id": "indirect-05",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "lead",
+    "density": -2,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "reduce notes, simplify melody"
+   }
+  },
+  {
+   "id": "indirect-06",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": 1,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "make it more steady"
+   }
+  },
+  {
+   "id": "indirect-07",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 2,
+   "sameMoved": 1,
+   "moodRight": null,
+   "edit": {
+    "member": "keys",
+    "density": 1,
+    "register": 1,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "indirect-08",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "drums",
+    "density": 2,
+    "register": -2,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "Add more kick and toms, make it fuller."
+   }
+  },
+  {
+   "id": "indirect-09",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "bass",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "indirect-10",
+   "group": "indirect",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "lead",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "dreamy",
+    "reply": "Add some bright notes to wake it up."
+   }
+  },
+  {
+   "id": "band-01",
+   "group": "band",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "everyone",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "everyone bring it down a notch, it's getting loud"
+   }
+  },
+  {
+   "id": "band-02",
+   "group": "band",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "everyone",
+    "density": 2,
+    "register": 0,
+    "swing": 1,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "Let's rock out!"
+   }
+  },
+  {
+   "id": "band-03",
+   "group": "band",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 0,
+   "sameMoved": 0,
+   "moodRight": true,
+   "edit": {
+    "member": "everyone",
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "tense",
+    "reply": "..."
+   }
+  },
+  {
+   "id": "band-04",
+   "group": "band",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": true,
+   "pass": true,
+   "sameLabels": 1,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "everyone",
+    "density": 1,
+    "register": 0,
+    "swing": 2,
+    "brightness": 1,
+    "mood": "happy",
+    "reply": "Let's give it more swing, everybody loosen up!"
+   }
+  },
+  {
+   "id": "band-05",
+   "group": "band",
+   "valid": true,
+   "memberRight": true,
+   "directionRight": false,
+   "pass": false,
+   "sameLabels": 2,
+   "sameMoved": 0,
+   "moodRight": null,
+   "edit": {
+    "member": "everyone",
+    "density": 2,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "reply": "everyone, let's play a bit quieter and more spaced out."
+   }
+  }
+ ]
+}

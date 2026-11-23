@@ -1,0 +1,1012 @@
+{
+ "label": "2026-11-22-ios-retest",
+ "mode": "only_on_device",
+ "chrome": null,
+ "onDevice": "apple Simulator iPhone18,1 iOS 26.5",
+ "startedAt": "2026-11-22T23:54:38Z",
+ "finishedAt": "2026-11-22T23:55:57Z",
+ "runs": [
+  {
+   "id": "plain-01",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Hit harder\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 4352,
+   "error": null
+  },
+  {
+   "id": "plain-02",
+   "raw": "{\"brightness\":0,\"density\":0,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":1,\"reply\":\"Move the bass up an octave maybe?\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1569,
+   "error": null
+  },
+  {
+   "id": "plain-03",
+   "raw": "{\"brightness\":0,\"density\":-1,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"chill out a bit\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1559,
+   "error": null
+  },
+  {
+   "id": "plain-04",
+   "raw": "{\"brightness\":0,\"density\":2,\"member\":\"keys\",\"mood\":\"unchanged\",\"register\":2,\"reply\":\"make those chords sparkle, take them up top\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1500,
+   "error": null
+  },
+  {
+   "id": "plain-05",
+   "raw": "{\"brightness\":0,\"density\":-1,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Laying off cymbals a bit.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1596,
+   "error": null
+  },
+  {
+   "id": "plain-06",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"lead\",\"mood\":\"unchanged\",\"register\":1,\"reply\":\"I'll add some higher notes to the melody.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1671,
+   "error": null
+  },
+  {
+   "id": "plain-07",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Add some syncopation and swing to the bass line.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1789,
+   "error": null
+  },
+  {
+   "id": "plain-08",
+   "raw": "{\"brightness\":0,\"density\":0,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"I'll keep it steady and on time.\",\"swing\":1}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1716,
+   "error": null
+  },
+  {
+   "id": "plain-09",
+   "raw": "{\"brightness\":0,\"density\":-1,\"member\":\"keys\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Quieter pls\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1527,
+   "error": null
+  },
+  {
+   "id": "plain-10",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"lead\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Keep it going!\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1564,
+   "error": null
+  },
+  {
+   "id": "plain-11",
+   "raw": "{\"brightness\":0,\"density\":2,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":-2,\"reply\":\"going deeper, rumbly\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1631,
+   "error": null
+  },
+  {
+   "id": "plain-12",
+   "raw": "{\"brightness\":0,\"density\":0,\"member\":\"keys\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1501,
+   "error": null
+  },
+  {
+   "id": "plain-13",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1559,
+   "error": null
+  },
+  {
+   "id": "plain-14",
+   "raw": "{\"brightness\":0,\"density\":-1,\"member\":\"lead\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"play it softer and gentler\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1607,
+   "error": null
+  },
+  {
+   "id": "plain-15",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1481,
+   "error": null
+  },
+  {
+   "id": "plain-16",
+   "raw": "{\"brightness\":0,\"density\":0,\"member\":\"keys\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Adding fills between chords, keeping it moving.\",\"swing\":1}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1556,
+   "error": null
+  },
+  {
+   "id": "plain-17",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"more ride and hats, less tom stuff\",\"swing\":1}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1645,
+   "error": null
+  },
+  {
+   "id": "plain-18",
+   "raw": "{\"brightness\":0,\"density\":-1,\"member\":\"lead\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Lower the melody, under the chords.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1659,
+   "error": null
+  },
+  {
+   "id": "plain-19",
+   "raw": "{\"brightness\":0,\"density\":0,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1558,
+   "error": null
+  },
+  {
+   "id": "plain-20",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"lead\",\"mood\":\"dreamy\",\"register\":0,\"reply\":\"I'll add some shuffle patterns and make it a bit lazier.\",\"swing\":1}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1925,
+   "error": null
+  },
+  {
+   "id": "scene-01",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"drums\",\"mood\":\"happy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1548,
+   "error": null
+  },
+  {
+   "id": "scene-02",
+   "raw": "{\"brightness\":0,\"density\":0,\"member\":\"bass\",\"mood\":\"calm\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1480,
+   "error": null
+  },
+  {
+   "id": "scene-03",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"keys\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"I'll add some more chords to make it sound more confident.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1642,
+   "error": null
+  },
+  {
+   "id": "scene-04",
+   "raw": "{\"brightness\":0,\"density\":0,\"member\":\"lead\",\"mood\":\"dreamy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1474,
+   "error": null
+  },
+  {
+   "id": "scene-05",
+   "raw": "{\"brightness\":0,\"density\":2,\"member\":\"drums\",\"mood\":\"tense\",\"register\":-2,\"reply\":\"Increase cymbals and hi-hats, add more kick and toms, make it bouncier and more off the beat.\",\"swing\":1}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1928,
+   "error": null
+  },
+  {
+   "id": "scene-06",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"bass\",\"mood\":\"happy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1438,
+   "error": null
+  },
+  {
+   "id": "scene-07",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"keys\",\"mood\":\"happy\",\"register\":0,\"reply\":\"I'll add a few more chords to keep the energy up.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1662,
+   "error": null
+  },
+  {
+   "id": "scene-08",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"lead\",\"mood\":\"happy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1442,
+   "error": null
+  },
+  {
+   "id": "scene-09",
+   "raw": "{\"brightness\":0,\"density\":2,\"member\":\"drums\",\"mood\":\"dreamy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1479,
+   "error": null
+  },
+  {
+   "id": "scene-10",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1484,
+   "error": null
+  },
+  {
+   "id": "scene-11",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"keys\",\"mood\":\"happy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1401,
+   "error": null
+  },
+  {
+   "id": "scene-12",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"lead\",\"mood\":\"sad\",\"register\":-1,\"reply\":\"I'll play the tune slower and with fewer notes to match the mood.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1765,
+   "error": null
+  },
+  {
+   "id": "scene-13",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"drums\",\"mood\":\"happy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1436,
+   "error": null
+  },
+  {
+   "id": "scene-14",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"bass\",\"mood\":\"happy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1465,
+   "error": null
+  },
+  {
+   "id": "scene-15",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"lead\",\"mood\":\"dreamy\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1446,
+   "error": null
+  },
+  {
+   "id": "indirect-01",
+   "raw": "{\"brightness\":0,\"density\":-1,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Turn down the volume a bit, please.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1649,
+   "error": null
+  },
+  {
+   "id": "indirect-02",
+   "raw": "{\"brightness\":0,\"density\":-1,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"Less notes, more punch.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1536,
+   "error": null
+  },
+  {
+   "id": "indirect-03",
+   "raw": "{\"brightness\":0,\"density\":-1,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"reduce volume\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1443,
+   "error": null
+  },
+  {
+   "id": "indirect-04",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"keys\",\"mood\":\"unchanged\",\"register\":-1,\"reply\":\"Add more chords and make them brighter.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1383,
+   "error": null
+  },
+  {
+   "id": "indirect-05",
+   "raw": "{\"brightness\":0,\"density\":-2,\"member\":\"lead\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"reduce notes, simplify melody\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1354,
+   "error": null
+  },
+  {
+   "id": "indirect-06",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"make it more steady\",\"swing\":1}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1377,
+   "error": null
+  },
+  {
+   "id": "indirect-07",
+   "raw": "{\"brightness\":-1,\"density\":1,\"member\":\"keys\",\"mood\":\"unchanged\",\"register\":1,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1139,
+   "error": null
+  },
+  {
+   "id": "indirect-08",
+   "raw": "{\"brightness\":0,\"density\":2,\"member\":\"drums\",\"mood\":\"unchanged\",\"register\":-2,\"reply\":\"Add more kick and toms, make it fuller.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1571,
+   "error": null
+  },
+  {
+   "id": "indirect-09",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"bass\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1219,
+   "error": null
+  },
+  {
+   "id": "indirect-10",
+   "raw": "{\"brightness\":0,\"density\":1,\"member\":\"lead\",\"mood\":\"dreamy\",\"register\":0,\"reply\":\"Add some bright notes to wake it up.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1374,
+   "error": null
+  },
+  {
+   "id": "band-01",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"everyone\",\"mood\":\"happy\",\"register\":0,\"reply\":\"everyone bring it down a notch, it's getting loud\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1314,
+   "error": null
+  },
+  {
+   "id": "band-02",
+   "raw": "{\"brightness\":1,\"density\":2,\"member\":\"everyone\",\"mood\":\"happy\",\"register\":0,\"reply\":\"Let's rock out!\",\"swing\":1}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1269,
+   "error": null
+  },
+  {
+   "id": "band-03",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"everyone\",\"mood\":\"tense\",\"register\":0,\"reply\":\"...\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1204,
+   "error": null
+  },
+  {
+   "id": "band-04",
+   "raw": "{\"brightness\":1,\"density\":1,\"member\":\"everyone\",\"mood\":\"happy\",\"register\":0,\"reply\":\"Let's give it more swing, everybody loosen up!\",\"swing\":2}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1303,
+   "error": null
+  },
+  {
+   "id": "band-05",
+   "raw": "{\"brightness\":0,\"density\":2,\"member\":\"everyone\",\"mood\":\"unchanged\",\"register\":0,\"reply\":\"everyone, let's play a bit quieter and more spaced out.\",\"swing\":0}",
+   "source": "on_device",
+   "model": "apple-foundation-models-system-language-model",
+   "ms": 1496,
+   "error": null
+  }
+ ],
+ "baseline": [
+  {
+   "id": "plain-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-02",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-03",
+   "edit": {
+    "density": -2,
+    "register": 0,
+    "swing": 0,
+    "brightness": -2,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-06",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-07",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-10",
+   "edit": {
+    "density": -2,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-11",
+   "edit": {
+    "density": 0,
+    "register": -2,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-12",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-13",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-14",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-15",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-16",
+   "edit": {
+    "density": 1,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-17",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-18",
+   "edit": {
+    "density": 0,
+    "register": -1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-19",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "plain-20",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "dreamy",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-06",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-07",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "calm",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-10",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-11",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-12",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-13",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-14",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "scene-15",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "bass",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-04",
+   "edit": {
+    "density": 0,
+    "register": -1,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "lead",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-06",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-07",
+   "edit": {
+    "density": 0,
+    "register": 1,
+    "swing": 0,
+    "brightness": -1,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-08",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-09",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": -1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "drums",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "indirect-10",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "keys",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-01",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-02",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 1,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-03",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "happy",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-04",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 1,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  },
+  {
+   "id": "band-05",
+   "edit": {
+    "density": 0,
+    "register": 0,
+    "swing": 0,
+    "brightness": 0,
+    "mood": "unchanged",
+    "member": "everyone",
+    "reply": "On it."
+   }
+  }
+ ]
+}

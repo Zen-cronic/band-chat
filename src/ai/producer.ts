@@ -19,7 +19,7 @@ export async function askProducer(input: ProducerPromptInput, onWait?: WaitListe
   const name = await modelName("bandchat_producer_model");
   const model = getGenerativeModel(ai, {
     model: name,
-    generationConfig: { responseMimeType: "application/json", responseJsonSchema: ARRANGEMENT_SCHEMA, temperature: 0.9 },
+    generationConfig: { responseMimeType: "application/json", responseJsonSchema: ARRANGEMENT_SCHEMA },
   });
   const result = await cloudQueue.run(() => model.generateContent(producerPrompt(input)), onWait);
   return { raw: result.response.text(), model: name, ms: Math.round(performance.now() - started) };
