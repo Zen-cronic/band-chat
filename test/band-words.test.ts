@@ -9,9 +9,9 @@ const { editWords, replyFor, parseMessage } = await import("../src/chat-words.ts
 const e = (x: object) => ({ ...NO_EDIT, member: "bass" as const, reply: "", ...x });
 
 test("the reply line says exactly what the edit does", () => {
-  assert.equal(replyFor(e({ density: -1, brightness: -1 })), "Sparser and softer, coming up.");
-  assert.equal(replyFor(e({ register: 2, swing: 1, mood: "happy" })), "Much higher and bouncier with a happy feel, coming up.");
-  assert.equal(replyFor(e({})), "I'll keep it as it is for now.");
+  assert.equal(replyFor(e({ density: -1, brightness: -1 })), "Sure. Sparser and softer, nice and easy.");
+  assert.equal(replyFor(e({ member: "lead", register: 2, swing: 1, mood: "happy" })), "Ooh, much higher and bouncier with a happy feel. Here I go.");
+  assert.equal(replyFor(e({})), "I'll leave the line alone for now.");
   assert.deepEqual(editWords(e({ density: 1, mood: "calm" })), ["Busier", "Mood: calm"]);
 });
 
@@ -41,4 +41,18 @@ test("Remote Config model names are checked before use", async () => {
   assert.equal(safeModelName("gemini-4-hydrogen", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite");
   assert.equal(safeModelName("gpt-5", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite");
   assert.equal(safeModelName("", "gemini-3.5-flash-lite"), "gemini-3.5-flash-lite");
+});
+
+test("each bandmate has its own voice, and every line names exactly the changes", () => {
+  const members = ["drums", "bass", "keys", "lead", "everyone"] as const;
+  const edit = { density: 1, register: 0, swing: -1, brightness: 0, mood: "calm" } as const;
+  const lines = members.map((member) => replyFor(e({ member, ...edit })));
+  assert.equal(new Set(lines).size, members.length);
+  for (const l of lines) {
+    assert.match(l.toLowerCase(), /busier/);
+    assert.match(l.toLowerCase(), /straighter/);
+    assert.match(l, /calm feel/);
+    assert.doesNotMatch(l, /[;\u00B7]|\p{Extended_Pictographic}/u);
+  }
+  for (const member of members) assert.doesNotMatch(replyFor(e({ member })), /[;\u00B7]/);
 });
