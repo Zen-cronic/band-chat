@@ -2261,3 +2261,40 @@ body.started .stage-room {
     margin-bottom: 10px;
   }
 }
+
+/* Measured: the tested number and this session's tally, beside Try it on desktop, at the top of More on phones */
+.try-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.measured .more-pop {
+  right: 0;
+  left: auto;
+}
+.measured-body p {
+  margin: 0 0 8px;
+}
+.measured-body a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+}
+.measured-tally {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.measured-in-more {
+  display: none;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .measured {
+    display: none;
+  }
+  .measured-in-more {
+    display: block;
+  }
+}

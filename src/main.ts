@@ -287,13 +287,48 @@ const tempoCtl = h(
   h("button", { type: "button", "aria-label": "Faster", onclick: () => setTempo(4) }, "+"),
 );
 
+// "Measured": the tested number and this session's count of where replies ran. Both come from code:
+// the number is the recorded test result, the count is tallied from each reply's inferenceSource.
+const tally = { local: 0, cloud: 0 };
+const tallyLines: HTMLElement[] = [];
+function countReply(source: "on_device" | "in_cloud" | undefined) {
+  if (!source) return;
+  if (source === "on_device") tally.local += 1;
+  // On iPhone an on-device answer is a split: Apple picked who, the cloud read the settings. Count both halves.
+  if (source === "in_cloud" || nativeAI()) tally.cloud += 1;
+  for (const el of tallyLines) el.textContent = tallyText();
+}
+function tallyText(): string {
+  const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+  return nativeAI()
+    ? `This session: ${n(tally.local, "bandmate pick", "bandmate picks")} on this phone, ${tally.cloud} in the cloud.`
+    : `This session: ${n(tally.local, "reply", "replies")} on this computer, ${tally.cloud} in the cloud.`;
+}
+function measuredBody(): HTMLElement {
+  const line = h("p", { class: "measured-tally" }, tallyText());
+  tallyLines.push(line);
+  return h(
+    "div",
+    { class: "measured-body" },
+    h("p", { class: "more-title" }, "Measured"),
+    nativeAI()
+      ? h("p", {}, "On iPhone, Apple's model picked the right bandmate 9 of 9 times on test messages that don't start with a name.")
+      : h("p", {}, h("b", {}, "43 of 50"), " test messages read right on this computer. A keyword list got 14 of 50."),
+    h("p", {}, h("a", { href: `${REPO_URL}#how-we-measured-it`, target: "_blank", rel: "noopener" }, "How we measured it")),
+    line,
+  );
+}
+const measured = h("details", { class: "more measured" }, h("summary", {}, "Measured"), h("div", { class: "more-pop" }, measuredBody()));
+// On phones the header has no room, so the same panel sits at the top of More.
+more.querySelector(".more-pop")!.prepend(h("div", { class: "measured-in-more" }, measuredBody()));
+
 const header = h(
   "header",
   { class: "top" },
   h("h1", { class: "wordmark" }, logo(), "Band Chat"),
   h("div", { class: "transport" }, playBtn),
   h("div", { class: "where" }, statusEl, more),
-  h("div", { class: "try-wrap" }, tryBtn, tryPop),
+  h("div", { class: "try-wrap" }, measured, tryBtn, tryPop),
 );
 
 // Stage: the four members on one rug, then the mixer with each loop.
@@ -641,6 +676,7 @@ async function send(text: string) {
       const r = await band.produce(/make it a song/i.test(message) ? undefined : message, waitNotice(wait, "The Producer"));
       wait.remove();
       setFace("producer", r.check?.arrangement ? "happy" : "idle");
+      if (!r.cached && r.model) countReply("in_cloud");
       producerReply(r);
       setTimeout(() => setFace("producer", "idle"), 2400);
       return;
@@ -653,6 +689,7 @@ async function send(text: string) {
     react(who, started ? "idle" : "sleep");
     const answered = r.changes.map((c) => c.member.instrument);
     if (answered.length) react(answered, "happy", 2400);
+    countReply(r.answer?.source);
     directReply(r);
     if (!engine.playing && !hintedPlay) {
       hintedPlay = true;
