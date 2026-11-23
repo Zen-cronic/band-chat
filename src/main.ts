@@ -277,7 +277,7 @@ const more = h(
 if (nativeAI()) {
   document.body.classList.add("in-app");
   more.querySelector(".more-pop")!.replaceChildren(
-    h("button", { class: "btn try-in-more", type: "button", onclick: () => { more.removeAttribute("open"); openTry(); } }, "Try it in 3 messages"),
+    h("button", { class: "btn try-in-more", type: "button", onclick: (e: Event) => { e.stopPropagation(); more.removeAttribute("open"); openTry(); } }, "Try it in 3 messages"),
     h("p", { class: "more-title" }, "Where replies run"),
     h(
       "ul",
