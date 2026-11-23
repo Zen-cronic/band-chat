@@ -2298,3 +2298,68 @@ body.started .stage-room {
     display: block;
   }
 }
+
+/* Round 3: objects. Pink marks only the band's shared trait (headphones, the Producer's stripe), the transport
+   (Play, the playhead, Play the song) and @names. Everything you can touch below the stage is a physical thing
+   with an ink edge and a hard shadow: a step sequencer, a cassette, keycaps. Messages are plain bubbles. */
+
+/* Headline: one big line across the page, the promise beside it */
+.app {
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 18px;
+}
+@media (min-width: 761px) {
+  .app {
+    padding-top: 22px;
+  }
+}
+.hero {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin: 0;
+}
+.hero .hero-line,
+.hero-line {
+  font: 800 clamp(56px, 7.2vw, 112px) / 0.86 var(--display);
+  letter-spacing: -0.035em;
+  margin: 0;
+  max-width: none;
+  text-wrap: nowrap;
+}
+.hero-sub {
+  margin: 0 0 6px;
+  max-width: 15em;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: right;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    margin: 4px 0 2px;
+  }
+  .hero .hero-line,
+  .hero-line {
+    font-size: clamp(50px, 16.5vw, 76px);
+    line-height: 0.9;
+    text-wrap: wrap;
+  }
+  .hero-line span {
+    display: block;
+  }
+  .hero-sub {
+    text-align: left;
+    margin: 10px 0 0;
+    font-size: 19px;
+  }
+}
+
+/* The promise under the headline in the rounded display face */
+.hero-sub {
+  font: 700 22px/1.25 var(--display);
+}

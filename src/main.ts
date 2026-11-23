@@ -412,11 +412,17 @@ const producer = h(
   h("div", { class: "producer-actions" }, produceBtn, loopMidiBtn),
 );
 
+const hero = h(
+  "div",
+  { class: "hero" },
+  h("h2", { class: "hero-line" }, h("span", {}, "Text your "), h("span", {}, "tiny band.")),
+  h("p", { class: "hero-sub" }, "They play what you ask, even with no signal."),
+);
+
 const stage = h(
   "section",
   { class: "stage", "aria-label": "The band" },
-  h("div", { class: "hero" }, h("h2", { class: "hero-line" }, "Text your tiny band."), h("p", { class: "hero-sub" }, "They play what you ask, even with no signal.")),
-  h("div", { class: "room-card" }, stageEl, h("div", { class: "mixer" }, h("div", { class: "mixer-head" }, tempoCtl, h("span", { class: "meta key" }, keyName(band.key))), ...INSTRUMENTS.map(lane))),
+  h("div", { class: "room-card" }, stageEl, h("div", { class: "mixer" }, h("div", { class: "mixer-head" }, h("div", { class: "readout" }, tempoCtl, h("span", { class: "meta key" }, keyName(band.key)))), ...INSTRUMENTS.map(lane))),
   producer,
 );
 
@@ -757,7 +763,7 @@ engine.onNote((i) => {
   setTimeout(() => fig.classList.remove("hit"), 100);
 });
 
-document.getElementById("root")!.append(header, h("main", { class: "app", id: "top" }, stage, chat), footer);
+document.getElementById("root")!.append(header, h("main", { class: "app", id: "top" }, hero, stage, chat), footer);
 for (const i of INSTRUMENTS) setFace(i, "sleep");
 setPlayLabel();
 setTempo(0);
