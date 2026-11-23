@@ -3,6 +3,7 @@
 
 import * as Tone from "tone";
 import { INSTRUMENTS, LENGTH_STEPS, STEPS_PER_BAR, VELOCITY_GAIN, noteName, type Instrument } from "./theory.ts";
+import { ENERGY_GAIN, songNoteGain, sparseMakeupDb } from "./loudness.ts";
 import type { Arrangement, Part, Section, Step } from "./schema.ts";
 
 type NoteListener = (instrument: Instrument, step: Step) => void;
@@ -15,7 +16,6 @@ const SAMPLE_NOTES: Record<Exclude<Instrument, "drums">, string[]> = {
   lead: ["C4", "Eb4", "Gb4", "A4", "C5", "Eb5", "Gb5", "A5", "C6", "Eb6", "Gb6", "A6", "C7"],
 };
 
-const ENERGY_GAIN: Record<Section["energy"], number> = { low: 0.72, medium: 0.88, high: 1 };
 
 function sampler(instrument: Exclude<Instrument, "drums">, volume: number): Tone.Sampler {
   const urls = Object.fromEntries(SAMPLE_NOTES[instrument].map((n) => [n, `${n}.mp3`]));
@@ -100,7 +100,7 @@ export class BandEngine {
   readonly muted = new Set<Instrument>();
   private step = 0;
   private repeatId: number | undefined;
-  private voices?: { drums: DrumKit; bass: Tone.Sampler; keys: Tone.Sampler; lead: Tone.Sampler; bus: Tone.Gain };
+  private voices?: { drums: DrumKit; bass: Tone.Sampler; keys: Tone.Sampler; lead: Tone.Sampler; bus: Tone.Gain; makeup: Record<Instrument, Tone.Gain> };
   private song: { arrangement: Arrangement; startStep: number; bounds: number[] } | null = null;
   private currentSection: number | null = null;
   private noteListeners: NoteListener[] = [];
@@ -151,11 +151,18 @@ export class BandEngine {
     const reverb = new Tone.Reverb({ decay: 1.6, wet: 0.16 });
     bus.chain(comp, Tone.getDestination());
     reverb.connect(bus);
-    const drums = new DrumKit(bus);
-    const bass = sampler("bass", -3).connect(bus);
-    const keys = sampler("keys", -9).connect(reverb);
-    const lead = sampler("lead", -6).connect(reverb);
-    this.voices = { drums, bass, keys, lead, bus };
+    // One make-up gain per player: 1 in the loop, raised in sparse song sections (see loudness.ts).
+    const makeup: Record<Instrument, Tone.Gain> = {
+      drums: new Tone.Gain(1).connect(bus),
+      bass: new Tone.Gain(1).connect(bus),
+      keys: new Tone.Gain(1).connect(reverb),
+      lead: new Tone.Gain(1).connect(reverb),
+    };
+    const drums = new DrumKit(makeup.drums);
+    const bass = sampler("bass", -3).connect(makeup.bass);
+    const keys = sampler("keys", -9).connect(makeup.keys);
+    const lead = sampler("lead", -6).connect(makeup.lead);
+    this.voices = { drums, bass, keys, lead, bus, makeup };
     await Promise.all([Tone.loaded(), reverb.ready]);
     this.loaded = true;
   }
@@ -238,6 +245,7 @@ export class BandEngine {
     }
 
     let active: Set<Instrument> | null = null;
+    let energy: Section["energy"] | null = null;
     let gain = 1;
     let fill = false;
     let songBar: number | null = null;
@@ -252,6 +260,7 @@ export class BandEngine {
         const s = this.song.arrangement.sections[section];
         active = new Set(s.instruments);
         gain = ENERGY_GAIN[s.energy];
+        energy = s.energy;
         // A drum fill over the last beat of a section that asks for one.
         fill = s.fill && songBar === this.song.bounds[section + 1] - 1 && this.step % STEPS_PER_BAR >= 12;
         if (section !== this.currentSection) {
@@ -259,6 +268,14 @@ export class BandEngine {
           Tone.getDraw().schedule(() => this.songListeners.forEach((fn) => fn({ section, done: false })), time);
         }
       }
+    }
+
+    // Sparse song sections play louder per player; the loop and full sections play as written.
+    const lift = active ? Tone.dbToGain(sparseMakeupDb(active.size)) : 1;
+    for (const i of INSTRUMENTS) {
+      const g = v.makeup[i].gain;
+      const want = active && active.has(i) ? lift : 1;
+      if (Math.abs(g.value - want) > 1e-3) g.setValueAtTime(want, time);
     }
 
     const sixteenth = Tone.Time("16n").toSeconds();
@@ -276,7 +293,8 @@ export class BandEngine {
       if (!notes) continue;
       (globalThis as { __bandTrace?: unknown[] }).__bandTrace?.push({ instrument, step: this.step, at, time, notes: notes.length });
       for (const n of notes) {
-        const velocity = VELOCITY_GAIN[n.velocity] * gain;
+        // In a song, sparse sections get a loudness floor (a soft solo intro must still be heard).
+        const velocity = active && energy ? songNoteGain(VELOCITY_GAIN[n.velocity], energy, active.size) : VELOCITY_GAIN[n.velocity] * gain;
         if (instrument === "drums") v.drums.play(n.pitch, time, velocity);
         else v[instrument].triggerAttackRelease(noteName(n.pitch), LENGTH_STEPS[n.length] * sixteenth * 0.95, time, velocity);
       }

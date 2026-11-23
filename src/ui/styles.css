@@ -1481,7 +1481,7 @@ button {
   }
 
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 12px;
     gap: 12px;
     height: auto;
@@ -2240,4 +2240,18 @@ body.started .stage-room {
   border: 2px solid var(--ink);
   border-radius: var(--r-pill);
   align-self: flex-start;
+}
+
+/* In the phone apps the status line is longer, so on narrow screens the start-here button moves into More */
+.try-in-more {
+  display: none;
+}
+@media (max-width: 460px) {
+  body.in-app .try-wrap > .try-btn {
+    display: none;
+  }
+  body.in-app .try-in-more {
+    display: inline-flex;
+    margin-bottom: 10px;
+  }
 }

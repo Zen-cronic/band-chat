@@ -12,7 +12,8 @@
     "build": "tsc --noEmit && vite build && node landing/build.mjs --out dist/about",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/*.test.ts\"",
-    "screens": "node scripts/screens.mjs"
+    "screens": "node scripts/screens.mjs",
+    "build:ios": "VITE_PLATFORM=ios vite build --base ./ --outDir ios/BandChat/Web --emptyOutDir"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.0",
