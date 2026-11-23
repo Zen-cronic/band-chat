@@ -5,11 +5,11 @@ import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
 const out = process.argv[2] ?? ".codex/design-captures/latest";
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required"] });
+const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
 async function page(w, h) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
   const p = await ctx.newPage();
-  await p.goto("http://localhost:5419/");
+  await p.goto(process.env.BASE ?? "http://localhost:5419/");
   await p.waitForFunction(() => window.bandDev && document.fonts.status === "loaded");
   await p.evaluate(() => window.bandDev.setStatus("available"));
   await p.waitForTimeout(400);

@@ -2298,3 +2298,497 @@ body.started .stage-room {
     display: block;
   }
 }
+
+/* Round 3: objects. Pink marks only the band's shared trait (headphones, the Producer's stripe), the transport
+   (Play, the playhead, Play the song) and @names. Everything you can touch below the stage is a physical thing
+   with an ink edge and a hard shadow: a step sequencer, a cassette, keycaps. Messages are plain bubbles. */
+
+/* Headline: one big line across the page, the promise beside it */
+.app {
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 18px;
+}
+@media (min-width: 761px) {
+  .app {
+    padding-top: 22px;
+  }
+}
+.hero {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin: 0;
+}
+.hero .hero-line,
+.hero-line {
+  font: 800 clamp(56px, 7.2vw, 112px) / 0.86 var(--display);
+  letter-spacing: -0.035em;
+  margin: 0;
+  max-width: none;
+  text-wrap: nowrap;
+}
+.hero-sub {
+  margin: 0 0 6px;
+  max-width: 15em;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--ink);
+  text-align: right;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    margin: 4px 0 2px;
+  }
+  .hero .hero-line,
+  .hero-line {
+    font-size: clamp(50px, 16.5vw, 76px);
+    line-height: 0.9;
+    text-wrap: wrap;
+  }
+  .hero-line span {
+    display: block;
+  }
+  .hero-sub {
+    text-align: left;
+    margin: 10px 0 0;
+    font-size: 19px;
+  }
+}
+
+/* The stage: a felt riser, stitched at the edge, not a pink rug */
+.rug {
+  background: var(--felt-grey);
+  overflow: hidden;
+}
+.rug::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px dashed rgba(22, 22, 22, 0.28);
+}
+
+/* Shared object edge */
+.mixer,
+.producer-panel,
+.chat {
+  background-color: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+/* The sequencer: a hardware body with four screws, a dark readout and pads */
+.mixer {
+  border-radius: 22px;
+  padding: 16px 26px 22px;
+  margin: 8px 0 6px;
+  background-image:
+    radial-gradient(circle, var(--ink-2) 0 1px, var(--line) 1.5px 3.5px, var(--ink-2) 4px 5px, transparent 5.5px),
+    radial-gradient(circle, var(--ink-2) 0 1px, var(--line) 1.5px 3.5px, var(--ink-2) 4px 5px, transparent 5.5px),
+    radial-gradient(circle, var(--ink-2) 0 1px, var(--line) 1.5px 3.5px, var(--ink-2) 4px 5px, transparent 5.5px),
+    radial-gradient(circle, var(--ink-2) 0 1px, var(--line) 1.5px 3.5px, var(--ink-2) 4px 5px, transparent 5.5px);
+  background-size: 12px 12px;
+  background-repeat: no-repeat;
+  background-position: 7px 7px, calc(100% - 7px) 7px, 7px calc(100% - 7px), calc(100% - 7px) calc(100% - 7px);
+}
+.mixer-head {
+  padding: 0 0 6px;
+}
+.readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 10px;
+  padding: 5px 6px;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+.readout .meta {
+  background: none;
+  border: 0;
+  color: var(--surface);
+  font: 500 13px/1 var(--mono);
+  padding: 6px 10px;
+}
+.readout .meta.key {
+  border-left: 1px solid var(--ink-2);
+}
+.readout .tempo button {
+  color: var(--surface);
+  width: 26px;
+  height: 24px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 6px;
+  padding: 0;
+}
+.readout .tempo button:hover {
+  background: var(--ink-2);
+}
+.lane + .lane {
+  border-top: 1px dashed var(--line);
+}
+
+/* Pads. A step is a slot; a note fills it to its level (soft about half, loud full). The playhead column lights pink. */
+.cell,
+.mixer .cell {
+  --fill: var(--ink);
+  --slot: var(--bg);
+  --lv: 0%;
+  background: linear-gradient(to top, var(--fill) var(--lv), var(--slot) var(--lv));
+  box-shadow: inset 0 -2px 0 rgba(22, 22, 22, 0.12);
+}
+.cell.beat,
+.mixer .cell.beat {
+  --slot: var(--bg-2);
+}
+.cell.on,
+.mixer .cell.on {
+  --lv: 58%;
+}
+.cell.on.accent,
+.mixer .cell.on.accent {
+  --lv: 100%;
+  box-shadow: inset 0 -2px 0 rgba(22, 22, 22, 0.12);
+}
+.mixer .cell {
+  height: 22px;
+  border-radius: 5px;
+}
+.grid > .cell,
+.mixer .grid > .cell {
+  background: linear-gradient(to top, var(--fill) var(--lv), var(--slot) var(--lv));
+}
+.grid > .cell.now,
+.mixer .grid > .cell.now {
+  --slot: var(--signal);
+  background: linear-gradient(to top, var(--fill) var(--lv), var(--slot) var(--lv));
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* Keycaps: Mute and Message press down */
+.lane .chip-btn {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 3px 10px;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+.lane .chip-btn:hover {
+  background: var(--bg);
+}
+.lane .chip-btn:active,
+.lane .chip-btn[aria-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.lane .chip-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* The Producer: a cassette. Label with a stripe, a window with two reels that turn while it writes. */
+.producer-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border-radius: 18px;
+  padding: 12px 16px 12px 12px;
+}
+.producer-panel::after {
+  /* the cassette's bottom edge */
+  display: none;
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -2px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background:
+    radial-gradient(circle, var(--ink) 0 2.5px, transparent 3px) 18% 60% / 10px 10px no-repeat,
+    radial-gradient(circle, var(--ink) 0 2.5px, transparent 3px) 82% 60% / 10px 10px no-repeat,
+    var(--bg-2);
+}
+.tape-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--bg);
+  border: 0;
+  border-top: 9px solid var(--signal);
+  border-radius: 10px;
+  padding: 10px 12px 10px 14px;
+  min-width: 0;
+}
+.producer-copy h3 {
+  font-size: 22px;
+}
+.producer-note {
+  color: var(--ink-2);
+}
+.tape-window {
+  flex: none;
+  width: 104px;
+  height: 42px;
+  border-radius: 21px;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  transition: opacity var(--t-base) var(--ease-out);
+}
+.reel {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--ink) 0 4px, transparent 4.5px),
+    repeating-conic-gradient(var(--surface) 0 40deg, var(--felt-grey) 40deg 60deg);
+}
+.tape-window.st-think .reel {
+  animation: spin 1.1s linear infinite;
+}
+.producer-panel.off .tape-window {
+  opacity: 0.4;
+}
+.producer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .producer-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
+  .producer-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .producer-panel .btn {
+    grid-column: auto;
+  }
+  .tape-window {
+    width: 84px;
+    height: 36px;
+  }
+  .reel {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+/* Messages are bubbles with no outline. A loop or a song inside one is the only framed thing. */
+.chat {
+  --bubble: var(--bg);
+  border-radius: 22px;
+}
+.thread {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 44px);
+  padding-top: 22px;
+}
+.reply-text {
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  /* On a phone the chat is part of the page, not a framed panel */
+  .chat {
+    border: 0;
+    box-shadow: none;
+    background: none;
+  }
+}
+@media (max-width: 760px) {
+  .chat {
+    --bubble: var(--surface);
+  }
+}
+.msg:not(.me) .bubble {
+  background: var(--bubble);
+  border: 0;
+  border-radius: 20px 20px 20px 6px;
+  padding: 12px 16px;
+}
+.part-card,
+.part-card.song-card {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-md);
+  box-shadow: 0 4px 0 var(--ink);
+  margin-bottom: 4px;
+}
+
+/* Heard: plain chips, the x takes a change out */
+.heard-chip,
+.heard-chip.mood,
+.how-chip {
+  background: var(--surface);
+  color: var(--ink);
+}
+.heard-chip:not(.mood):hover {
+  background: var(--bg-2);
+}
+.ran.local .i-where {
+  background: none;
+  padding: 0;
+}
+
+/* The band's hellos: three plain messages, each with one reply to tap under it */
+.said {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+.msg.welcome .reply-text {
+  margin: 0;
+  font-size: 17px;
+}
+.welcome-drums .bubble,
+.welcome-keys .bubble,
+.welcome-producer .bubble {
+  border-radius: 20px 20px 20px 6px;
+  padding: 10px 16px;
+  overflow: visible;
+}
+.welcome-drums .bubble::before,
+.welcome-keys .bubble::after,
+.welcome-producer .bubble::after {
+  content: none;
+}
+.chip-btn.suggest {
+  font-size: 14px;
+  padding: 6px 14px;
+  background: var(--surface);
+  border-color: var(--line);
+}
+.chip-btn.suggest:hover {
+  border-color: var(--ink);
+}
+.msg.welcome .who {
+  font: 700 14px/1 var(--body);
+  color: var(--ink-2);
+}
+.msg.welcome .reply-text {
+  font: 800 19px/1.2 var(--display);
+}
+
+/* Header tools are plain words with a caret, so Play and Try it lead */
+.more summary {
+  border-color: transparent;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.more summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+.more summary:hover {
+  background: var(--bg-2);
+}
+
+/* Collage: the stage riser sits over the sequencer's top edge, and the cassette is set down on its corner */
+.stage-room {
+  position: relative;
+  z-index: 2;
+}
+.mixer {
+  position: relative;
+  z-index: 1;
+  margin-top: -16px;
+  padding-top: 30px;
+}
+.producer-panel {
+  z-index: 3;
+  margin: 4px 0 0;
+}
+@media (max-width: 760px) {
+  .mixer {
+    margin-top: -10px;
+    padding-top: 24px;
+  }
+  .producer-panel {
+    margin: 4px 0 0;
+  }
+}
+
+/* The promise under the headline in the rounded display face */
+.hero-sub {
+  font: 700 22px/1.25 var(--display);
+}
+
+/* Row keys are quiet rubber pads until pressed */
+.lane .chip-btn {
+  border-color: transparent;
+  background: var(--bg-2);
+  box-shadow: 0 3px 0 var(--line);
+}
+.lane .chip-btn:hover {
+  background: var(--wall-2);
+}
+.lane .chip-btn[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+
+/* Message ideas stay on one row at desktop width */
+.quick button {
+  border-color: var(--line);
+}
+.quick button:hover {
+  border-color: var(--ink);
+}
+@media (min-width: 1181px) {
+  .quick {
+    gap: 6px;
+  }
+  .quick button {
+    padding: 6px 10px;
+  }
+}
+
+/* One pink action in the header. The footer's start-here button is ink. */
+.foot .btn.primary {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* Small laptops and tablets: both columns fit without a sideways scroll */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .app {
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr);
+    gap: 18px 28px;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+  .lane {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+  }
+  .lane-role {
+    display: none;
+  }
+  .msg.how {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
