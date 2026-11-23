@@ -98,7 +98,8 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
     var path = url.path.removingPercentEncoding ?? url.path
     if path.isEmpty || path == "/" { path = "/index.html" }
     let file = root.appendingPathComponent(String(path.dropFirst())).standardizedFileURL
-    guard file.path.hasPrefix(root.standardizedFileURL.path), let data = try? Data(contentsOf: file) else {
+    // Only files inside Web/ (a sibling such as WebX/ doesn't count).
+    guard file.path.hasPrefix(root.standardizedFileURL.path + "/"), let data = try? Data(contentsOf: file) else {
       return task.didFailWithError(URLError(.fileDoesNotExist))
     }
     let mime = UTType(filenameExtension: file.pathExtension)?.preferredMIMEType ?? "application/octet-stream"
