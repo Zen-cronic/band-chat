@@ -139,9 +139,13 @@ function setMode(mode: JamMode) {
 // While it downloads, replies keep going to the cloud and say so.
 let warmProgress: number | undefined;
 let warming = false;
+let warmFailed = false;
+const WARM_FAILED = "This computer's model isn't available here, so replies use the cloud";
+// Read the switch at page load, so pressing Play doesn't wait on the network before the download can start.
+const warmAllowed = featureOn("bandchat_warm_device_model");
 async function warmUp() {
   if (warming || !shouldWarm(deviceStatus) || band.mode === "only_in_cloud") return;
-  if (!(await featureOn("bandchat_warm_device_model"))) return;
+  if (!(await warmAllowed)) return;
   warming = true;
   warmProgress = 0;
   void refreshStatus();
@@ -150,8 +154,9 @@ async function warmUp() {
       warmProgress = p;
       statusText.textContent = statusWords(deviceStatus, !navigator.onLine, p);
     });
+    warmFailed = false;
   } catch {
-    statusText.textContent = "This computer's model isn't available here, so replies use the cloud";
+    warmFailed = true;
   } finally {
     warmProgress = undefined;
     warming = false;
@@ -177,6 +182,8 @@ async function refreshStatus() {
   statusEl.classList.toggle("local", local);
   statusEl.classList.toggle("offline", offline);
   statusText.textContent = statusWords(deviceStatus, offline, warmProgress, nativeAI()?.onDevice ? "split" : nativeAI() ? "cloud" : false);
+  // Keep the reason in view after a failed download start, until the model turns up.
+  if (warmFailed && !offline && !local) statusText.textContent = WARM_FAILED;
   produceBtn.disabled = offline;
   producer.classList.toggle("off", offline);
   produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
