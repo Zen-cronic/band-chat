@@ -1,0 +1,27 @@
+/* Android app only. On a phone-width WebView (412 px on a Pixel 8a) the one-column layout's 1fr track grew
+   to its widest child and pushed the page 8 px past the screen; minmax(0, 1fr) keeps it inside. */
+@media (max-width: 760px) {
+  main.app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Android applies the system font size (130% on the test Pixel 8a), so the status words, More and the start-here
+   button no longer fit one row and the status wrapped to two or three lines. On a phone the status gets a row of
+   its own under the logo, on one line, and More sits with the start-here button. */
+@media (max-width: 760px) {
+  .top {
+    grid-template-areas: "logo . play" "status status status" "more . try";
+  }
+  .top .where {
+    display: contents;
+  }
+  .top .where .status {
+    grid-area: status;
+    white-space: nowrap;
+  }
+  .top .where .more {
+    grid-area: more;
+    justify-self: start;
+  }
+}

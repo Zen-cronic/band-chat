@@ -1,0 +1,12 @@
+.gradle/
+build/
+.kotlin/
+local.properties
+*.keystore
+*.jks
+keystore.properties
+.idea/
+*.iml
+captures/
+# Built from the web app by the bundleWeb task
+app/src/main/assets/web/

@@ -47,7 +47,8 @@ Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_w
 | Product | Job |
 |---|---|
 | Firebase AI Logic (hybrid inference, web) | Reads every message on the device, with the cloud as the fallback. Arranges songs in the cloud |
-| Firebase App Check (reCAPTCHA Enterprise, or a debug token on localhost) | Protects the cloud model calls |
+| Firebase AI Logic (Android SDK, hybrid) | In the Android app, the same jobs: `PREFER_ON_DEVICE` for messages, the cloud for songs |
+| Firebase App Check (reCAPTCHA Enterprise on the web, Play Integrity on Android, App Attest on iPhone, or a debug token for local builds) | Protects the cloud model calls |
 | Firebase Remote Config | Holds both cloud model names and the feature switches (a published template), so they can change without a release |
 | Firebase Hosting | Serves the web app at https://bandchat-hybrid-2026.web.app and its About page at /about/ |
 
@@ -69,6 +70,18 @@ Every reply says which part ran where.
 - Apple's model read the full request (member and settings) right 30 of 50 times, then 18 of 50 with a second prompt. That's too few, so the settings come from the cloud.
 - Picking the member is what it does well. On the messages where the model actually decides, those that don't start with a name, it was right **9 of 9 in both runs**. A message that starts with a name ("@gus ...") is matched in code before any model sees it.
 - Across all 50 messages the first prompt got 46 of 50 members right, below the 48 we had set as the bar, and all 4 misses started with a name. The second prompt got 50 of 50. It was written and fixed before its own run, and we chose it for the app **after seeing both runs**.
+
+## On Android
+
+The Android app shows the same band and chat in a WebView. The app itself makes every AI call with the Firebase AI Logic Android SDK (`firebase-ai` 18.2.0 with `firebase-ai-ondevice` 16.0.0-beta08), protected by App Check with Play Integrity.
+
+- **Read the message: on the phone first.** `InferenceMode.PREFER_ON_DEVICE` with the default on-device model option, and the `@Generable` `EditRequest` class constrains the answer on the phone and in the cloud. On a phone without Gemini Nano, `gemini-3.5-flash-lite` reads it in the cloud. Each reply says which, from the response's `inferenceSource`.
+- **Arrange a song: in the cloud,** as on the web.
+- **Write and play the notes: code, on the phone.**
+
+**What we ran it on.** Our test phone, a Pixel 8a with Android 17, has no on-device Gemini Nano. So on it every message is read in the cloud, and the header says "Using the cloud". We haven't run the app on a phone with Gemini Nano. On 2026-11-23:
+- **Debug build:** 3 of 3 messages were answered in the cloud, in 2.8 s, 1.0 s and 1.6 s. The Producer planned a song in 11.9 s.
+- **Release build, fresh install:** App Check used Play Integrity alone (no debug token, and the app wasn't installed from Google Play). 3 of 3 messages were answered, in 4.1 s, 1.6 s and 1.4 s. One more attempt in between got the model's "high demand" error. The chat said there was no reply, and the next try worked.
 
 ## How we measured it
 
@@ -102,6 +115,7 @@ The composer has its own tests (`test/compose.test.ts`). For every member, setti
 ## What we'll tell you before you find it
 
 - **The on-device model is eager.** In about a third of cases it also moved a setting the message didn't ask for, usually making a part busier. That's why each change is a chip you can tap to undo. A one-line prompt fix made it worse, so it isn't in.
+- **On Android we've only seen the cloud path.** Our Pixel 8a has no on-device Gemini Nano, so the on-device half of the Android app is untested.
 - **On-device needs Chrome on a desktop computer.** When the built-in model isn't downloaded yet, Band Chat starts the download when you press Play and shows its progress. Until it's ready, messages go to the cloud model, and the chat says so.
 - **The Producer needs the internet.** Offline, the band keeps answering, and the song button says why it's off.
 - One key and one loop length per session. The cloud model's free tier allows 15 requests a minute.
@@ -119,6 +133,8 @@ Mapped to Firebase AI Logic's security checklist:
 ## Run it
 
 The iPhone app: `npm run build:ios`, then `cd ios && xcodegen generate` and open `ios/BandChat.xcodeproj` in Xcode 26. It needs the Firebase config for `com.kaungzinhein.bandchat` in `ios/BandChat/Config/GoogleService-Info.plist` and, on the Simulator, a registered App Check debug token (`BANDCHAT_APPCHECK_DEBUG_TOKEN`). Apple's on-device model needs Apple Intelligence turned on.
+
+The Android app: `cd android && ./gradlew :app:assembleDebug` builds the web UI for Android (`vite.android.config.ts`, into `android/app/src/main/assets/web`) and the app. Install it with `adb install -r app/build/outputs/apk/debug/app-debug.apk`. A debug build uses the App Check debug provider: register the token it prints in logcat. A release build (`android/scripts/build-release.sh`) uses Play Integrity and needs the release signing key.
 
 ### The web app
 

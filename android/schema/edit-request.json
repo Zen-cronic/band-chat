@@ -1,0 +1,13 @@
+{
+  "comment": "The edit request both apps ask the model for. Checked against editSchema(\"device\") in src/ai/intent-prompt.ts (test/android-schema-parity.test.ts) and against the Kotlin @Generable EditRequest (android/app/src/test/.../EditSchemaParityTest.kt). Levels are whole numbers from -2 to 2. The web's 80-character limit on reply has no Kotlin @Guide equivalent, so it is not compared.",
+  "properties": {
+    "member": { "type": "string", "enum": ["drums", "bass", "keys", "lead", "everyone"] },
+    "density": { "type": "integer", "minimum": -2, "maximum": 2 },
+    "register": { "type": "integer", "minimum": -2, "maximum": 2 },
+    "swing": { "type": "integer", "minimum": -2, "maximum": 2 },
+    "brightness": { "type": "integer", "minimum": -2, "maximum": 2 },
+    "mood": { "type": "string", "enum": ["unchanged", "happy", "sad", "calm", "tense", "dreamy"] },
+    "reply": { "type": "string" }
+  },
+  "required": ["brightness", "density", "member", "mood", "register", "reply", "swing"]
+}
