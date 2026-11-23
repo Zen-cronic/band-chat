@@ -18,5 +18,9 @@ export async function askEdit(message: string, mode: JamMode, onWait?: WaitListe
   return { raw: r.raw, source: r.source === "on_device" ? "on_device" : "in_cloud", model: r.model, ms: Math.round(performance.now() - started) };
 }
 
-const _same: typeof Web.askEdit = askEdit;
+// Nothing to warm from the page on Android: the app opens the model session itself, and the page never downloads a model.
+export async function warmDeviceModel(_mode: JamMode, _onProgress?: (progress: number) => void): Promise<void> {}
+export async function warmSession(): Promise<void> {}
+
+const _same: [typeof Web.askEdit, typeof Web.warmDeviceModel, typeof Web.warmSession] = [askEdit, warmDeviceModel, warmSession];
 void _same;

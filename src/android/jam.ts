@@ -19,6 +19,18 @@ export async function onDeviceStatus(): Promise<OnDeviceStatus> {
   }
 }
 
-// Same signature as the web module (checked by the type checker).
-const _same: typeof Web.onDeviceStatus = onDeviceStatus;
+// Words for the header pill, as on the web, for a phone. There is no download to start from the page:
+// Android's on-device model (Gemini Nano through AICore) is managed by the system, so the progress argument is unused.
+export function statusWords(status: OnDeviceStatus, offline: boolean, _progress?: number, _inApp: false | "cloud" | "split" = false): string {
+  if (status === "available") return offline ? "Offline, on this phone" : "On this phone";
+  // A non-breaking hyphen, so a narrow header wraps before "model", never inside "on-device".
+  return offline ? "Offline" : "No on\u2011device model";
+}
+
+export function shouldWarm(_status: OnDeviceStatus): boolean {
+  return false;
+}
+
+// Same signatures as the web module (checked by the type checker).
+const _same: [typeof Web.onDeviceStatus, typeof Web.statusWords, typeof Web.shouldWarm] = [onDeviceStatus, statusWords, shouldWarm];
 void _same;

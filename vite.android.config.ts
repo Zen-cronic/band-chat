@@ -2,8 +2,9 @@
 // `npx vite build --config vite.android.config.ts` (the Android build runs it). The web build (vite.config.ts)
 // is not affected: none of this applies to it, and it never imports src/android/.
 //
-// - Three modules are swapped for Android versions that make the model calls through the Android app
-//   (Firebase AI Logic's Android SDK) instead of the web SDK: intent, producer and the on-device status.
+// - Five modules are swapped for Android versions, so the page loads no web Firebase SDK: intent and producer make
+//   the model calls through the Android app (Firebase AI Logic's Android SDK), jam reports the phone's on-device
+//   status, and models and trace drop the web Remote Config and Performance SDKs.
 // - Copy that names "this computer" or Chrome is replaced with the phone's. Each replacement must match the
 //   expected number of times, so a copy change on the web side fails this build instead of shipping stale text.
 import { fileURLToPath } from "node:url";
@@ -17,6 +18,8 @@ const SWAPS: Record<string, string> = {
   "src/ai/intent.ts": "src/android/intent.ts",
   "src/ai/producer.ts": "src/android/producer.ts",
   "src/ai/jam.ts": "src/android/jam.ts",
+  "src/ai/models.ts": "src/android/models.ts",
+  "src/ai/trace.ts": "src/android/trace.ts",
 };
 
 type Copy = [from: string, to: string, times: number];
@@ -25,9 +28,14 @@ export const COPY: Record<string, Copy[]> = {
     [`"Checking for a built-in model"`, `"Checking for an on-device model"`, 1],
     [`"On this computer when it can, the cloud when it can't"`, `"On this phone when it can, the cloud when it can't"`, 1],
     [`"This computer only"`, `"This phone only"`, 1],
-    [`"Offline, on this computer"`, `"Offline, on this phone"`, 1],
-    [`"On this computer"`, `"On this phone"`, 2],
-    [`"Using the cloud"`, `"No on-device model"`, 1],
+    [`"On this computer"`, `"On this phone"`, 1],
+    [`"This computer's model isn't available here, so replies use the cloud"`, `"No on-device model"`, 1],
+    ["on this computer, ${tally.cloud} in the cloud.", "on this phone, ${tally.cloud} in the cloud.", 1],
+    [
+      `" test messages read right on this computer. A keyword list got 14 of 50."`,
+      `" test messages read right by Chrome's built-in model on a computer; a keyword list got 14 of 50. On phones without an on-device model, messages are read in the cloud."`,
+      1,
+    ],
     [`"Offline. Replies are back when you are."`, `"No signal, and this phone has no on-device model. The band keeps playing; send again when you're back online."`, 1],
     [
       `"Chrome's built-in model reads each message on this computer. Without it, gemini-3.5-flash-lite reads it in the cloud. Every reply says which."`,
