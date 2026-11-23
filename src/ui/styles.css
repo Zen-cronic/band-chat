@@ -2492,6 +2492,105 @@ body.started .stage-room {
   color: var(--surface);
 }
 
+/* The Producer: a cassette. Label with a stripe, a window with two reels that turn while it writes. */
+.producer-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  border-radius: 18px;
+  padding: 12px 16px 12px 12px;
+}
+.producer-panel::after {
+  /* the cassette's bottom edge */
+  display: none;
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -2px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background:
+    radial-gradient(circle, var(--ink) 0 2.5px, transparent 3px) 18% 60% / 10px 10px no-repeat,
+    radial-gradient(circle, var(--ink) 0 2.5px, transparent 3px) 82% 60% / 10px 10px no-repeat,
+    var(--bg-2);
+}
+.tape-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--bg);
+  border: 0;
+  border-top: 9px solid var(--signal);
+  border-radius: 10px;
+  padding: 10px 12px 10px 14px;
+  min-width: 0;
+}
+.producer-copy h3 {
+  font-size: 22px;
+}
+.producer-note {
+  color: var(--ink-2);
+}
+.tape-window {
+  flex: none;
+  width: 104px;
+  height: 42px;
+  border-radius: 21px;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  transition: opacity var(--t-base) var(--ease-out);
+}
+.reel {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--ink) 0 4px, transparent 4.5px),
+    repeating-conic-gradient(var(--surface) 0 40deg, var(--felt-grey) 40deg 60deg);
+}
+.tape-window.st-think .reel {
+  animation: spin 1.1s linear infinite;
+}
+.producer-panel.off .tape-window {
+  opacity: 0.4;
+}
+.producer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  .producer-panel {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+  }
+  .producer-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .producer-panel .btn {
+    grid-column: auto;
+  }
+  .tape-window {
+    width: 84px;
+    height: 36px;
+  }
+  .reel {
+    width: 25px;
+    height: 25px;
+  }
+}
+
 /* Collage: the stage riser sits over the sequencer's top edge, and the cassette is set down on its corner */
 .stage-room {
   position: relative;

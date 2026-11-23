@@ -404,11 +404,17 @@ function downloadMidi(title: string, arrangement?: Arrangement) {
 const produceBtn = h("button", { class: "btn dark", type: "button", onclick: () => void send("@producer make it a song") }, "Make it a song");
 const loopMidiBtn = h("button", { class: "chip-btn midi-loop", type: "button", title: "A MIDI file of the loop", onclick: () => downloadMidi("Band Chat loop") }, "Download loop (MIDI)");
 const produceNote = h("p", { class: "producer-note" }, "");
+// The Producer is a cassette: its reels turn while it writes the song plan.
+const tapeWindow = h(
+  "div",
+  { class: `tape-window ${faceClass("producer")}`, "data-who": "producer", "aria-hidden": "true" },
+  h("i", { class: "reel" }),
+  h("i", { class: "reel" }),
+);
 const producer = h(
   "div",
   { class: "producer-panel" },
-  producerAvatar(),
-  h("div", { class: "producer-copy" }, h("h3", {}, "The Producer"), produceNote),
+  h("div", { class: "tape-label" }, h("div", { class: "producer-copy" }, h("h3", {}, "The Producer"), produceNote), tapeWindow),
   h("div", { class: "producer-actions" }, produceBtn, loopMidiBtn),
 );
 
