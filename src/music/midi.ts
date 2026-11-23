@@ -2,11 +2,11 @@
 // in any music app. Code only: one track per band member, drums on channel 10.
 
 import { LENGTH_STEPS, STEPS_PER_BAR, VELOCITY_GAIN, INSTRUMENTS, type Instrument } from "./theory.ts";
-import type { Arrangement, Part } from "./schema.ts";
+import type { Arrangement, Energy, Part } from "./schema.ts";
+import { ENERGY_GAIN, songNoteGain } from "./loudness.ts";
 
 const TICKS_PER_QUARTER = 480;
 const TICKS_PER_STEP = TICKS_PER_QUARTER / 4;
-const ENERGY_GAIN = { low: 0.72, medium: 0.88, high: 1 } as const;
 const FILL = [38, 48, 45, 41];
 
 // General MIDI programs: fingered bass, electric piano, and a soft lead.
@@ -57,7 +57,7 @@ function trackBytes(name: string, channel: number, program: number | null, notes
   return chunk("MTrk", body);
 }
 
-function partNotes(part: Part, fromBar: number, bars: number, gain: number): NoteEvent[] {
+function partNotes(part: Part, fromBar: number, bars: number, energy: Energy, players: number): NoteEvent[] {
   const out: NoteEvent[] = [];
   const loopSteps = part.bars * STEPS_PER_BAR;
   for (let bar = 0; bar < bars; bar += part.bars) {
@@ -69,7 +69,7 @@ function partNotes(part: Part, fromBar: number, bars: number, gain: number): Not
         at: (fromBar * STEPS_PER_BAR + step) * TICKS_PER_STEP,
         len: Math.max(1, len * TICKS_PER_STEP - 10),
         pitch: s.pitch,
-        velocity: Math.max(1, Math.min(127, Math.round(127 * VELOCITY_GAIN[s.velocity] * gain))),
+        velocity: Math.max(1, Math.min(127, Math.round(127 * songNoteGain(VELOCITY_GAIN[s.velocity], energy, players)))),
       });
     }
   }
@@ -90,7 +90,7 @@ export function songToMidi({ title, tempo, parts, arrangement, loopBars }: MidiI
   let bar = 0;
   for (const s of sections) {
     const gain = ENERGY_GAIN[s.energy];
-    for (const i of s.instruments) notes[i].push(...partNotes(parts[i], bar, s.bars, gain));
+    for (const i of s.instruments) notes[i].push(...partNotes(parts[i], bar, s.bars, s.energy, s.instruments.length));
     if (s.fill) {
       const lastBar = bar + s.bars - 1;
       notes.drums = notes.drums.filter((n) => !(n.at >= (lastBar * STEPS_PER_BAR + 12) * TICKS_PER_STEP && n.at < (lastBar + 1) * STEPS_PER_BAR * TICKS_PER_STEP));
