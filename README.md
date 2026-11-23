@@ -2,6 +2,8 @@
 
 Text your tiny band what to play, even with no signal.
 
+**Try it:** https://bandchat-hybrid-2026.web.app (Chrome on a desktop computer, no sign-in). About Band Chat: https://bandchat-hybrid-2026.web.app/about/
+
 **43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50 and the cloud model (gemini-3.5-flash-lite) scored 46 of 50. The messages were written by someone who never saw the prompt. [How we measured it](#how-we-measured-it).
 
 Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove. Message one of them, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. When you're online, the Producer turns your loop into a whole song, and you can download it as a MIDI file.
@@ -23,7 +25,20 @@ The model on your computer only decides **who** a message is for and **which way
 
 - **What was heard:** each reply shows it as chips ("Busier", "Lower", "Mood: calm"). Tap a chip to take that change back out.
 - **The reply line:** code writes it from those chips, so it never claims a change the notes don't make.
-- **Where it ran:** each reply says, for example "On this computer, Gemini Nano in Chrome, 1.5 s" or "In the cloud, gemini-3.5-flash-lite, 1.6 s". This comes from the SDK's `inferenceSource`.
+- **Where it ran:** each reply says, for example "On this computer, Gemini Nano in Chrome, 1.5 s" or "In the cloud, gemini-3.5-flash-lite, 1.6 s". This comes from the SDK's `inferenceSource`. The 43/50 was measured on Chrome's default Gemini Nano with no flags turned on.
+
+**The first message is quick too.** Chrome's built-in model takes several seconds to start after it has sat unused. Band Chat starts it in the background when you press Play (on this computer only, never in the cloud, and not counted as a reply). Measured on the same Mac after the model had been unused for 6 minutes:
+
+| First message | Without the start-up | With it |
+|---|---|---|
+| Sent 4 s after Play | 9.4 s, 11.9 s | 6.1 s, 8.4 s |
+| Sent 10 s after Play | not measured | 2.6 s |
+
+Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_warm_session`, turns the start-up off.
+
+**Why each step runs where it does:**
+- **Read a message: on this computer first** (`PREFER_ON_DEVICE`, "Auto"). It's free, works offline, has no usage limit, and answers in about 1.5 s against about 3.5 s in the cloud. The cloud model is a little more accurate (46 against 43 of 50), and the chips that undo each change are why the device is still the default. "This computer only" (`ONLY_ON_DEVICE`) keeps every message on the computer. Sending every message to the cloud (`PREFER_IN_CLOUD`) would win 3 of 50 at the cost of all of that.
+- **Arrange a song: in the cloud only.** The Producer needs the whole band at once and returns a longer plan than the on-device model is used for here.
 
 **Why the split:** an earlier version asked the on-device model to write the notes itself. It mostly copied the old part, repeated it, or wrote a plain scale. Choosing a direction is a job the model does well. Writing the music is a job code does reliably.
 
@@ -33,12 +48,27 @@ The model on your computer only decides **who** a message is for and **which way
 |---|---|
 | Firebase AI Logic (hybrid inference, web) | Reads every message on the device, with the cloud as the fallback. Arranges songs in the cloud |
 | Firebase App Check (reCAPTCHA Enterprise, or a debug token on localhost) | Protects the cloud model calls |
-| Firebase Remote Config | Holds the cloud model names, so they can change without a release |
-| Firebase Hosting | Serves the web app |
+| Firebase Remote Config | Holds both cloud model names and the feature switches (a published template), so they can change without a release |
+| Firebase Hosting | Serves the web app at https://bandchat-hybrid-2026.web.app and its About page at /about/ |
 
 Not used, on purpose:
 - Authentication and Firestore: there are no accounts, and your songs stay on your computer.
 - Cloud Storage and Analytics.
+
+## On iPhone
+
+The iPhone app shows the same band and chat in a web view, and the app itself makes the AI calls with the Firebase AI Logic iOS SDK (`firebase-ios-sdk` 12.19.3), protected by App Check with App Attest.
+
+Each message goes two ways at once:
+- **Who and the mood, on the iPhone.** Apple's on-device model (`.systemModel()` through Firebase AI Logic) picks which bandmate the message is for and its mood. With no signal, this still works: the bandmate replays their part with the new mood.
+- **How the settings move, in the cloud.** gemini-3.5-flash-lite reads how much busier, higher, bouncier or louder. The Producer plans songs in the cloud, as on the web.
+
+Every reply says which part ran where.
+
+**Why it's split, in numbers** (the same 50 messages as above):
+- Apple's model read the full request (member and settings) right 30 of 50 times, then 18 of 50 with a second prompt. That's too few, so the settings come from the cloud.
+- Picking the member is what it does well. On the messages where the model actually decides, those that don't start with a name, it was right **9 of 9 in both runs**. A message that starts with a name ("@gus ...") is matched in code before any model sees it.
+- Across all 50 messages the first prompt got 46 of 50 members right, below the 48 we had set as the bar, and all 4 misses started with a name. The second prompt got 50 of 50. It was written and fixed before its own run, and we chose it for the app **after seeing both runs**.
 
 ## How we measured it
 
@@ -57,7 +87,7 @@ Each message has the expected member and, for each setting, one of: up, down, "l
 | Settings moved that should have been left alone | 16/47 | 0/47 | 0/47 |
 | Median time | 1.5 s | instant | 3.5 s |
 
-Apple's on-device model, called through the Firebase AI Logic iOS SDK with the same prompts, got 30 of 50 (it tended to move every setting the same way). A second try, with worked examples and rules for "not" and complaints set before the run, got 18 of 50. So messages are never read on an iPhone's own model.
+Apple's on-device model, called through the Firebase AI Logic iOS SDK with the same prompts, got 30 of 50 (it tended to move every setting the same way). A second try, with worked examples and rules for "not" and complaints set before the run, got 18 of 50. So on iPhone the settings are read in the cloud, and Apple's model only picks who and the mood (see [On iPhone](#on-iphone)).
 
 The word list (`src/ai/keywords.ts`) was written before the messages existed. Raw answers and per-message results are in `eval/edit-requests/results/`.
 
@@ -72,17 +102,31 @@ The composer has its own tests (`test/compose.test.ts`). For every member, setti
 ## What we'll tell you before you find it
 
 - **The on-device model is eager.** In about a third of cases it also moved a setting the message didn't ask for, usually making a part busier. That's why each change is a chip you can tap to undo. A one-line prompt fix made it worse, so it isn't in.
-- **On-device needs Chrome on desktop** with the built-in model downloaded. Elsewhere every message goes to the cloud model, and the chat says so.
+- **On-device needs Chrome on a desktop computer.** When the built-in model isn't downloaded yet, Band Chat starts the download when you press Play and shows its progress. Until it's ready, messages go to the cloud model, and the chat says so.
 - **The Producer needs the internet.** Offline, the band keeps answering, and the song button says why it's off.
 - One key and one loop length per session. The cloud model's free tier allows 15 requests a minute.
 
+## Security
+
+Mapped to Firebase AI Logic's security checklist:
+- **App Check is enforced** for Firebase AI Logic (reCAPTCHA Enterprise on the web, a debug token only on localhost). The debug token is never in the repository or a build.
+- **No secrets in the code.** The Firebase web config is public by design.
+- **Model names come from Remote Config** and are checked before use: only Gemini model names are accepted.
+- **Cloud calls are paced** under the free tier (at most 12 a minute from one tab), and a rate-limit answer is waited out, not retried at once.
+- **No accounts and nothing stored.** Messages and loops stay in the browser tab. Nothing is written to a database.
+- Not done yet: one-time App Check tokens (replay protection) and an API key limited to Band Chat's own addresses.
+
 ## Run it
+
+The iPhone app: `npm run build:ios`, then `cd ios && xcodegen generate` and open `ios/BandChat.xcodeproj` in Xcode 26. It needs the Firebase config for `com.kaungzinhein.bandchat` in `ios/BandChat/Config/GoogleService-Info.plist` and, on the Simulator, a registered App Check debug token (`BANDCHAT_APPCHECK_DEBUG_TOKEN`). Apple's on-device model needs Apple Intelligence turned on.
+
+### The web app
 
 1. `npm install`
 2. Set up App Check on localhost:
    - register a debug token for the web app: `npx firebase-tools appcheck:debugtokens:create <uuid> --app <web app id> --no-save-local --project <project id>`,
    - put it in `.env.local` (ignored by git) as `VITE_APPCHECK_DEBUG_TOKEN=<uuid>`. See `.env.example`.
-3. `npm run dev`, then open http://localhost:5419 in Chrome on desktop (139 or newer).
+3. `npm run dev`, then open http://localhost:5419 in Chrome 148 or newer on a desktop computer (Windows, macOS 13 or newer, Linux or a Chromebook Plus). No flag is needed. The first download of the built-in model needs about 22 GB of free disk.
 
 Checks: `npm test`, `npm run typecheck`. Build: `npm run build`. The hosted build reads `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY`.
 

@@ -5,15 +5,17 @@
 import { getGenerativeModel, InferenceMode, type GenerativeModel } from "firebase/ai";
 import { ai } from "./firebase.ts";
 import { modelName } from "./models.ts";
-import { editPrompt, editSchema } from "./intent-prompt.ts";
+import { editPrompt, editSchema, iphoneWhoPrompt, readEdit } from "./intent-prompt.ts";
 import { onDeviceStatus, type JamMode } from "./jam.ts";
 import { cloudQueue, type WaitListener } from "./cloud-queue.ts";
+import { nativeAI } from "./native-bridge.ts";
 
 export interface EditAnswer {
   raw: string;
   source: "on_device" | "in_cloud";
   model: string;
   ms: number;
+  label?: string; // a full where-it-ran line, when one sentence can't say it (the iPhone split)
 }
 
 const CREATE_OPTIONS = {
@@ -39,7 +41,7 @@ async function editModel(mode: JamMode): Promise<{ model: GenerativeModel; cloud
       onDeviceParams: { createOptions: CREATE_OPTIONS, promptOptions: { responseConstraint: editSchema("device") } },
       inCloudParams: {
         model: cloud,
-        generationConfig: { responseMimeType: "application/json", responseJsonSchema: editSchema("cloud"), temperature: 0 },
+        generationConfig: { responseMimeType: "application/json", responseJsonSchema: editSchema("cloud") },
       },
     });
     cache.set(k, model);
@@ -49,6 +51,13 @@ async function editModel(mode: JamMode): Promise<{ model: GenerativeModel; cloud
 
 export async function askEdit(message: string, mode: JamMode, onWait?: WaitListener): Promise<EditAnswer> {
   const started = performance.now();
+  // Inside the phone app: the app reads the message in the cloud with its own Firebase AI Logic SDK.
+  const native = nativeAI();
+  if (native?.onDevice) return askSplit(message, native, started, onWait);
+  if (native) {
+    const raw = await cloudQueue.run(() => native.ask("edit", editPrompt(message)), onWait);
+    return { raw, source: "in_cloud", model: native.model("edit"), ms: Math.round(performance.now() - started) };
+  }
   const { model, cloud } = await editModel(mode);
   // Calls that will go to the cloud wait their turn under the free tier's limit. On-device calls never wait.
   const goesToCloud = mode === "only_in_cloud" || (mode === "prefer_on_device" && (await onDeviceStatus()) !== "available");
@@ -61,4 +70,51 @@ export async function askEdit(message: string, mode: JamMode, onWait?: WaitListe
     model: source === "on_device" ? "Gemini Nano in Chrome" : cloud,
     ms: Math.round(performance.now() - started),
   };
+}
+
+// Starts (and if needed downloads) Chrome's built-in model for this mode. Must run after a user gesture,
+// for example the first Play. Progress is 0 to 1. Does nothing when the mode never uses the device.
+export async function warmDeviceModel(mode: JamMode, onProgress?: (progress: number) => void): Promise<void> {
+  const { model } = await editModel(mode);
+  await model.initializeDeviceModel(onProgress);
+}
+
+// Opens Chrome's built-in model ahead of the first message so that message doesn't pay the start-up time.
+// Its own ONLY_ON_DEVICE model with the same options: it can never go to the cloud. Not a reply: no log, no trace.
+let warmed: Promise<void> | undefined;
+export function warmSession(): Promise<void> {
+  warmed ??= (async () => {
+    const model = getGenerativeModel(ai, {
+      mode: InferenceMode.ONLY_ON_DEVICE,
+      onDeviceParams: { createOptions: CREATE_OPTIONS, promptOptions: { responseConstraint: editSchema("device") } },
+    });
+    await model.generateContent(editPrompt("warm up"));
+  })().catch(() => {
+    warmed = undefined;
+  });
+  return warmed;
+}
+
+// iPhone: Apple's on-device model picks who and the mood, the cloud reads how the settings move, both at once.
+// With no signal, the on-device pick still lands: the member plays the same notes with the new mood.
+async function askSplit(message: string, native: NonNullable<ReturnType<typeof nativeAI>>, started: number, onWait?: WaitListener): Promise<EditAnswer> {
+  const [who, how] = await Promise.allSettled([
+    native.ask("who", iphoneWhoPrompt(message)),
+    navigator.onLine ? cloudQueue.run(() => native.ask("edit", editPrompt(message)), onWait) : Promise.reject(new Error("offline")),
+  ]);
+  const whoEdit = who.status === "fulfilled" ? readEdit(who.value) : undefined;
+  const howEdit = how.status === "fulfilled" ? readEdit(how.value) : undefined;
+  if (!whoEdit && !howEdit) throw how.status === "rejected" ? how.reason : new Error("no answer");
+  const merged = {
+    ...(howEdit ?? { density: 0, register: 0, swing: 0, brightness: 0, reply: "" }),
+    member: whoEdit?.member ?? howEdit!.member,
+    mood: whoEdit?.mood ?? howEdit!.mood,
+  };
+  const ms = Math.round(performance.now() - started);
+  const label = whoEdit && howEdit
+    ? `Who and mood on this iPhone (Apple's model), settings in the cloud (${native.model("edit")})`
+    : whoEdit
+      ? "Who and mood on this iPhone (Apple's model). The settings need a signal"
+      : `In the cloud, ${native.model("edit")}`;
+  return { raw: JSON.stringify(merged), source: whoEdit ? "on_device" : "in_cloud", model: whoEdit ? native.model("who") : native.model("edit"), ms, label };
 }

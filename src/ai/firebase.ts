@@ -14,8 +14,10 @@ export const app = initializeApp(firebaseConfig);
 // A hosted build needs a reCAPTCHA Enterprise site key registered for this web app. Without one, App Check
 // isn't started: the band still answers on this computer, and cloud calls fail with a plain message.
 const siteKey = recaptchaSiteKey;
+// Inside the phone apps the app makes the cloud calls with its own App Check (App Attest), so the page doesn't.
+const inApp = import.meta.env.VITE_PLATFORM === "ios" || import.meta.env.VITE_PLATFORM === "android";
 export const appCheck =
-  import.meta.env.DEV || siteKey
+  !inApp && (import.meta.env.DEV || siteKey)
     ? initializeAppCheck(app, {
         provider: new ReCaptchaEnterpriseProvider(siteKey || "localhost-uses-a-debug-token"),
         isTokenAutoRefreshEnabled: true,

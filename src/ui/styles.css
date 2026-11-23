@@ -1481,7 +1481,7 @@ button {
   }
 
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 12px;
     gap: 12px;
     height: auto;
@@ -2114,9 +2114,15 @@ body.fresh .quick {
     font-size: 13px;
     white-space: nowrap;
   }
-  .more-pop {
-    right: auto;
-    left: 0;
+  /* Pin the popover to the header, not the More button, so it never runs past the screen edge */
+  .where .more {
+    position: static;
+  }
+  .where .more-pop {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: calc(100% + 4px);
   }
 }
 
@@ -2240,4 +2246,55 @@ body.started .stage-room {
   border: 2px solid var(--ink);
   border-radius: var(--r-pill);
   align-self: flex-start;
+}
+
+/* In the phone apps the status line is longer, so on narrow screens the start-here button moves into More */
+.try-in-more {
+  display: none;
+}
+@media (max-width: 460px) {
+  body.in-app .try-wrap > .try-btn {
+    display: none;
+  }
+  body.in-app .try-in-more {
+    display: inline-flex;
+    margin-bottom: 10px;
+  }
+}
+
+/* Measured: the tested number and this session's tally, beside Try it on desktop, at the top of More on phones */
+.try-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.measured .more-pop {
+  right: 0;
+  left: auto;
+}
+.measured-body p {
+  margin: 0 0 8px;
+}
+.measured-body a {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration-color: var(--signal);
+  text-decoration-thickness: 2px;
+}
+.measured-tally {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.measured-in-more {
+  display: none;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+@media (max-width: 760px) {
+  .measured {
+    display: none;
+  }
+  .measured-in-more {
+    display: block;
+  }
 }

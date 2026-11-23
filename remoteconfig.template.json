@@ -1,0 +1,39 @@
+{
+  "parameters": {
+    "bandchat_producer_model": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "valueType": "STRING",
+      "description": "Cloud model that arranges the song (Producer). Never a hydrogen model."
+    },
+    "bandchat_jam_cloud_model": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "valueType": "STRING",
+      "description": "Cloud model that reads a message when Chrome's built-in model isn't there."
+    },
+    "bandchat_warm_device_model": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Start (and if needed download) Chrome's built-in model on the first Play. false turns it off."
+    },
+    "bandchat_traces": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Performance Monitoring trace per reply, tagged with where it ran. false turns it off."
+    },
+    "bandchat_warm_session": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "Open Chrome's built-in model session on Play, on this computer only, so the first message is quick. false turns it off."
+    }
+  }
+}

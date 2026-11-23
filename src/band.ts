@@ -2,6 +2,7 @@
 // five settings move). Code writes the notes, checks them, and the engine plays what passed.
 
 import { askEdit, type EditAnswer } from "./ai/intent.ts";
+import { traced } from "./ai/trace.ts";
 import type { JamMode } from "./ai/jam.ts";
 import { readEdit, type EditRequest } from "./ai/intent-prompt.ts";
 import { askProducer } from "./ai/producer.ts";
@@ -91,7 +92,11 @@ export class Band {
     const result: DirectResult = { message: text, reply: "", changes: [], take: 1 };
     const entry: LogEntry = { at: new Date().toISOString(), message: text, members: [], fixes: [] };
     try {
-      const answer = await askEdit(text, this.mode, onWait);
+      const answer = await traced("band_edit", () => askEdit(text, this.mode, onWait), (a, err) => ({
+        inference_source: err ? "failed" : (a?.source ?? "failed"),
+        mode: this.mode,
+        member: named ?? "unnamed",
+      }));
       result.answer = answer;
       const edit = readEdit(answer.raw);
       Object.assign(entry, { source: answer.source, ms: answer.ms, raw: answer.raw, edit });
@@ -134,7 +139,10 @@ export class Band {
     const cached = this.plans.get(cacheKey);
     if (cached) return { ...cached, cached: true };
     try {
-      const answer = await askProducer(input, onWait);
+      const answer = await traced("band_produce", () => askProducer(input, onWait), (_a, err) => ({
+        inference_source: err ? "failed" : "in_cloud",
+        cached: "no",
+      }));
       const check = checkArrangement(answer.raw, { key: this.key, tempo: this.tempo, loopBars: LOOP_BARS });
       const result: ProducerResult = { check, model: answer.model, ms: answer.ms };
       if (check.arrangement) this.plans.set(cacheKey, result);

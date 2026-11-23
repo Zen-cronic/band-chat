@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What's sent and stored: Band Chat</title>
+    <meta name="description" content="What Band Chat sends to the cloud, what stays on your computer, and what is stored." />
+    <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="{{BASE}}landing.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="wordmark" href="{{BASE}}">
+          <svg class="mark" viewBox="0 0 40 32" aria-hidden="true">
+            <path d="M6 20 C6 6 34 6 34 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+            <rect x="2" y="16" width="9" height="14" rx="4.5" class="mark-cup" />
+            <rect x="29" y="16" width="9" height="14" rx="4.5" class="mark-cup" />
+          </svg>
+          Band Chat
+        </a>
+        <a class="btn primary" href="{{APP_URL}}">Try it</a>
+      </div>
+    </header>
+
+    <main id="main" class="doc wrap">
+      <h1>What's sent and stored</h1>
+      <p class="lead">Band Chat has no accounts and keeps no copy of your messages or songs.</p>
+
+      <h2>Stays on your computer</h2>
+      <ul>
+        <li>Your messages, when Chrome has its built-in model. Each reply says "On this computer".</li>
+        <li>The notes. Code in your browser writes and checks every one.</li>
+        <li>Your loop and your songs. They stay in the tab until you download them.</li>
+      </ul>
+
+      <h2>Goes to the cloud</h2>
+      <ul>
+        <li>Your message, when Chrome has no built-in model. Google's Gemini model reads it instead, and the reply says "In the cloud".</li>
+        <li>When you ask for a song: the key, the tempo, a description of each member's part, and your request. The Producer uses them to plan the sections.</li>
+        <li>Both go through Firebase AI Logic to Google's Gemini API, under the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</li>
+        <li>Firebase App Check (reCAPTCHA Enterprise) checks that these requests come from the real app.</li>
+      </ul>
+
+      <h2>Not collected</h2>
+      <ul>
+        <li>No sign-in, no analytics and no database.</li>
+      </ul>
+
+      <p><a class="btn" href="{{BASE}}">Back to Band Chat</a></p>
+    </main>
+  </body>
+</html>

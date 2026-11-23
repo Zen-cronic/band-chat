@@ -1,7 +1,10 @@
 import "./ui/styles.css";
 import { Band, editWords, parseMessage, replyFor, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
-import { onDeviceStatus, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
+import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
+import { warmDeviceModel, warmSession } from "./ai/intent.ts";
+import { nativeAI } from "./ai/native-bridge.ts";
+import { featureOn } from "./ai/models.ts";
 import { characterSvg, figureSvg, producerSvg } from "./ui/characters.ts";
 import { BAND, LOOP_BARS } from "./music/seed.ts";
 import { INSTRUMENTS, STEPS_PER_BAR, keyName, type Instrument } from "./music/theory.ts";
@@ -107,6 +110,8 @@ async function togglePlay() {
     playBtn.disabled = false;
     stageStart.disabled = false;
     wake();
+    void warmUp();
+    void warmSessionIfReady();
   }
   setPlayLabel();
 }
@@ -121,6 +126,40 @@ function setTempo(delta: number) {
 function setMode(mode: JamMode) {
   band.mode = mode;
   for (const [k, b] of Object.entries(modeButtons)) b.setAttribute("aria-pressed", String(k === mode));
+  if (mode === "only_on_device") void warmUp();
+}
+
+// Start Chrome's built-in model after a click (browsers require one), and show the download.
+// While it downloads, replies keep going to the cloud and say so.
+let warmProgress: number | undefined;
+let warming = false;
+async function warmUp() {
+  if (warming || !shouldWarm(deviceStatus) || band.mode === "only_in_cloud") return;
+  if (!(await featureOn("bandchat_warm_device_model"))) return;
+  warming = true;
+  warmProgress = 0;
+  void refreshStatus();
+  try {
+    await warmDeviceModel(band.mode, (p) => {
+      warmProgress = p;
+      statusText.textContent = statusWords(deviceStatus, !navigator.onLine, p);
+    });
+  } catch {
+    statusText.textContent = "This computer's model isn't available here, so replies use the cloud";
+  } finally {
+    warmProgress = undefined;
+    warming = false;
+    await refreshStatus();
+    void warmSessionIfReady();
+  }
+}
+
+// Once the model is here, open its session in the background so the first message is quick. Never waited on.
+async function warmSessionIfReady() {
+  if (deviceStatus !== "available" || band.mode === "only_in_cloud") return;
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has("nowarm")) return;
+  if (!(await featureOn("bandchat_warm_session"))) return;
+  void warmSession();
 }
 
 let deviceStatus: OnDeviceStatus = "unsupported";
@@ -131,15 +170,7 @@ async function refreshStatus() {
   const offline = !navigator.onLine;
   statusEl.classList.toggle("local", local);
   statusEl.classList.toggle("offline", offline);
-  statusText.textContent = local
-    ? offline
-      ? "Offline, on this computer"
-      : "On this computer"
-    : deviceStatus === "downloadable" || deviceStatus === "downloading"
-      ? "Model downloading"
-      : offline
-        ? "Offline"
-        : "Using the cloud";
+  statusText.textContent = statusWords(deviceStatus, offline, warmProgress, nativeAI()?.onDevice ? "split" : nativeAI() ? "cloud" : false);
   produceBtn.disabled = offline;
   producer.classList.toggle("off", offline);
   produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
@@ -228,6 +259,26 @@ const more = h(
   ),
 );
 
+// In the phone apps, say where each part of a reply runs, drop the on-device switch, and (on narrow screens)
+// keep the start-here button in More so the header stays two rows.
+if (nativeAI()) {
+  document.body.classList.add("in-app");
+  more.querySelector(".more-pop")!.replaceChildren(
+    h("button", { class: "btn try-in-more", type: "button", onclick: () => { more.removeAttribute("open"); openTry(); } }, "Try it in 3 messages"),
+    h("p", { class: "more-title" }, "Where replies run"),
+    h(
+      "ul",
+      {},
+      h("li", {}, nativeAI()?.onDevice
+        ? "On iPhone, Apple's on-device model (through Firebase AI Logic) picks which bandmate you mean and the mood. Gemini in the cloud reads how they should change. Every reply says which."
+        : "On a phone, each message is read in the cloud by gemini-3.5-flash-lite, through Firebase AI Logic. Every reply says so."),
+      h("li", {}, "Code writes and plays every note on the phone. With no signal, the band still plays and still picks up who you mean and the mood."),
+      h("li", {}, "To plan a song, the Producer sends the band's notes to the cloud."),
+      h("li", {}, "No account, nothing stored. Your loop stays on the phone until you save it."),
+    ),
+  );
+}
+
 const tempoCtl = h(
   "span",
   { class: "meta tempo" },
@@ -236,13 +287,48 @@ const tempoCtl = h(
   h("button", { type: "button", "aria-label": "Faster", onclick: () => setTempo(4) }, "+"),
 );
 
+// "Measured": the tested number and this session's count of where replies ran. Both come from code:
+// the number is the recorded test result, the count is tallied from each reply's inferenceSource.
+const tally = { local: 0, cloud: 0 };
+const tallyLines: HTMLElement[] = [];
+function countReply(source: "on_device" | "in_cloud" | undefined) {
+  if (!source) return;
+  if (source === "on_device") tally.local += 1;
+  // On iPhone an on-device answer is a split: Apple picked who, the cloud read the settings. Count both halves.
+  if (source === "in_cloud" || nativeAI()) tally.cloud += 1;
+  for (const el of tallyLines) el.textContent = tallyText();
+}
+function tallyText(): string {
+  const n = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+  return nativeAI()
+    ? `This session: ${n(tally.local, "bandmate pick", "bandmate picks")} on this phone, ${tally.cloud} in the cloud.`
+    : `This session: ${n(tally.local, "reply", "replies")} on this computer, ${tally.cloud} in the cloud.`;
+}
+function measuredBody(): HTMLElement {
+  const line = h("p", { class: "measured-tally" }, tallyText());
+  tallyLines.push(line);
+  return h(
+    "div",
+    { class: "measured-body" },
+    h("p", { class: "more-title" }, "Measured"),
+    nativeAI()
+      ? h("p", {}, "On iPhone, Apple's model picked the right bandmate 9 of 9 times on test messages that don't start with a name.")
+      : h("p", {}, h("b", {}, "43 of 50"), " test messages read right on this computer. A keyword list got 14 of 50."),
+    h("p", {}, h("a", { href: `${REPO_URL}#how-we-measured-it`, target: "_blank", rel: "noopener" }, "How we measured it")),
+    line,
+  );
+}
+const measured = h("details", { class: "more measured" }, h("summary", {}, "Measured"), h("div", { class: "more-pop" }, measuredBody()));
+// On phones the header has no room, so the same panel sits at the top of More.
+more.querySelector(".more-pop")!.prepend(h("div", { class: "measured-in-more" }, measuredBody()));
+
 const header = h(
   "header",
   { class: "top" },
   h("h1", { class: "wordmark" }, logo(), "Band Chat"),
   h("div", { class: "transport" }, playBtn),
   h("div", { class: "where" }, statusEl, more),
-  h("div", { class: "try-wrap" }, tryBtn, tryPop),
+  h("div", { class: "try-wrap" }, measured, tryBtn, tryPop),
 );
 
 // Stage: the four members on one rug, then the mixer with each loop.
@@ -409,8 +495,9 @@ function waitNotice(el: HTMLElement, who: string) {
   };
 }
 
-function ranLine(source: "on_device" | "in_cloud", model: string, ms: number): HTMLElement {
+function ranLine(source: "on_device" | "in_cloud", model: string, ms: number, label?: string): HTMLElement {
   const local = source === "on_device";
+  if (label) return h("div", { class: `ran${local ? " local" : ""}` }, local ? icon.laptop() : icon.cloud(), h("span", {}, `${label}, ${(ms / 1000).toFixed(1)} s`));
   return h(
     "div",
     { class: `ran${local ? " local" : ""}` },
@@ -488,7 +575,7 @@ function directReply(r: DirectResult) {
   };
   const again = h("button", { class: "chip-btn", type: "button", onclick: () => { band.retake(r); render(); } }, "Another take");
   render();
-  bubble.append(heard, cards, h("div", { class: "row" }, again), r.answer ? ranLine(r.answer.source, r.answer.model, r.answer.ms) : "");
+  bubble.append(heard, cards, h("div", { class: "row" }, again), r.answer ? ranLine(r.answer.source, r.answer.model, r.answer.ms, r.answer.label) : "");
   thread.append(msg);
   scrollDown();
 }
@@ -589,6 +676,7 @@ async function send(text: string) {
       const r = await band.produce(/make it a song/i.test(message) ? undefined : message, waitNotice(wait, "The Producer"));
       wait.remove();
       setFace("producer", r.check?.arrangement ? "happy" : "idle");
+      if (!r.cached && r.model) countReply("in_cloud");
       producerReply(r);
       setTimeout(() => setFace("producer", "idle"), 2400);
       return;
@@ -601,6 +689,7 @@ async function send(text: string) {
     react(who, started ? "idle" : "sleep");
     const answered = r.changes.map((c) => c.member.instrument);
     if (answered.length) react(answered, "happy", 2400);
+    countReply(r.answer?.source);
     directReply(r);
     if (!engine.playing && !hintedPlay) {
       hintedPlay = true;

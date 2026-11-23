@@ -54,9 +54,31 @@ export function editWords(edit: EditRequest): string[] {
 // The reply line comes from the edit itself, so it never says something the notes don't do.
 export function replyFor(edit: EditRequest): string {
   const words = editWords({ ...edit, mood: "unchanged" }).map((w) => w.toLowerCase());
-  const mood = edit.mood !== "unchanged" ? ` with a ${edit.mood} feel` : "";
-  if (!words.length) return mood ? `Same part, played${mood}.` : "I'll keep it as it is for now.";
-  const list = words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0];
-  return `${list[0].toUpperCase()}${list.slice(1)}${mood}, coming up.`;
+  const feel = edit.mood !== "unchanged" ? `${edit.mood} feel` : "";
+  const list = words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : (words[0] ?? "");
+  return voice(edit.member, list, feel);
+}
+
+// Each bandmate says it their own way, in fixed words. The changes named are always exactly the edit's.
+const cap = (t: string) => (t ? t[0].toUpperCase() + t.slice(1) : t);
+function voice(member: EditRequest["member"], list: string, feel: string): string {
+  const withFeel = feel ? ` with a ${feel}` : "";
+  switch (member) {
+    case "drums": // Gus: short and punchy
+      if (!list) return feel ? `Same beat, ${feel}. Counting it in.` : "Holding the beat as it is.";
+      return `${cap(list)}${withFeel}. Counting it in.`;
+    case "bass": // Nell: laid back
+      if (!list) return feel ? `Same line, with a ${feel}. Easy.` : "I'll leave the line alone for now.";
+      return `Sure. ${cap(list)}${withFeel}, nice and easy.`;
+    case "keys": // Otis: thoughtful
+      if (!list) return feel ? `Same chords, with a ${feel}.` : "I'll let these chords ring as they are.";
+      return `Okay. ${cap(list)} chords${withFeel}.`;
+    case "lead": // Wren: bright
+      if (!list) return feel ? `Same tune, with a ${feel}. Here I go.` : "Keeping the tune just like this.";
+      return `Ooh, ${list}${withFeel}. Here I go.`;
+    default: // the whole band
+      if (!list) return feel ? `All of us, with a ${feel}.` : "We'll keep it as it is for now.";
+      return `All of us: ${list}${withFeel}.`;
+  }
 }
 
