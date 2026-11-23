@@ -11,6 +11,7 @@ fi
 export BANDCHAT_KEYSTORE BANDCHAT_KEYSTORE_PASSWORD
 cd "$here"
 : "${ANDROID_HOME:=$HOME/Library/Android/sdk}"
+export ANDROID_HOME
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
 apk="$here/app/build/outputs/apk/release/app-release.apk"
 "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | grep -E "SHA-256|Signer #1 certificate DN"
