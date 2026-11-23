@@ -5,3 +5,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The phone's status words ("No on-device model") are longer than the web's, and Android applies the system font
+   size, so on one line they pushed More under the start-here button. Let them wrap inside their own cell. */
+@media (max-width: 760px) {
+  .top .where {
+    min-width: 0;
+  }
+  .top .where .status {
+    white-space: normal;
+  }
+}
