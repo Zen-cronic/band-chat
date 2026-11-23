@@ -2359,7 +2359,178 @@ body.started .stage-room {
   }
 }
 
+/* The stage: a felt riser, stitched at the edge, not a pink rug */
+.rug {
+  background: var(--felt-grey);
+  overflow: hidden;
+}
+.rug::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px dashed rgba(22, 22, 22, 0.28);
+}
+
+/* Shared object edge */
+.mixer,
+.producer-panel,
+.chat {
+  background-color: var(--surface);
+  border: 2px solid var(--ink);
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+/* The sequencer: a hardware body with four screws, a dark readout and pads */
+.mixer {
+  border-radius: 22px;
+  padding: 16px 26px 22px;
+  margin: 8px 0 6px;
+  background-image:
+    radial-gradient(circle, var(--ink-2) 0 1px, var(--line) 1.5px 3.5px, var(--ink-2) 4px 5px, transparent 5.5px),
+    radial-gradient(circle, var(--ink-2) 0 1px, var(--line) 1.5px 3.5px, var(--ink-2) 4px 5px, transparent 5.5px),
+    radial-gradient(circle, var(--ink-2) 0 1px, var(--line) 1.5px 3.5px, var(--ink-2) 4px 5px, transparent 5.5px),
+    radial-gradient(circle, var(--ink-2) 0 1px, var(--line) 1.5px 3.5px, var(--ink-2) 4px 5px, transparent 5.5px);
+  background-size: 12px 12px;
+  background-repeat: no-repeat;
+  background-position: 7px 7px, calc(100% - 7px) 7px, 7px calc(100% - 7px), calc(100% - 7px) calc(100% - 7px);
+}
+.mixer-head {
+  padding: 0 0 6px;
+}
+.readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 10px;
+  padding: 5px 6px;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.5);
+}
+.readout .meta {
+  background: none;
+  border: 0;
+  color: var(--surface);
+  font: 500 13px/1 var(--mono);
+  padding: 6px 10px;
+}
+.readout .meta.key {
+  border-left: 1px solid var(--ink-2);
+}
+.readout .tempo button {
+  color: var(--surface);
+  width: 26px;
+  height: 24px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 6px;
+  padding: 0;
+}
+.readout .tempo button:hover {
+  background: var(--ink-2);
+}
+.lane + .lane {
+  border-top: 1px dashed var(--line);
+}
+
+/* Pads. A step is a slot; a note fills it to its level (soft about half, loud full). The playhead column lights pink. */
+.cell,
+.mixer .cell {
+  --fill: var(--ink);
+  --slot: var(--bg);
+  --lv: 0%;
+  background: linear-gradient(to top, var(--fill) var(--lv), var(--slot) var(--lv));
+  box-shadow: inset 0 -2px 0 rgba(22, 22, 22, 0.12);
+}
+.cell.beat,
+.mixer .cell.beat {
+  --slot: var(--bg-2);
+}
+.cell.on,
+.mixer .cell.on {
+  --lv: 58%;
+}
+.cell.on.accent,
+.mixer .cell.on.accent {
+  --lv: 100%;
+  box-shadow: inset 0 -2px 0 rgba(22, 22, 22, 0.12);
+}
+.mixer .cell {
+  height: 22px;
+  border-radius: 5px;
+}
+.grid > .cell,
+.mixer .grid > .cell {
+  background: linear-gradient(to top, var(--fill) var(--lv), var(--slot) var(--lv));
+}
+.grid > .cell.now,
+.mixer .grid > .cell.now {
+  --slot: var(--signal);
+  background: linear-gradient(to top, var(--fill) var(--lv), var(--slot) var(--lv));
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+/* Keycaps: Mute and Message press down */
+.lane .chip-btn {
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 var(--ink);
+  padding: 3px 10px;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+.lane .chip-btn:hover {
+  background: var(--bg);
+}
+.lane .chip-btn:active,
+.lane .chip-btn[aria-pressed="true"] {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.lane .chip-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+/* Collage: the stage riser sits over the sequencer's top edge, and the cassette is set down on its corner */
+.stage-room {
+  position: relative;
+  z-index: 2;
+}
+.mixer {
+  position: relative;
+  z-index: 1;
+  margin-top: -16px;
+  padding-top: 30px;
+}
+.producer-panel {
+  z-index: 3;
+  margin: -14px 0 0 36px;
+}
+@media (max-width: 760px) {
+  .mixer {
+    margin-top: -10px;
+    padding-top: 24px;
+  }
+  .producer-panel {
+    margin: -10px 0 0 18px;
+  }
+}
+
 /* The promise under the headline in the rounded display face */
 .hero-sub {
   font: 700 22px/1.25 var(--display);
+}
+
+/* Row keys are quiet rubber pads until pressed */
+.lane .chip-btn {
+  border-color: transparent;
+  background: var(--bg-2);
+  box-shadow: 0 3px 0 var(--line);
+}
+.lane .chip-btn:hover {
+  background: var(--wall-2);
+}
+.lane .chip-btn[aria-pressed="true"] {
+  border-color: var(--ink);
 }
