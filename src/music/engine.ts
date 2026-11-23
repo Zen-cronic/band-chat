@@ -144,8 +144,18 @@ export class BandEngine {
     return Object.fromEntries(INSTRUMENTS.map((i) => [i, this.part(i)])) as Record<Instrument, Part>;
   }
 
-  async load(): Promise<void> {
-    if (this.voices) return;
+  // One load at a time; a failed load is forgotten so the next Play tries again.
+  private loading?: Promise<void>;
+  load(): Promise<void> {
+    if (this.loaded) return Promise.resolve();
+    this.loading ??= this.loadVoices().catch((e) => {
+      this.loading = undefined;
+      throw e;
+    });
+    return this.loading;
+  }
+
+  private async loadVoices(): Promise<void> {
     const bus = new Tone.Gain(0.9);
     const comp = new Tone.Compressor({ threshold: -16, ratio: 3, attack: 0.01, release: 0.2 });
     const reverb = new Tone.Reverb({ decay: 1.6, wet: 0.16 });
@@ -162,8 +172,8 @@ export class BandEngine {
     const bass = sampler("bass", -3).connect(makeup.bass);
     const keys = sampler("keys", -9).connect(makeup.keys);
     const lead = sampler("lead", -6).connect(makeup.lead);
-    this.voices = { drums, bass, keys, lead, bus, makeup };
     await Promise.all([Tone.loaded(), reverb.ready]);
+    this.voices = { drums, bass, keys, lead, bus, makeup };
     this.loaded = true;
   }
 

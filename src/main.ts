@@ -106,12 +106,18 @@ async function togglePlay() {
     playBtn.disabled = true;
     stageStart.disabled = true;
     playBtn.replaceChildren("Loading sounds");
-    await engine.start();
-    playBtn.disabled = false;
-    stageStart.disabled = false;
-    wake();
+    // Start the model download while the click still counts (browsers allow it only right after one).
     void warmUp();
-    void warmSessionIfReady();
+    try {
+      await engine.start();
+      wake();
+      void warmSessionIfReady();
+    } catch {
+      system("The sounds didn't load. Check your connection and press Play again.");
+    } finally {
+      playBtn.disabled = false;
+      stageStart.disabled = false;
+    }
   }
   setPlayLabel();
 }
