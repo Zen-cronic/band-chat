@@ -2812,3 +2812,47 @@ body.started .stage-room {
 .part-card .grid {
   min-width: 0;
 }
+
+/* When the headline and the promise don't both fit on one row (narrow windows, or a phone's large system text),
+   the promise goes under the headline instead of squeezing into a tall, thin column. */
+@media (min-width: 761px) {
+  .hero {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .hero-sub {
+    flex: 1 1 11em;
+    max-width: 15em;
+  }
+}
+
+/* The song's title and its Play button share a row when they fit, and stack when they don't */
+.song-head {
+  flex-wrap: wrap;
+}
+.song-head > div:first-child {
+  flex: 1 1 10em;
+  min-width: 0;
+}
+
+/* Landscape phones: a window this short can't hold the band and the chat as two fixed-height panels, so the
+   stage was cut off and the chat squeezed. The page scrolls instead, and the chat stays in view beside the band. */
+@media (min-width: 761px) and (max-height: 560px) {
+  .app {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto;
+    align-items: start;
+  }
+  .stage {
+    overflow: visible;
+  }
+  .hero-sub {
+    text-align: left;
+  }
+  .chat {
+    position: sticky;
+    top: 12px;
+    height: max(420px, calc(100svh - 24px));
+  }
+}
