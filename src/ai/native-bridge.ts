@@ -7,6 +7,7 @@
 //     ask(kind: "edit" | "produce" | "who", prompt: string): Promise<string>   // resolves with the model's JSON text
 //     model(kind): string                                                      // the model name, for the chat line
 //     onDevice?: boolean    // the platform's own on-device model is available for "who"
+//     share?(name, base64, mime): Promise<unknown>   // hands a file to the system share sheet (iPhone)
 //   }
 // On iPhone the read is split. Apple's on-device model (through Firebase AI Logic) picks who the message is for and
 // the mood ("who"): 9 of 9 right on messages without a name up front (see the README). How the settings move is read in the cloud
@@ -17,6 +18,7 @@ export interface NativeAI {
   ask(kind: "edit" | "produce" | "who", prompt: string): Promise<string>;
   model(kind: "edit" | "produce" | "who"): string;
   onDevice?: boolean;
+  share?(name: string, base64: string, mime: string): Promise<unknown>;
 }
 
 export function nativeAI(): NativeAI | undefined {

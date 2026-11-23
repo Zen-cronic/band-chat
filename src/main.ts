@@ -407,6 +407,14 @@ function refreshGrid(instrument: Instrument) {
 // A MIDI file of the loop or the song, saved by the browser. Code only, no model.
 function downloadMidi(title: string, arrangement?: Arrangement) {
   const bytes = songToMidi({ title, tempo: band.tempo, parts: engine.allParts(), arrangement, loopBars: LOOP_BARS });
+  // The iPhone web view can't save a file, so the app hands it to the share sheet instead.
+  const share = nativeAI()?.share;
+  if (share) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    share(midiFileName(title), btoa(bin), "audio/midi").catch((e) => console.warn("share failed", e));
+    return;
+  }
   const url = URL.createObjectURL(new Blob([bytes], { type: "audio/midi" }));
   const a = h("a", { href: url, download: midiFileName(title) });
   document.body.append(a);
