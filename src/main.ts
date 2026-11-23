@@ -798,7 +798,12 @@ for (const [who, line, msg] of WELCOME) {
       "div",
       { class: `msg welcome welcome-${who}` },
       who === "producer" ? producerAvatar() : avatar(who),
-      h("div", { class: "bubble" }, h("div", { class: "who" }, name), h("div", { class: "reply-text" }, line), h("div", { class: "row" }, h("button", { class: "chip-btn suggest", type: "button", onclick: () => void send(msg) }, msg.replace("@producer make it a song", "Make it a song")))),
+      h(
+        "div",
+        { class: "said" },
+        h("div", { class: "bubble" }, h("div", { class: "who" }, name), h("div", { class: "reply-text" }, line)),
+        h("button", { class: "chip-btn suggest", type: "button", onclick: () => void send(msg) }, msg.replace("@producer make it a song", "Make it a song")),
+      ),
     ),
   );
 }
