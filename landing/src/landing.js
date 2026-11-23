@@ -73,7 +73,6 @@
 
   pause?.addEventListener("click", () => {
     paused = !paused;
-    pause.setAttribute("aria-pressed", String(paused));
     pause.textContent = paused ? "Play" : "Pause";
     apply();
   });
@@ -93,7 +92,6 @@
   wifi?.addEventListener("click", () => {
     const off = wifi.getAttribute("aria-pressed") !== "true";
     wifi.setAttribute("aria-pressed", String(off));
-    wifi.textContent = off ? "Turn Wi-Fi back on" : "Turn off Wi-Fi";
     if (split) split.dataset.offline = String(off);
   });
 })();

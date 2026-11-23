@@ -83,7 +83,9 @@ const songSeconds = Math.round((songBars * 4 * 60) / SEED_TEMPO);
 const timeline = SONG.sections
   .map(
     (s) =>
-      `<li class="sec e-${s.energy}" style="--bars:${s.bars}"><span class="sec-bar"></span><span class="sec-name">${s.name}</span></li>`,
+      `<li class="sec e-${s.energy}" style="--bars:${s.bars}"><span class="sec-who">${s.who
+        .map((id) => `<span class="head st-idle">${characterSvg(id, BAND.find((m) => m.id === id).name)}</span>`)
+        .join("")}</span><span class="sec-bar"></span><span class="sec-name">${s.name}</span></li>`,
   )
   .join("");
 
@@ -101,6 +103,29 @@ const stage = BAND.map(
 
 const heads = BAND.map((m) => `<span class="head st-happy">${characterSvg(m.id, m.name)}</span>`).join("");
 
+// A small piano roll of the loop (bass, keys and melody), for the MIDI tile.
+function roll() {
+  const parts = ["bass", "keys", "lead"].map((id) => SEED_PARTS[id]);
+  const pitches = parts.flatMap((p) => p.steps.map((s) => s.pitch));
+  const lo = Math.min(...pitches) - 1;
+  const hi = Math.max(...pitches) + 1;
+  const W = 320;
+  const H = 120;
+  const step = W / (STEPS_PER_BAR * LOOP_BARS);
+  const row = H / (hi - lo);
+  const notes = parts
+    .flatMap((p) =>
+      p.steps.map((s) => {
+        const x = (s.index * step).toFixed(1);
+        const w = Math.max(step * LENGTH_STEPS[s.length] - 2, 4).toFixed(1);
+        const y = ((hi - s.pitch) * row - row / 2).toFixed(1);
+        return `<rect class="n-${p.instrument}" x="${x}" y="${y}" width="${w}" height="${Math.max(row, 5).toFixed(1)}" rx="2" />`;
+      }),
+    )
+    .join("");
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${notes}</svg>`;
+}
+
 const replace = {
   APP_URL,
   REPO_URL,
@@ -111,6 +136,8 @@ const replace = {
   HEADS: heads,
   GUS_HEAD: `<span class="head avatar">${characterSvg("drums", "Gus")}</span>`,
   GUS_HEAD_THINK: characterSvg("drums", "Gus"),
+  WREN_HEAD: `<span class="st-happy">${characterSvg("lead", "Wren")}</span>`,
+  ROLL: roll(),
   PRODUCER: producerSvg(),
   MESSAGE,
   REPLY,
