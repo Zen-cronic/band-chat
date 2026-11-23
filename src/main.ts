@@ -1,5 +1,5 @@
 import "./ui/styles.css";
-import { Band, editWords, noReplyLine, parseMessage, replyFor, replyFrom, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
+import { Band, editWords, noReplyLine, parseMessage, producerRequest, replyFor, replyFrom, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
 import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
 import { warmDeviceModel, warmSession } from "./ai/intent.ts";
@@ -716,7 +716,7 @@ async function send(text: string) {
       }
       const wait = typing("producer");
       setFace("producer", "think");
-      const r = await band.produce(/make it a song/i.test(message) ? undefined : message, waitNotice(wait, "The Producer"));
+      const r = await band.produce(producerRequest(message), waitNotice(wait, "The Producer"));
       wait.remove();
       setFace("producer", r.check?.arrangement ? "happy" : "idle");
       if (!r.cached && r.model) countReply("in_cloud");

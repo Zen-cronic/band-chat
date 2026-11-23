@@ -4,7 +4,7 @@ import { NO_EDIT } from "../src/music/compose.ts";
 
 // Pure chat helpers, no SDK.
 
-const { editWords, replyFor, parseMessage } = await import("../src/chat-words.ts");
+const { editWords, replyFor, parseMessage, producerRequest } = await import("../src/chat-words.ts");
 
 const e = (x: object) => ({ ...NO_EDIT, member: "bass" as const, reply: "", ...x });
 
@@ -21,6 +21,14 @@ test("a name up front picks the member; otherwise the model decides", () => {
   assert.equal(parseMessage("everyone: Friday night out").target, "everyone");
   assert.equal(parseMessage("the bass is too busy").target, undefined);
   assert.equal(parseMessage("@gus bouncier").message, "@gus bouncier");
+});
+
+test("the Producer gets what you ask for beyond the song itself", () => {
+  assert.equal(producerRequest("@producer make it a song"), undefined);
+  assert.equal(producerRequest("Make it a song"), undefined);
+  assert.equal(producerRequest("@producer make it a song with a long quiet intro"), "with a long quiet intro");
+  assert.equal(producerRequest("producer: a short one, no bridge"), "a short one, no bridge");
+  assert.equal(producerRequest("@producer end on a big chorus"), "end on a big chorus");
 });
 
 test("the status pill tells the truth about the built-in model", async () => {

@@ -56,7 +56,7 @@ export interface LogEntry {
   error?: string;
 }
 
-export { parseMessage, editWords, replyFor, replyFrom, noReplyLine, type Target } from "./chat-words.ts";
+export { parseMessage, editWords, replyFor, replyFrom, noReplyLine, producerRequest, type Target } from "./chat-words.ts";
 import { replyFor } from "./chat-words.ts";
 
 export class Band {
