@@ -12,6 +12,7 @@ import androidx.webkit.JavaScriptReplyProxy
 import androidx.webkit.WebMessageCompat
 import androidx.webkit.WebViewCompat
 import com.google.firebase.ai.type.QuotaExceededException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -61,6 +62,9 @@ class Bridge(private val activity: ComponentActivity) {
                 }
                 else -> error("unknown op $op")
             }
+        } catch (c: CancellationException) {
+            // The activity is going away: let the coroutine end instead of replying to a page that's gone.
+            throw c
         } catch (t: Throwable) {
             Log.w(TAG, "$op failed after ${System.currentTimeMillis() - started} ms: ${t.javaClass.simpleName}: ${t.message}")
             val status = when {
