@@ -24,7 +24,8 @@ export async function onDeviceStatus(): Promise<OnDeviceStatus> {
 }
 
 // Words for the header pill. Kept here so they can be tested without a browser.
-export function statusWords(status: OnDeviceStatus, offline: boolean, progress?: number): string {
+export function statusWords(status: OnDeviceStatus, offline: boolean, progress?: number, inApp = false): string {
+  if (inApp) return offline ? "Offline, the band still plays" : "Read in the cloud";
   if (status === "available") return offline ? "Offline, on this computer" : "On this computer";
   if (progress !== undefined && progress < 1) return `Getting this computer's model ready, ${Math.floor(progress * 100)}%`;
   if (offline) return "Offline";

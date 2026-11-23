@@ -21,3 +21,10 @@ eval/manual-runs/
 
 # Firebase deploy cache
 .firebase/
+
+# iOS app: the built web app, the Firebase config, the generated project and build output
+ios/BandChat/Web/
+ios/BandChat/Config/
+ios/*.xcodeproj/
+ios/build/
+ios/.env.ios.local

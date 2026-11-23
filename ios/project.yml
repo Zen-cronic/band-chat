@@ -1,0 +1,69 @@
+name: BandChat
+options:
+  bundleIdPrefix: com.kaungzinhein
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    exactVersion: 12.19.3
+targets:
+  BandChat:
+    type: application
+    platform: iOS
+    sources:
+      - path: BandChat
+        excludes:
+          - Web
+          - Config
+      # The web app, built by `npm run build:ios` (scripts/build-ios-web.sh), served from the app bundle.
+      - path: BandChat/Web
+        type: folder
+        buildPhase: resources
+      # Firebase config for com.kaungzinhein.bandchat (fetched with the Firebase CLI, not committed).
+      - path: BandChat/Config
+        type: folder
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - package: Firebase
+        product: FirebaseCore
+      - package: Firebase
+        product: FirebaseAILogic
+      - package: Firebase
+        product: FirebaseAppCheck
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kaungzinhein.bandchat
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        OTHER_LDFLAGS: -ObjC
+        CODE_SIGN_STYLE: Automatic
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_CFBundleDisplayName: Band Chat
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: true
+      configs:
+        # App Attest: Release builds attest in Apple's production environment (the only one App Check
+        # accepts). Debug builds use App Check's debug provider, so they stay on the sandbox.
+        Debug:
+          CODE_SIGN_ENTITLEMENTS: BandChat/BandChat-Debug.entitlements
+        Release:
+          CODE_SIGN_ENTITLEMENTS: BandChat/BandChat-Release.entitlements
+schemes:
+  BandChat:
+    build:
+      targets:
+        BandChat: all
+    run:
+      config: Debug
+      environmentVariables:
+        # A registered App Check debug token for the Simulator (set your own; never commit a real one).
+        AppCheckDebugToken: $(BANDCHAT_APPCHECK_DEBUG_TOKEN)
+    archive:
+      config: Release

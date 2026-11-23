@@ -3,6 +3,7 @@ import { Band, editWords, parseMessage, replyFor, type DirectResult, type PartCh
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
 import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
 import { warmDeviceModel, warmSession } from "./ai/intent.ts";
+import { nativeAI } from "./ai/native-bridge.ts";
 import { featureOn } from "./ai/models.ts";
 import { characterSvg, figureSvg, producerSvg } from "./ui/characters.ts";
 import { BAND, LOOP_BARS } from "./music/seed.ts";
@@ -169,7 +170,7 @@ async function refreshStatus() {
   const offline = !navigator.onLine;
   statusEl.classList.toggle("local", local);
   statusEl.classList.toggle("offline", offline);
-  statusText.textContent = statusWords(deviceStatus, offline, warmProgress);
+  statusText.textContent = statusWords(deviceStatus, offline, warmProgress, !!nativeAI());
   produceBtn.disabled = offline;
   producer.classList.toggle("off", offline);
   produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
@@ -257,6 +258,21 @@ const more = h(
     ),
   ),
 );
+
+// In the phone apps, messages are read in the cloud: say so, and drop the on-device switch.
+if (nativeAI()) {
+  more.querySelector(".more-pop")!.replaceChildren(
+    h("p", { class: "more-title" }, "Where replies run"),
+    h(
+      "ul",
+      {},
+      h("li", {}, "On a phone, each message is read in the cloud by gemini-3.5-flash-lite, through Firebase AI Logic. Every reply says so."),
+      h("li", {}, "Code writes and plays every note on the phone. Once the loop is set, the band plays with no signal."),
+      h("li", {}, "To plan a song, the Producer sends the band's notes to the cloud."),
+      h("li", {}, "No account, nothing stored. Your loop stays on the phone until you save it."),
+    ),
+  );
+}
 
 const tempoCtl = h(
   "span",
