@@ -1511,6 +1511,17 @@ section {
   margin: var(--s-4) auto var(--s-6);
 }
 
+.cta .android {
+  max-width: 34rem;
+  margin: var(--s-5) auto 0;
+  color: var(--ink-2);
+}
+
+.cta .android a {
+  color: var(--ink);
+  font-weight: 700;
+}
+
 /* Footer */
 
 .footer {

@@ -79,6 +79,8 @@ The Android app shows the same band and chat in a WebView. The app itself makes 
 - **Arrange a song: in the cloud,** as on the web.
 - **Write and play the notes: code, on the phone.**
 
+**Try it on a phone.** Download the APK from https://bandchat-hybrid-2026.web.app/download/band-chat.apk on an Android 8 or newer phone, and allow your browser to install unknown apps when Android asks. It needs a real phone: App Check's Play Integrity check rejects emulators, so on an emulator no message gets a reply. On a phone without Gemini Nano, the header says "Using the cloud" and every message is read in the cloud.
+
 **What we ran it on.** Our test phone, a Pixel 8a with Android 17, has no on-device Gemini Nano. So on it every message is read in the cloud, and the header says "Using the cloud". We haven't run the app on a phone with Gemini Nano. On 2026-11-23:
 - **Debug build:** 3 of 3 messages were answered in the cloud, in 2.8 s, 1.0 s and 1.6 s. The Producer planned a song in 11.9 s.
 - **Release build, fresh install:** App Check used Play Integrity alone (no debug token, and the app wasn't installed from Google Play). 3 of 3 messages were answered, in 4.1 s, 1.6 s and 1.4 s. One more attempt in between got the model's "high demand" error. The chat said there was no reply, and the next try worked.
@@ -134,7 +136,7 @@ Mapped to Firebase AI Logic's security checklist:
 
 The iPhone app: `npm run build:ios`, then `cd ios && xcodegen generate` and open `ios/BandChat.xcodeproj` in Xcode 26. It needs the Firebase config for `com.kaungzinhein.bandchat` in `ios/BandChat/Config/GoogleService-Info.plist` and, on the Simulator, a registered App Check debug token (`BANDCHAT_APPCHECK_DEBUG_TOKEN`). Apple's on-device model needs Apple Intelligence turned on.
 
-The Android app: `cd android && ./gradlew :app:assembleDebug` builds the web UI for Android (`vite.android.config.ts`, into `android/app/src/main/assets/web`) and the app. Install it with `adb install -r app/build/outputs/apk/debug/app-debug.apk`. A debug build uses the App Check debug provider: register the token it prints in logcat. A release build (`android/scripts/build-release.sh`) uses Play Integrity and needs the release signing key.
+The Android app: `cd android && ./gradlew :app:assembleDebug` builds the web UI for Android (`vite.android.config.ts`, into `android/app/src/main/assets/web`) and the app. Install it with `adb install -r app/build/outputs/apk/debug/app-debug.apk`. A debug build uses the App Check debug provider: register the token it prints in logcat. A release build (`android/scripts/build-release.sh`) uses Play Integrity and needs the release signing key. To publish it with the site: `npm run build`, then `npm run stage:apk` copies the release APK to `dist/download/band-chat.apk` (it is never committed, and never put in `public/`, which the Android web build would bundle), then `firebase deploy --only hosting`.
 
 ### The web app
 
