@@ -6,13 +6,22 @@
   }
 }
 
-/* The phone's status words ("No on-device model") are longer than the web's, and Android applies the system font
-   size, so on one line they pushed More under the start-here button. Let them wrap inside their own cell. */
+/* Android applies the system font size (130% on the test Pixel 8a), so the status words, More and the start-here
+   button no longer fit one row and the status wrapped to two or three lines. On a phone the status gets a row of
+   its own under the logo, on one line, and More sits with the start-here button. */
 @media (max-width: 760px) {
+  .top {
+    grid-template-areas: "logo . play" "status status status" "more . try";
+  }
   .top .where {
-    min-width: 0;
+    display: contents;
   }
   .top .where .status {
-    white-space: normal;
+    grid-area: status;
+    white-space: nowrap;
+  }
+  .top .where .more {
+    grid-area: more;
+    justify-self: start;
   }
 }

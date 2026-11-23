@@ -23,8 +23,8 @@ export async function onDeviceStatus(): Promise<OnDeviceStatus> {
 // Android's on-device model (Gemini Nano through AICore) is managed by the system, so the progress argument is unused.
 export function statusWords(status: OnDeviceStatus, offline: boolean, _progress?: number, _inApp: false | "cloud" | "split" = false): string {
   if (status === "available") return offline ? "Offline, on this phone" : "On this phone";
-  // A non-breaking hyphen, so a narrow header wraps before "model", never inside "on-device".
-  return offline ? "Offline" : "No on\u2011device model";
+  // The web's words for the same state. Short enough for one line in a phone header at a large system font size.
+  return offline ? "Offline" : "Using the cloud";
 }
 
 export function shouldWarm(_status: OnDeviceStatus): boolean {
