@@ -2114,9 +2114,15 @@ body.fresh .quick {
     font-size: 13px;
     white-space: nowrap;
   }
-  .more-pop {
-    right: auto;
-    left: 0;
+  /* Pin the popover to the header, not the More button, so it never runs past the screen edge */
+  .where .more {
+    position: static;
+  }
+  .where .more-pop {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: calc(100% + 4px);
   }
 }
 
