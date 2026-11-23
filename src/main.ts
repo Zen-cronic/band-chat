@@ -541,6 +541,8 @@ function partCard(c: PartChange, many: boolean): HTMLElement {
   const swap = h("button", { class: "chip-btn", type: "button" }, "Hear the old part");
   const card = h("div", { class: "part-card" }, h("div", { class: "part-head" }, label, swap), g);
   swap.addEventListener("click", () => {
+    const now = engine.part(i);
+    if (now !== c.after && now !== c.before) return changedSince([c]);
     showingNew = !showingNew;
     engine.setPart(i, showingNew ? c.after : c.before);
     refreshGrid(i);
@@ -556,9 +558,21 @@ function partCard(c: PartChange, many: boolean): HTMLElement {
   return card;
 }
 
+// An older reply's controls would undo a newer change to the same player, so they say so instead.
+function changedSince(changes: PartChange[]) {
+  const names = [...new Set(changes.map((c) => c.member.name))].join(" and ");
+  system(`${names} changed since that reply. Send a new message to change them again.`);
+}
+
+// A face change cancels the player's pending "back to idle", so a smile from one reply can't end the next one's thinking face.
+const faceTimers = new Map<Instrument, ReturnType<typeof setTimeout>>();
 function react(who: Instrument[], face: Face, ms = 0) {
-  for (const i of who) setFace(i, face);
-  if (ms) setTimeout(() => react(who, started ? "idle" : "sleep"), ms);
+  for (const i of who) {
+    clearTimeout(faceTimers.get(i));
+    faceTimers.delete(i);
+    setFace(i, face);
+    if (ms) faceTimers.set(i, setTimeout(() => react([i], started ? "idle" : "sleep"), ms));
+  }
 }
 
 function directReply(r: DirectResult) {
@@ -594,12 +608,13 @@ function directReply(r: DirectResult) {
     for (const c of r.changes) refreshGrid(c.member.instrument);
   };
   const undo = (s: (typeof SETTINGS)[number]) => {
+    if (!band.isCurrent(r)) return changedSince(r.changes);
     edit[s] = 0;
     r.take -= 1; // keep the same take, only the settings change
     band.retake(r);
     render();
   };
-  const again = h("button", { class: "chip-btn", type: "button", onclick: () => { band.retake(r); render(); } }, "Another take");
+  const again = h("button", { class: "chip-btn", type: "button", onclick: () => { if (!band.isCurrent(r)) return changedSince(r.changes); band.retake(r); render(); } }, "Another take");
   render();
   bubble.append(heard, cards, h("div", { class: "row" }, again), r.answer ? ranLine(r.answer.source, r.answer.model, r.answer.ms, r.answer.label) : "");
   thread.append(msg);
