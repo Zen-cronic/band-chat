@@ -603,7 +603,7 @@ function timeline(a: Arrangement): HTMLElement {
         "div",
         { class: `sec ${s.energy}`, "data-section": String(k), style: `flex:${s.bars / total}` },
         h("div", { class: "sec-bar" }, h("div", { class: "who-plays", title: s.instruments.map((i) => band.member(i).name).join(", ") }, ...INSTRUMENTS.map((i) => h("i", { class: s.instruments.includes(i) ? "in" : "" })))),
-        h("b", {}, s.name),
+        h("b", { title: s.name }, s.name),
       ),
     ),
   );

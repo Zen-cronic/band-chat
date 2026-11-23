@@ -2792,3 +2792,23 @@ body.started .stage-room {
     justify-content: center;
   }
 }
+
+/* Song timeline: each section name starts at a tick on its own section, so two short sections never read as one name */
+.timeline {
+  gap: 6px;
+}
+.sec b {
+  border-left: 2px solid var(--ink);
+  padding-left: 5px;
+  line-height: 1.1;
+}
+
+/* A loop or song card fits its bubble. In the two-column layout at landscape-phone and small-laptop widths the
+   chat column is about 390 px, so a fixed 320 px minimum pushed the card past the chat's edge, where it was cut off. */
+.part-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.part-card .grid {
+  min-width: 0;
+}
