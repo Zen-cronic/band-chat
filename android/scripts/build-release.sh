@@ -10,9 +10,16 @@ if [ -z "${BANDCHAT_KEYSTORE_PASSWORD:-}" ]; then
 fi
 export BANDCHAT_KEYSTORE BANDCHAT_KEYSTORE_PASSWORD
 cd "$here"
-: "${ANDROID_HOME:=$HOME/Library/Android/sdk}"
+# Gradle stops when ANDROID_HOME and ANDROID_SDK_ROOT name different SDKs, so a set ANDROID_SDK_ROOT is used as the default.
+: "${ANDROID_HOME:=${ANDROID_SDK_ROOT:-$HOME/Library/Android/sdk}}"
 export ANDROID_HOME
 ./gradlew :app:testDebugUnitTest :app:assembleRelease
 apk="$here/app/build/outputs/apk/release/app-release.apk"
-"$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | grep -E "SHA-256|Signer #1 certificate DN"
+# The newest build-tools has apksigner. Without one, say where the APK is instead of failing on a bad path.
+bt="$(ls "$ANDROID_HOME/build-tools" 2>/dev/null | sort -V | tail -1)" || true
+if [ -z "$bt" ] || [ ! -x "$ANDROID_HOME/build-tools/$bt/apksigner" ]; then
+  echo "APK built at $apk; no apksigner under $ANDROID_HOME/build-tools" >&2
+  exit 1
+fi
+"$ANDROID_HOME/build-tools/$bt/apksigner" verify --print-certs "$apk" | grep -E "SHA-256|Signer #1 certificate DN"
 echo "$apk"
