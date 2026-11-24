@@ -2856,3 +2856,16 @@ body.started .stage-room {
     height: max(420px, calc(100svh - 24px));
   }
 }
+
+/* Large system text: the header wraps to a second row instead of running past the edge, and a long suggestion wraps inside its chip */
+@media (min-width: 761px) {
+  .top {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+}
+.chip-btn.suggest {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
