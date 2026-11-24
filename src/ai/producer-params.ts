@@ -22,8 +22,9 @@ const MODE = { device: "only_on_device" } as const;
 // A cloud plan that takes longer than this is given up on, so the fallback can answer. The SDK's own limit is 180 s.
 export const PRODUCER_CLOUD_TIMEOUT_MS = 25_000;
 
-// The song plan shape for the built-in model: the cloud schema, tightened to what the checker accepts without
-// repairs (3 to 6 sections, whole 2-bar loops up to 16 bars), with enums instead of number ranges.
+// The song plan shape for the built-in model: the cloud schema, tightened so its plans need fewer repairs from the
+// checker (3 to 6 sections, whole 2-bar loops up to 16 bars), with enums instead of number ranges. It doesn't hold
+// the tempo, the key or the song's length of 45 to 120 seconds, so the checker can still change a plan that fits it.
 export const DEVICE_ARRANGEMENT_SCHEMA = {
   type: "object",
   properties: {

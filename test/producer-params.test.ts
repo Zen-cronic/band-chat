@@ -35,7 +35,7 @@ test("a cloud plan is given up on after 20 to 30 seconds, well before the SDK's 
   assert.ok(PRODUCER_CLOUD_TIMEOUT_MS >= 20_000 && PRODUCER_CLOUD_TIMEOUT_MS <= 30_000);
 });
 
-test("a plan inside the device schema's limits needs no repair from the checker", () => {
+test("the device schema leaves fewer repairs: a typical plan inside it needs none, but the length is still the checker's", () => {
   const sections = DEVICE_ARRANGEMENT_SCHEMA.properties.sections;
   assert.equal(sections.minItems, 3);
   assert.equal(sections.maxItems, 6);
@@ -50,6 +50,11 @@ test("a plan inside the device schema's limits needs no repair from the checker"
   };
   const check = checkArrangement(JSON.stringify(plan), { key: SEED_KEY, tempo: SEED_TEMPO, loopBars: LOOP_BARS });
   assert.equal(check.status, "ok", JSON.stringify(check.changes));
+  // Three 2-bar sections fit the schema too, but last 16 s, so the checker lengthens the song to 45 s or more.
+  const short = { ...plan, sections: plan.sections.slice(0, 3).map((s) => ({ ...s, bars: 2 })) };
+  const fixed = checkArrangement(JSON.stringify(short), { key: SEED_KEY, tempo: SEED_TEMPO, loopBars: LOOP_BARS });
+  assert.equal(fixed.status, "fixed");
+  assert.ok(fixed.seconds >= 45, `${fixed.seconds} s`);
 });
 
 // Errors shaped like Firebase AI Logic's: an AIError with the HTTP status in customErrorData, an AIError with the
