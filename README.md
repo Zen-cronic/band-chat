@@ -4,7 +4,7 @@ Text your tiny band what to play, even offline in Chrome.
 
 **Try it:** https://bandchat-hybrid-2026.web.app (Chrome on a desktop computer, no sign-in). About Jamigo: https://bandchat-hybrid-2026.web.app/about/
 
-**43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50, and the cloud model (gemini-3.5-flash-lite) scored 46 of 50: all 46 of its answers were right, and the other 4 calls failed (3 on the free tier's rate limit, 1 on a server error). The messages were written by someone who never saw the prompt. [How we measured it](#how-we-measured-it).
+**43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50, and the cloud model (gemini-3.5-flash-lite) scored 46 of 50: all 46 of its answers were right, and the other 4 calls failed (3 on the free tier's rate limit, 1 on a server error). A separate AI agent (claude-opus-5-5) wrote the 50 messages and their expected answers without seeing the app's prompt. [How we measured it](#how-we-measured-it).
 
 Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove. Message one of them, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. When you're online, the Producer turns your loop into a whole song, and you can download it as a MIDI file.
 
@@ -19,7 +19,7 @@ The model on your computer only decides **who** a message is for and **which way
 | Read the message | **On this computer**: Chrome's built-in model through Firebase AI Logic hybrid inference (`InferenceMode.PREFER_ON_DEVICE`, or `ONLY_ON_DEVICE` with "This computer only"). A JSON schema (`responseConstraint`) constrains the answer. Without the built-in model, `gemini-3.5-flash-lite` answers in the cloud | Returns the member, density, register, swing and brightness (each from -2 to 2), and a mood |
 | Write the notes | Code, in the browser (`src/music/compose.ts`) | Moves each setting's own measure the asked way: notes per bar, average pitch, share of notes off the beat, and how hard notes are played. A seed from the message picks among equally good choices, so "Another take" sounds different |
 | Check | Code (`src/music/validator.ts`) | Key, range, grid, notes per step, and clashes on the beat. The composer keeps clear of every check, and any fix would show in the chat |
-| Arrange a song | **In the cloud first**: Firebase AI Logic with the Gemini Developer API. The model name comes from Remote Config (`bandchat_producer_model`, default `gemini-3.5-flash-lite`). If the cloud can't plan it (a rate limit that waiting doesn't clear, "high demand", no connection, or no answer in 25 s) and Chrome's built-in model is ready, that model plans the song on this computer instead (`InferenceMode.ONLY_ON_DEVICE`). With "This computer only", it always does | Plans 3 to 6 sections: who plays in each, the energy, and drum fills. Code keeps the key, the tempo and a length of 45 to 120 seconds |
+| Arrange a song | **In the cloud first**: a plain cloud call through Firebase AI Logic with the Gemini Developer API (no hybrid inference mode). The model name comes from Remote Config (`bandchat_producer_model`, default `gemini-3.5-flash-lite`). If that call fails on a rate limit that waiting doesn't clear, a server error ("high demand"), no connection, or no answer in 25 s, and Chrome's built-in model is ready, the app's own code (`planSong` in `src/ai/producer-params.ts`) asks that model with `InferenceMode.ONLY_ON_DEVICE`. An App Check refusal or a bad request never falls back: the chat shows it. With "This computer only", the built-in model always plans it | Plans 3 to 6 sections: who plays in each, the energy, and drum fills. Code keeps the key, the tempo and a length of 45 to 120 seconds |
 | Sound | Code, in the browser | Tone.js with bundled samples. No AI makes audio |
 | Keep it | Code (`src/music/midi.ts`) | A standard MIDI file of the song or the loop |
 
@@ -38,7 +38,7 @@ The model on your computer only decides **who** a message is for and **which way
 Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_warm_session`, turns the start-up off.
 
 **Why each step runs where it does:**
-- **Read a message: on this computer first** (`PREFER_ON_DEVICE`, "Auto"). It's free, works offline, has no usage limit, and answers in about 1.5 s against about 3.5 s in the cloud (the cloud time was measured right after the free tier's rate limit was hit). The cloud model is more accurate (on the 46 messages both answered: cloud 46, this computer 39), and the chips that undo each change are why the device is still the default. "This computer only" (`ONLY_ON_DEVICE`) keeps every message on the computer. Sending every message to the cloud (`PREFER_IN_CLOUD`) would get 7 more of those 46 right at the cost of all of that.
+- **Read a message: on this computer first** (`PREFER_ON_DEVICE`, "Auto"). It's free, works offline in Chrome on a computer, and has no usage limit. Speed isn't the reason: this computer's median was 1.5 s, and the cloud's 3.5 s was measured right after the free tier's rate limit was hit; before the limit, the cloud's first 17 answers had a median of 0.9 s. The cloud model is more accurate (on the 46 messages both answered: cloud 46, this computer 39), and the chips that undo each change are why the device is still the default. "This computer only" (`ONLY_ON_DEVICE`) keeps every message on the computer. Sending every message to the cloud (`PREFER_IN_CLOUD`) would get 7 more of those 46 right at the cost of all of that.
 - **Arrange a song: in the cloud first.** The Producer needs the whole band at once and a longer plan. When the cloud can't plan it (a rate limit that waiting doesn't clear, "high demand", no connection, or no answer in 25 s) and Chrome's built-in model is ready, that model plans the song instead, under a tighter schema (3 to 6 sections, whole loops). The song card then says "On this computer (Gemini Nano in Chrome), after the cloud couldn't plan it". Other cloud errors, such as an App Check refusal, are shown as they are. **10 of 10 test plans needed no fix from the checker, median 6.6 s** ([how](#the-producer-on-this-computer)). Its plans are plainer than the cloud's, which is why the cloud goes first. With "This computer only", the built-in model plans every song and nothing goes to the cloud. Offline, the Producer stays off. A Remote Config switch, `bandchat_producer_fallback`, turns the fallback off.
 
 **Why the split:** an earlier version asked the on-device model to write the notes itself. It mostly copied the old part, repeated it, or wrote a plain scale. Choosing a direction is a job the model does well. Writing the music is a job code does reliably.
@@ -49,16 +49,17 @@ Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_w
 |---|---|
 | Firebase App Check | Only Jamigo can call the cloud models: reCAPTCHA Enterprise on the web, Play Integrity on Android, App Attest on iPhone, enforced for Firebase AI Logic (see [Security](#security)) |
 | Firebase AI Logic (hybrid inference, web) | Reads every message on the device, with the cloud as the fallback. Starts Chrome's model download on the first Play (`initializeDeviceModel`). Arranges songs in the cloud, with Chrome's built-in model (`ONLY_ON_DEVICE`) when the cloud can't or "This computer only" is on |
-| Firebase AI Logic (Android SDK, hybrid) | In the Android app, the same jobs: `PREFER_ON_DEVICE` for messages, the cloud for songs |
+| Firebase AI Logic (Android SDK, hybrid) | In the Android app, the same jobs: `PREFER_ON_DEVICE` for messages, the cloud for songs. The on-device half is untested on a phone: our Pixel 8a has no Gemini Nano |
 | Firebase AI Logic (iOS SDK) | In the iPhone app: Apple's on-device model (`.systemModel()`) picks who and the mood on the phone; gemini-3.5-flash-lite reads the settings and arranges songs in the cloud |
 | Firebase Remote Config | Holds both cloud model names (web, Android and iPhone) and the web app's feature switches (a published template), so they can change without a release. The iPhone app uses a newly fetched name from its next launch, so a reply always names the model that answered |
-| Firebase Performance Monitoring | One trace per reply (`band_edit`) and per song plan (`band_produce`), tagged with where it ran. It shows the on-device half, which AI monitoring can't see. No message text is attached (`src/ai/trace.ts`) |
+| Firebase Performance Monitoring | Web app only (the phone apps send no traces). One trace per reply (`band_edit`) and per song plan (`band_produce`), tagged with where it ran. It shows the on-device half, which AI monitoring can't see. No message text is attached (`src/ai/trace.ts`) |
 | AI monitoring (Firebase console) | Requests, latency and errors for the cloud half |
-| Firebase Hosting | Serves the web app at https://bandchat-hybrid-2026.web.app and its About page at /about/ |
+| Firebase Hosting | Serves the web app at https://bandchat-hybrid-2026.web.app and its About page at /about/. A service worker keeps the app's own files, so a reload with no signal still opens it in Chrome (`src/sw/offline.ts`); it never stores a model, Firebase or App Check call |
 
 Not used, on purpose:
 - Authentication and Firestore: there are no accounts and no database.
 - Cloud Storage and Analytics.
+- gemini-4-hydrogen: its free tier allows about 20 requests a day per project, too few for a band that answers every message. The code refuses any hydrogen model name, even from Remote Config.
 
 ## Security
 
@@ -100,7 +101,7 @@ The Android app shows the same band and chat in a WebView. The app itself makes 
 
 ## How we measured it
 
-`eval/edit-requests/` holds 50 messages written by a separate author. The author worked from a short spec (the four settings, the band and the labelling rules) and never saw the prompt or the word list. The mix:
+`eval/edit-requests/` holds 50 messages written by a separate AI agent (claude-opus-5-5, recorded in `cases.json`), with the expected answer for each. It worked from a short spec (the four settings, the band and the labelling rules) and never saw the app's prompt or the word list. The mix:
 - 20 plain edits ("@gus can you hit a bit harder"),
 - 15 everyday scenes ("gus play it like a lazy sunday doing laundry"),
 - 10 negations and complaints ("the bass is kinda drowning out the melody"),

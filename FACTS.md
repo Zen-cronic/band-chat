@@ -19,7 +19,7 @@ The word list is run fresh from `src/ai/keywords.ts` on every test run. It isn't
 | F11 | Apple's model picking the member on all 50, first then second prompt | 46/50, then 50/50 | the two iOS files |
 | F12 | Song plans from Chrome's built-in model (the Producer's fallback) that the checker left unchanged, and their median time | 10/10, 6.6 s | `eval/producer-device/results/2026-11-24-producer-device.json`, checked with `checkArrangement` in the test |
 | F13 | On the 46 messages both answered: right member and direction in the cloud, then on this computer, and the same for everyday scenes | 46/46 and 39/46, scenes 12/12 and 8/12 | `2026-11-22-cloud.json`, `2026-11-22-on-device.json` |
-| F14 | The test messages: plain edits, everyday scenes, negations and complaints, and messages for the whole band | 20, 15, 10, 5 of 50 | `eval/edit-requests/cases.json` |
+| F14 | The test messages, written by a separate AI agent (claude-opus-5-5) that never saw the app's prompt: plain edits, everyday scenes, negations and complaints, and messages for the whole band | 20, 15, 10, 5 of 50 | `eval/edit-requests/cases.json` |
 
 F10 counts only the messages whose member the model decides. The app sets the member in code when a message starts with "@name" or "name:" (`parseMessage` in `src/chat-words.ts`), as 7 of the 50 do. The model decides the other 43, including messages that open with a plain name or part, like "gus play it like a lazy sunday doing laundry". The test picks the 43 with the same `parseMessage`.
 

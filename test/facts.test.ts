@@ -17,6 +17,9 @@ const load = (label: string): Saved => JSON.parse(readFileSync(`${dir}/results/$
 const readme = readFileSync("README.md", "utf8");
 const facts = readFileSync("FACTS.md", "utf8");
 const n = cases.length;
+// Who wrote the messages, as cases.json records it: "independent case-author agent (claude-opus-5-5)".
+const writtenBy: string = JSON.parse(readFileSync(`${dir}/cases.json`, "utf8")).writtenBy;
+const author = /\(([^)]+)\)/.exec(writtenBy)?.[1] ?? writtenBy;
 const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
 const count = <T>(xs: T[], f: (x: T) => unknown) => xs.filter(f).length;
 
@@ -110,7 +113,7 @@ const claims: Claim[] = [
     readme: [
       `with a median of ${secs(device.median)}`,
       `replies take about ${secs(device.median)}`,
-      `answers in about ${secs(device.median)} against about ${secs(cloud.median)} in the cloud`,
+      `this computer's median was ${secs(device.median)}, and the cloud's ${secs(cloud.median)} was measured right after the free tier's rate limit was hit`,
     ],
   },
   { id: "F4", number: `${words.pass}/${n}`, readme: [`a word list scored ${words.pass} of ${n}`] },
@@ -143,7 +146,10 @@ const claims: Claim[] = [
       `${fromSecondPass} of the ${cloud.sum.valid} answers come from a second pass`,
       `The first pass's ${firstPassIds.size} answers had a median of ${secs(firstPassMedian)}`,
     ],
-    readme: [`| Median time | ${secs(device.median)} | instant | ${secs(cloud.median)} |`],
+    readme: [
+      `| Median time | ${secs(device.median)} | instant | ${secs(cloud.median)} |`,
+      `before the limit, the cloud's first ${firstPassIds.size} answers had a median of ${secs(firstPassMedian)}`,
+    ],
   },
   {
     id: "F9",
@@ -195,8 +201,9 @@ const claims: Claim[] = [
   {
     id: "F14",
     number: `${groupSize("plain")}, ${groupSize("scene")}, ${groupSize("indirect")}, ${groupSize("band")} of ${n}`,
+    row: [`written by a separate AI agent (${author}) that never saw the app's prompt`],
     readme: [
-      `holds ${n} messages written by a separate author`,
+      `holds ${n} messages written by a separate AI agent (${author}, recorded in \`cases.json\`)`,
       `- ${groupSize("plain")} plain edits`,
       `- ${groupSize("scene")} everyday scenes`,
       `- ${groupSize("indirect")} negations and complaints`,
@@ -281,4 +288,11 @@ test("two of the first prompt's 4 member misses start with @gus, which code over
   assert.deepEqual(v1Misses.filter((s) => unnamed.has(s.id)).map((s) => s.id), ["scene-05", "scene-09"]);
   assert.ok(readme.includes(`Two of the ${v1Misses.length} misses started with "@gus"`));
   assert.ok(readme.includes("The other two started with a plain name or part"));
+});
+
+test("the README and FACTS.md say an AI agent wrote the test messages, as cases.json records, never an unnamed person", () => {
+  assert.match(writtenBy, /agent/);
+  assert.equal(author, "claude-opus-5-5");
+  assert.ok(readme.includes(`A separate AI agent (${author}) wrote the ${n} messages and their expected answers without seeing the app's prompt.`));
+  for (const text of [readme, facts]) assert.ok(!/someone (who|else)|separate author/i.test(text), "an unnamed author is back");
 });
