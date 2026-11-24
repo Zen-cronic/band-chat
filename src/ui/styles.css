@@ -2879,3 +2879,96 @@ body.started .stage-room {
   white-space: normal;
   text-align: left;
 }
+
+/* The @ list: opens above the composer, as wide as it, so it can't run past either edge */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.composer {
+  position: relative;
+}
+.mention-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 30;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-lg);
+  box-shadow: 0 6px 0 var(--ink);
+  animation: rise var(--t-base) var(--ease-out);
+}
+.mention-list.below {
+  bottom: auto;
+  top: calc(100% + 10px);
+}
+.mention-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 12px 6px 6px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.mention-option[aria-selected="true"] {
+  background: var(--notice);
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.mention-face {
+  flex: none;
+  width: 52px;
+  display: flex;
+  justify-content: center;
+}
+.mention-face .avatar {
+  width: 36px;
+  height: 36px;
+}
+.mention-face .faces.small .avatar {
+  width: 22px;
+  height: 22px;
+  margin-right: -8px;
+}
+.mention-face .faces.small .avatar:last-child {
+  margin-right: 0;
+}
+.mention-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.2;
+}
+.mention-name {
+  font: 800 17px/1.1 var(--display);
+}
+.mention-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.mention-tag {
+  flex: none;
+  font: 500 11px var(--mono);
+  color: var(--ink-2);
+}
+@media (max-width: 380px) {
+  .mention-tag {
+    display: none;
+  }
+}

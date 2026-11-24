@@ -6,6 +6,7 @@ import { warmDeviceModel, warmSession } from "./ai/intent.ts";
 import { nativeAI } from "./ai/native-bridge.ts";
 import { featureOn } from "./ai/models.ts";
 import { characterSvg, figureSvg, producerSvg } from "./ui/characters.ts";
+import { mentionMenu } from "./ui/mention-menu.ts";
 import { BAND, LOOP_BARS } from "./music/seed.ts";
 import { INSTRUMENTS, STEPS_PER_BAR, keyName, type Instrument } from "./music/theory.ts";
 import type { Arrangement, Part } from "./music/schema.ts";
@@ -732,6 +733,7 @@ async function send(text: string) {
   }
   busy = true;
   input.value = "";
+  mentions.close();
   markStep(t);
   document.body.classList.remove("fresh");
   thread.querySelectorAll(".msg.welcome").forEach((el) => el.remove());
@@ -781,6 +783,14 @@ composer.addEventListener("submit", (e) => {
   e.preventDefault();
   void send(input.value);
 });
+
+// Typing "@" at the start of a message lists who can be tagged: the four players, everyone, and the Producer.
+const mentions = mentionMenu(
+  input,
+  (o) => (o.target === "producer" ? producerAvatar() : o.target === "everyone" ? bandFaces() : avatar(o.target)),
+  (o) => (o.target === "producer" && !navigator.onLine ? "Needs the internet" : o.role),
+);
+composer.append(mentions.list, mentions.status);
 
 const chat = h(
   "section",
