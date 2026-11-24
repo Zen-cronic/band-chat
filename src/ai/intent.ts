@@ -1,6 +1,7 @@
 // Reads a message on this computer: Chrome's built-in model, through Firebase AI Logic hybrid inference,
 // answers with an edit request constrained by a JSON schema. It falls back to the cloud model when the
-// built-in model isn't there (or always uses one side, if asked).
+// built-in model isn't there (or always uses one side, if asked). In "Auto", a message the built-in model fails on
+// is read once in the cloud, and the reply says so.
 
 import { getGenerativeModel, InferenceMode, type GenerativeModel } from "firebase/ai";
 import { ai } from "./firebase.ts";
@@ -9,6 +10,8 @@ import { editPrompt, editSchema, iphoneWhoPrompt, readEdit } from "./intent-prom
 import { onDeviceStatus, type JamMode } from "./jam.ts";
 import { cloudQueue, type WaitListener } from "./cloud-queue.ts";
 import { nativeAI } from "./native-bridge.ts";
+import { readWithRetry } from "./edit-retry.ts";
+import { describeError } from "./describe-error.ts";
 
 export interface EditAnswer {
   raw: string;
@@ -17,6 +20,7 @@ export interface EditAnswer {
   ms: number;
   label?: string; // a full where-it-ran line, when one sentence can't say it (the iPhone split)
   cloud?: boolean; // the iPhone split: the cloud half answered too
+  retried?: boolean; // Chrome's model failed on it, so the cloud read it ("Auto" only)
 }
 
 const CREATE_OPTIONS = {
@@ -62,15 +66,27 @@ export async function askEdit(message: string, mode: JamMode, onWait?: WaitListe
   const { model, cloud } = await editModel(mode);
   // Calls that will go to the cloud wait their turn under the free tier's limit. On-device calls never wait.
   const goesToCloud = mode === "only_in_cloud" || (mode === "prefer_on_device" && (await onDeviceStatus()) !== "available");
-  const call = () => model.generateContent(editPrompt(message));
-  const result = goesToCloud ? await cloudQueue.run(call, onWait) : await call();
-  const source = result.response.inferenceSource === "on_device" ? "on_device" : "in_cloud";
-  return {
-    raw: result.response.text(),
-    source,
-    model: source === "on_device" ? "Gemini Nano in Chrome" : cloud,
-    ms: Math.round(performance.now() - started),
+  const prompt = editPrompt(message);
+  const read = async (m: GenerativeModel) => {
+    const response = (await m.generateContent(prompt)).response;
+    return { raw: response.text(), source: response.inferenceSource === "on_device" ? ("on_device" as const) : ("in_cloud" as const) };
   };
+  // "Auto": if this computer's model fails on the message, the cloud reads it once (online only). The routing is
+  // readWithRetry in edit-retry.ts.
+  const route = await readWithRetry(mode === "prefer_on_device", !goesToCloud, {
+    first: () => (goesToCloud ? cloudQueue.run(() => read(model), onWait) : read(model)),
+    cloud: async () => cloudQueue.run(async () => read((await editModel("only_in_cloud")).model), onWait),
+    ranOnDevice: (a) => a.source === "on_device",
+    readable: (a) => readEdit(a.raw) !== undefined,
+    online: () => navigator.onLine,
+    warn: (what, e) => console.warn(what, describeError(e)),
+  });
+  const { raw, source } = route.answer;
+  const ms = Math.round(performance.now() - started);
+  if (route.via === "cloud-after-device") {
+    return { raw, source: "in_cloud", model: cloud, ms, label: `In the cloud (${cloud}), after this computer's model didn't answer`, retried: true };
+  }
+  return { raw, source, model: source === "on_device" ? "Gemini Nano in Chrome" : cloud, ms };
 }
 
 // Starts (and if needed downloads) Chrome's built-in model for this mode. Must run after a user gesture,

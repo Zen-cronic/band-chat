@@ -1,7 +1,7 @@
 import "./ui/styles.css";
 import { Band, editWords, noReplyLine, parseMessage, producerRequest, replyFor, replyFrom, type DirectResult, type PartChange, type ProducerResult } from "./band.ts";
 import { NO_EDIT, SETTINGS } from "./music/compose.ts";
-import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type OnDeviceStatus } from "./ai/jam.ts";
+import { onDeviceStatus, shouldWarm, statusWords, type JamMode, type LastReply, type OnDeviceStatus } from "./ai/jam.ts";
 import { warmDeviceModel, warmSession } from "./ai/intent.ts";
 import { nativeAI } from "./ai/native-bridge.ts";
 import { featureOn } from "./ai/models.ts";
@@ -175,15 +175,24 @@ async function warmSessionIfReady() {
 
 let deviceStatus: OnDeviceStatus = "unsupported";
 let statusOverride: OnDeviceStatus | undefined;
+// Where the latest reply ran, for the header. Cleared when the connection changes: then the header says where the
+// next reply will run.
+let lastReply: LastReply | undefined;
+function noteReply(source: LastReply) {
+  lastReply = source;
+  void refreshStatus();
+}
 async function refreshStatus() {
   deviceStatus = statusOverride ?? (await onDeviceStatus());
   const local = deviceStatus === "available";
   const offline = !navigator.onLine;
-  statusEl.classList.toggle("local", local);
+  // The iPhone app keeps its own header words; the latest reply's source is for Chrome's header.
+  const last = nativeAI() ? undefined : lastReply;
+  statusEl.classList.toggle("local", last ? last === "on_device" : local);
   statusEl.classList.toggle("offline", offline);
-  statusText.textContent = statusWords(deviceStatus, offline, warmProgress, nativeAI()?.onDevice ? "split" : nativeAI() ? "cloud" : false);
-  // Keep the reason in view after a failed download start, until the model turns up.
-  if (warmFailed && !offline && !local) statusText.textContent = WARM_FAILED;
+  statusText.textContent = statusWords(deviceStatus, offline, warmProgress, nativeAI()?.onDevice ? "split" : nativeAI() ? "cloud" : false, last);
+  // Keep the reason in view after a failed download start, until the model turns up or a reply says more.
+  if (warmFailed && !offline && !local && (!last || last === "in_cloud")) statusText.textContent = WARM_FAILED;
   produceBtn.disabled = offline;
   producer.classList.toggle("off", offline);
   produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
@@ -269,7 +278,7 @@ const more = h(
     h(
       "ul",
       {},
-      h("li", {}, "Chrome's built-in model reads each message on this computer. Without it, gemini-3.5-flash-lite reads it in the cloud. Every reply says which."),
+      h("li", {}, "Chrome's built-in model reads each message on this computer. Without it, or when it fails on a message, gemini-3.5-flash-lite reads it in the cloud. Every reply says which."),
       h("li", {}, "Code writes every note. No AI makes the sound."),
       h("li", {}, `To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud. If the cloud is busy, slow or out of reach and Chrome's built-in model is ready, that model plans it on this computer. With “This computer only”, it always does, and nothing goes to the cloud.`),
       h("li", {}, "No account and no database. A song request, or a message the cloud reads, can be kept in the project's logs for up to 30 days."),
@@ -741,6 +750,8 @@ async function send(text: string) {
       setFace("producer", r.check?.arrangement ? "happy" : "idle");
       // A plan from this computer after the cloud couldn't plan it counts the cloud's try too: the request went there.
       if (!r.cached && r.model) countReply(r.source ?? "in_cloud", r.cloud);
+      if (r.error) noteReply("failed");
+      else if (!r.cached && r.model) noteReply(r.source ?? "in_cloud");
       producerReply(r);
       setTimeout(() => setFace("producer", "idle"), 2400);
       return;
@@ -753,7 +764,8 @@ async function send(text: string) {
     react(who, started ? "idle" : "sleep");
     const answered = r.changes.map((c) => c.member.instrument);
     if (answered.length) react(answered, "happy", 2400);
-    countReply(r.answer?.source, r.answer?.cloud);
+    if (!r.error) countReply(r.answer?.source, r.answer?.cloud);
+    noteReply(r.error || !r.answer ? "failed" : r.answer.source);
     directReply(r);
     if (!engine.playing && !hintedPlay) {
       hintedPlay = true;
@@ -861,8 +873,12 @@ for (const [who, line, msg] of WELCOME) {
 }
 document.body.classList.add("fresh");
 void refreshStatus();
-window.addEventListener("online", () => void refreshStatus());
-window.addEventListener("offline", () => void refreshStatus());
+const connectionChanged = () => {
+  lastReply = undefined;
+  void refreshStatus();
+};
+window.addEventListener("online", connectionChanged);
+window.addEventListener("offline", connectionChanged);
 // The on-device model can finish downloading in the background (Chrome, or the phone's system), so look again when the
 // page comes back into view, and once a minute while it isn't here yet.
 document.addEventListener("visibilitychange", () => {

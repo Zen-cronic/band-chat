@@ -25,7 +25,8 @@ The model on your computer only decides **who** a message is for and **which way
 
 - **What was heard:** each reply shows it as chips ("Busier", "Lower", "Mood: calm"). Tap a chip to take that change back out.
 - **The reply line:** code writes it from those chips, so it never claims a change the notes don't make.
-- **Where it ran:** each reply says, for example "On this computer, Gemini Nano in Chrome, 1.5 s" or "In the cloud, gemini-3.5-flash-lite, 1.6 s". This comes from the SDK's `inferenceSource`. The 43/50 was measured on Chrome's default Gemini Nano with no flags turned on.
+- **Where it ran:** each reply says, for example "On this computer, Gemini Nano in Chrome, 1.5 s" or "In the cloud, gemini-3.5-flash-lite, 1.6 s". This comes from the SDK's `inferenceSource`, and the header follows the latest reply: "On this computer", "In the cloud", or "No reply that time". The 43/50 was measured on Chrome's default Gemini Nano with no flags turned on.
+- **If this computer's model fails on a message** (in "Auto", online), the cloud reads it once, and the reply says "In the cloud (gemini-3.5-flash-lite), after this computer's model didn't answer". It counts as a cloud reply. With "This computer only", nothing goes to the cloud.
 
 **The first message is quick too.** Chrome's built-in model takes several seconds to start after it has sat unused. Jamigo starts it in the background when you press Play (on this computer only, never in the cloud, and not counted as a reply). Measured on the same Mac after the model had been unused for 6 minutes:
 

@@ -102,6 +102,7 @@ export class Band {
         inference_source: err ? "failed" : (a?.source ?? "failed"),
         mode: this.mode,
         member: named ?? "unnamed",
+        ...(a?.retried ? { cloud_retry: "after_device_failed" } : {}),
       }));
       result.answer = answer;
       const edit = readEdit(answer.raw);

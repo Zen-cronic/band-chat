@@ -38,7 +38,7 @@ export const COPY: Record<string, Copy[]> = {
     ],
     [`"Offline. Replies are back when you are."`, `"No signal, and this phone has no on-device model. The band keeps playing; send again when you're back online."`, 1],
     [
-      `"Chrome's built-in model reads each message on this computer. Without it, gemini-3.5-flash-lite reads it in the cloud. Every reply says which."`,
+      `"Chrome's built-in model reads each message on this computer. Without it, or when it fails on a message, gemini-3.5-flash-lite reads it in the cloud. Every reply says which."`,
       `"On phones with Gemini Nano, each message is read on the phone first, through Firebase AI Logic's Android hybrid SDK. Elsewhere gemini-3.5-flash-lite reads it in the cloud. Every reply says which."`,
       1,
     ],

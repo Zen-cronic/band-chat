@@ -23,11 +23,20 @@ export async function onDeviceStatus(): Promise<OnDeviceStatus> {
   }
 }
 
+// Where the latest reply actually ran (from its inferenceSource), or that it failed. Before the first reply, and again
+// after the connection changes, the header says where the next reply will run instead.
+export type LastReply = "on_device" | "in_cloud" | "failed";
+
 // Words for the header pill. Kept here so they can be tested without a browser.
-export function statusWords(status: OnDeviceStatus, offline: boolean, progress?: number, inApp: false | "cloud" | "split" = false): string {
+// After a reply they follow where it ran, never only whether the built-in model is there: "On this computer" never
+// sits next to a reply that failed or that the cloud answered.
+export function statusWords(status: OnDeviceStatus, offline: boolean, progress?: number, inApp: false | "cloud" | "split" = false, last?: LastReply): string {
   if (inApp) return offline ? "Offline, the band still plays" : inApp === "split" ? "On iPhone and in the cloud" : "Read in the cloud";
+  if (progress !== undefined && progress < 1 && status !== "available") return `Getting this computer's model ready, ${Math.floor(progress * 100)}%`;
+  if (last === "failed") return offline ? "Offline" : "No reply that time";
+  if (last === "in_cloud") return offline ? "Offline" : "In the cloud";
+  if (last === "on_device") return offline ? "Offline, on this computer" : "On this computer";
   if (status === "available") return offline ? "Offline, on this computer" : "On this computer";
-  if (progress !== undefined && progress < 1) return `Getting this computer's model ready, ${Math.floor(progress * 100)}%`;
   if (offline) return "Offline";
   if (status === "downloading") return "Model downloading";
   if (status === "downloadable") return "Using the cloud for now";
