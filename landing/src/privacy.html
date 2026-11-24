@@ -26,7 +26,7 @@
 
     <main id="main" class="doc wrap">
       <h1>What's sent and stored</h1>
-      <p class="lead">Jamigo has no accounts and keeps no copy of your messages or songs.</p>
+      <p class="lead">Jamigo has no accounts and no database. What goes to the cloud is listed below, including what is logged.</p>
 
       <h2>Stays on your computer</h2>
       <ul>
@@ -41,11 +41,17 @@
         <li>When you ask for a song: the key, the tempo, a description of each member's part, and your request. The Producer uses them to plan the sections.</li>
         <li>Both go through Firebase AI Logic to Google's Gemini API, under the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</li>
         <li>Firebase App Check (reCAPTCHA Enterprise) checks that these requests come from the real app.</li>
+        <li>Firebase AI monitoring is on for this project, so these cloud requests and their answers can be kept in the project's Cloud Logging for up to 30 days. Only the developer can see them.</li>
       </ul>
 
       <h2>Not collected</h2>
       <ul>
-        <li>No sign-in, no analytics and no database.</li>
+        <li>No sign-in and no database.</li>
+      </ul>
+
+      <h2>Measured</h2>
+      <ul>
+        <li>Firebase Performance Monitoring records how long each reply took and where it ran (on this computer or in the cloud), never what you wrote.</li>
       </ul>
 
       <p><a class="btn" href="{{BASE}}">Back to Jamigo</a></p>

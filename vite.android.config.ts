@@ -42,7 +42,6 @@ export const COPY: Record<string, Copy[]> = {
       `"On phones with Gemini Nano, each message is read on the phone first, through Firebase AI Logic's Android hybrid SDK. Elsewhere gemini-3.5-flash-lite reads it in the cloud. Every reply says which."`,
       1,
     ],
-    [`"No account, nothing stored. Your loop stays in this tab until you download it."`, `"No account, nothing stored. Your loop stays in this app until you share it."`, 1],
     [`"They play what you ask, even with no signal."`, `"They play what you ask."`, 1],
   ],
   "src/ai/describe-error.ts": [

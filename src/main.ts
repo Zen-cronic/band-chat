@@ -267,7 +267,7 @@ const more = h(
       h("li", {}, "Chrome's built-in model reads each message on this computer. Without it, gemini-3.5-flash-lite reads it in the cloud. Every reply says which."),
       h("li", {}, "Code writes every note. No AI makes the sound."),
       h("li", {}, "To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud."),
-      h("li", {}, "No account, nothing stored. Your loop stays in this tab until you download it."),
+      h("li", {}, "No account and no database. A song request, or a message the cloud reads, can be kept in the project's logs for up to 30 days."),
     ),
   ),
 );
@@ -287,7 +287,7 @@ if (nativeAI()) {
         : "On a phone, each message is read in the cloud by gemini-3.5-flash-lite, through Firebase AI Logic. Every reply says so."),
       h("li", {}, "Code writes and plays every note on the phone. With no signal, the band still plays and still picks up who you mean and the mood."),
       h("li", {}, "To plan a song, the Producer sends the band's notes to the cloud."),
-      h("li", {}, "No account, nothing stored. Your loop stays on the phone until you save it."),
+      h("li", {}, "No account and no database. A song request, or a message the cloud reads, can be kept in the project's logs for up to 30 days."),
     ),
   );
 }
