@@ -82,8 +82,8 @@ Every reply says which part ran where.
 
 **Why it's split, in numbers** (the same 50 messages as above):
 - Apple's model read the full request (member and settings) right 30 of 50 times, then 18 of 50 with a second prompt. That's too few, so the settings come from the cloud.
-- Picking the member is what it does well. On the messages where the model actually decides, those that don't start with a name, it was right **9 of 9 in both runs**. A message that starts with a name ("@gus ...") is matched in code before any model sees it.
-- Across all 50 messages the first prompt got 46 of 50 members right, below the 48 we had set as the bar, and all 4 misses started with a name. The second prompt got 50 of 50. It was written and fixed before its own run, and we chose it for the app **after seeing both runs**.
+- Picking the member is what it does well. On the 43 messages the model decides (all but the 7 that start with "@name", whose bandmate code sets), it was right **41 of 43 with the first prompt and 43 of 43 with the second**.
+- Across all 50 messages the first prompt got 46 of 50 members right, below the 48 we had set as the bar. Two of the 4 misses started with "@gus", where code sets the bandmate anyway. The other two started with a plain name or part ("gus play it like ...", "drums, it's an hour before ..."), which code doesn't match. The second prompt got 50 of 50. It was written and fixed before its own run, and we chose it for the app **after seeing both runs**.
 
 ## On Android
 

@@ -7,6 +7,7 @@ import { scoreRun, scoreEdits, summarize, median, type EditCase, type CaseRun } 
 import { keywordEdit } from "../src/ai/keywords.ts";
 import { checkArrangement } from "../src/music/validator.ts";
 import { producerCases } from "../src/eval/producer-cases.ts";
+import { parseMessage } from "../src/chat-words.ts";
 
 const dir = "eval/edit-requests";
 const cases: EditCase[] = JSON.parse(readFileSync(`${dir}/cases.json`, "utf8")).cases;
@@ -29,10 +30,9 @@ const iosV2 = run("2026-11-22-ios-retest");
 // The word list is run fresh from today's code, not read from a file.
 const words = summarize(scoreEdits(cases, cases.map((c) => keywordEdit(c.message))));
 
-// "A name up front", as defined before the split re-score: a message that opens with a bandmate's name, their part
-// ("drums", "keys", ...) or "everyone". The other messages are the ones the model alone decides.
-const nameFirst = /^@?(gus|nell|otis|wren|everyone|drums|bass|keys|melody)\b/i;
-const unnamed = new Set(cases.filter((c) => !nameFirst.test(c.message.trim())).map((c) => c.id));
+// The messages whose member the model decides: the app sets the member in code only for "@name ..." and "name: ...",
+// so these are the ones the app's own parseMessage finds no name in.
+const unnamed = new Set(cases.filter((c) => parseMessage(c.message).target === undefined).map((c) => c.id));
 // The Producer's on-device half: each saved plan re-checked by today's checker against its own case.
 const producerRun: { runs: { id: string; raw?: string; source?: string; ms: number }[] } = JSON.parse(
   readFileSync("eval/producer-device/results/2026-11-24-producer-device.json", "utf8"),
@@ -57,7 +57,7 @@ const claims: { id: string; value: string; readme: string }[] = [
   { id: "F7", value: `${device.sum.sameMoved}/${device.sum.sameLabels}`, readme: "| Settings moved that should have been left alone | 16/47 | 0/47 | 0/47 |" },
   { id: "F8", value: `${(cloud.median / 1000).toFixed(1)} s`, readme: "| Median time | 1.5 s | instant | 3.5 s |" },
   { id: "F9", value: `${iosV1.sum.pass}/50 then ${iosV2.sum.pass}/50`, readme: "right 30 of 50 times, then 18 of 50 with a second prompt" },
-  { id: "F10", value: `${memberRightUnnamed(iosV1.scores)} and ${memberRightUnnamed(iosV2.scores)}`, readme: "**9 of 9 in both runs**" },
+  { id: "F10", value: `${memberRightUnnamed(iosV1.scores)} and ${memberRightUnnamed(iosV2.scores)}`, readme: "**41 of 43 with the first prompt and 43 of 43 with the second**" },
   { id: "F12", value: `${producerUnchanged}/${producerRun.runs.length}, ${(producerMedian / 1000).toFixed(1)} s`, readme: "**10 of 10 test plans needed no fix from the checker, median 6.6 s**" },
   { id: "F11", value: `${iosV1.sum.memberRight}/50 then ${iosV2.sum.memberRight}/50`, readme: "the first prompt got 46 of 50 members right" },
 ];
@@ -72,7 +72,7 @@ const expected: Record<string, string> = {
   F7: "16/47",
   F8: "3.5 s",
   F9: "30/50 then 18/50",
-  F10: "9/9 and 9/9",
+  F10: "41/43 and 43/43",
   F11: "46/50 then 50/50",
   F12: "10/10, 6.6 s",
 };
@@ -87,5 +87,13 @@ for (const c of claims) {
 
 test("the scene group has 15 messages and the left-alone count covers 47 settings", () => {
   assert.equal(device.sum.byGroup.scene.n, 15);
-  assert.equal(unnamed.size, 9);
+  assert.equal(device.sum.sameLabels, 47);
+});
+
+test("the model decides the member on 43 of the 50 messages; code sets it for the 7 that start with @name", () => {
+  assert.equal(unnamed.size, 43);
+  assert.deepEqual(
+    cases.filter((c) => !unnamed.has(c.id)).map((c) => c.id),
+    ["plain-01", "plain-10", "plain-16", "scene-01", "scene-06", "scene-10", "indirect-01"],
+  );
 });

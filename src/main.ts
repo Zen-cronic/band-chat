@@ -326,7 +326,7 @@ function measuredBody(): HTMLElement {
     { class: "measured-body" },
     h("p", { class: "more-title" }, "Measured"),
     nativeAI()
-      ? h("p", {}, "On iPhone, Apple's model picked the right bandmate 9 of 9 times on test messages that don't start with a name.")
+      ? h("p", {}, "On iPhone, Apple's model picked the right bandmate in 43 of 43 test messages that don't start with @name.")
       : h("p", {}, h("b", {}, "43 of 50"), " test messages read right on this computer. A keyword list got 14 of 50."),
     h("p", {}, h("a", { href: `${REPO_URL}#how-we-measured-it`, target: "_blank", rel: "noopener" }, "How we measured it")),
     line,

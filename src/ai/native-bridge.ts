@@ -10,7 +10,7 @@
 //     share?(name, base64, mime): Promise<unknown>   // hands a file to the system share sheet (iPhone)
 //   }
 // On iPhone the read is split. Apple's on-device model (through Firebase AI Logic) picks who the message is for and
-// the mood ("who"): 9 of 9 right on messages without a name up front (see the README). How the settings move is read in the cloud
+// the mood ("who"): right on 43 of 43 test messages that don't start with "@name" (see the README). How the settings move is read in the cloud
 // ("edit"), because Apple's model got that right only 18 and 30 of 50 times. Code writes and plays every note.
 
 export interface NativeAI {
