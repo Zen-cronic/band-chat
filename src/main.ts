@@ -888,6 +888,13 @@ setInterval(() => {
   if (deviceStatus !== "available" && document.visibilityState === "visible" && !warming) void refreshStatus();
 }, 60_000);
 
+// Web only: a service worker keeps the app's own files, so a reload with no signal still opens it in Chrome.
+// It never stores a model, Firebase or App Check call (src/sw/offline.ts). The phone apps load from their own bundle.
+// The phone builds serve from another base ("./" on iPhone, "/assets/web/" on Android), so this is dropped from them.
+if (import.meta.env.PROD && import.meta.env.BASE_URL === "/" && !nativeAI() && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => void navigator.serviceWorker.register("/sw.js").catch(() => undefined));
+}
+
 // For screenshots and manual testing.
 (window as unknown as { bandChat: unknown }).bandChat = { band, send, refreshStatus, status: () => deviceStatus };
 

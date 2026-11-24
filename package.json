@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite --port 5419 --strictPort",
-    "build": "tsc --noEmit && vite build && node landing/build.mjs --out dist/about && node scripts/check-no-debug-token.ts dist",
+    "build": "tsc --noEmit && vite build && node landing/build.mjs --out dist/about && node scripts/write-sw.ts dist && node scripts/check-no-debug-token.ts dist",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/*.test.ts\"",
     "screens": "node scripts/screens.mjs",
