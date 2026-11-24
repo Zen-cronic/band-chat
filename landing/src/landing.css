@@ -1477,7 +1477,7 @@ section {
   flex: none;
 }
 
-.placeholder {
+.maker-line {
   font: 700 var(--fs-h3) / 1.3 var(--display);
   border: 2px solid var(--ink);
   background: var(--surface);
@@ -1676,7 +1676,7 @@ section {
     flex: 1 1 100%;
   }
 
-  .placeholder {
+  .maker-line {
     padding: var(--s-5);
   }
 

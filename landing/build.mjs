@@ -30,6 +30,11 @@ const { replyFor, editWords } = await import(path.join(src, "chat-words.ts"));
 const { midiFileName } = await import(path.join(src, "music/midi.ts"));
 const { LENGTH_STEPS, STEPS_PER_BAR } = await import(path.join(src, "music/theory.ts"));
 
+// The maker's line, in the maker's own words. Until there is one, the page has no maker section at all: no placeholder
+// text ever ships. Set it to the exact sentence the maker supplies.
+const MAKER_LINE = "";
+const escapeHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 const BAND = [
   { id: "drums", name: "Gus", role: "Drums" },
   { id: "bass", name: "Nell", role: "Bass" },
@@ -151,7 +156,17 @@ const replace = {
   HEADS: heads,
   GUS_HEAD: `<span class="head avatar">${characterSvg("drums", "Gus")}</span>`,
   GUS_HEAD_THINK: characterSvg("drums", "Gus"),
-  WREN_HEAD: `<span class="st-happy">${characterSvg("lead", "Wren")}</span>`,
+  MAKER: MAKER_LINE
+    ? `      <section class="maker" aria-label="From the maker">
+        <div class="wrap">
+          <div class="maker-row">
+            <span class="maker-head" aria-hidden="true"><span class="st-happy">${characterSvg("lead", "Wren")}</span></span>
+            <blockquote class="maker-line">${escapeHtml(MAKER_LINE)}</blockquote>
+          </div>
+        </div>
+      </section>
+`
+    : "",
   ROLL: roll(),
   PRODUCER: producerSvg(),
   HERO_MSG: `<span class="at">@gus</span> ${MESSAGE.replace(/^@gus /, "")}`,

@@ -1,6 +1,6 @@
 # Jamigo
 
-Text your tiny band what to play, even with no signal.
+Text your tiny band what to play, even offline in Chrome.
 
 **Try it:** https://bandchat-hybrid-2026.web.app (Chrome on a desktop computer, no sign-in). About Jamigo: https://bandchat-hybrid-2026.web.app/about/
 

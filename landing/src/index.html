@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Jamigo: text your tiny band</title>
-    <meta name="description" content="Text your tiny band what to play, even with no signal. A group chat with a cartoon band in Chrome." />
+    <meta name="description" content="Text your tiny band what to play, even offline in Chrome. A group chat with a cartoon band." />
     <meta name="theme-color" content="#EDEDEB" />
     <link rel="canonical" href="{{CANONICAL}}" />
     <link rel="icon" href="{{BASE}}favicon.svg" type="image/svg+xml" />
@@ -39,7 +39,7 @@
         <div class="wrap">
           <div class="stage" aria-hidden="true">{{STAGE}}</div>
           <h1>Text your<br /> tiny band.</h1>
-          <p class="lead">They play what you ask, even with no signal.</p>
+          <p class="lead">They play what you ask, even offline in Chrome.</p>
           <div class="actions">
             <a class="btn primary big" href="{{APP_URL}}">Try it in Chrome</a>
             <a class="btn big" href="#how">How it works</a>
@@ -123,7 +123,7 @@
               <p class="cloud-off">The song needs the internet.</p>
               <div class="wifi">
                 <button class="btn ghost-dark" type="button" id="wifi" aria-pressed="false">Show it offline</button>
-                <span>With no signal, the band still reads your messages and plays. Only the song waits.</span>
+                <span>Offline in Chrome, the band still reads your messages and plays. Only the song waits.</span>
               </div>
             </div>
           </div>
@@ -134,7 +134,7 @@
         <div class="wrap test-grid">
           <div>
             <h2 id="test-h"><span class="big-num">43</span> <span class="num-line">of 50 messages read right</span></h2>
-            <p class="lead">On 50 everyday messages written by someone else, Chrome's built-in model picked the right player and the right change 43 times, typically in 1.5 s.</p>
+            <p class="lead">On 50 everyday messages written by a separate AI agent, Chrome's built-in model picked the right player and the right change 43 times, typically in 1.5 s.</p>
             <div class="actions">
               <a class="btn" href="{{EVAL_URL}}">See the 50 messages</a>
               <a class="btn" href="{{MEASURE_URL}}">How we measured it</a>
@@ -219,15 +219,7 @@
         </div>
       </section>
 
-      <section class="maker" aria-label="From the maker">
-        <div class="wrap">
-          <div class="maker-row">
-            <span class="maker-head" aria-hidden="true">{{WREN_HEAD}}</span>
-            <blockquote class="placeholder">[PLACEHOLDER: the maker's own words]</blockquote>
-          </div>
-        </div>
-      </section>
-
+{{MAKER}}
       <section class="cta" aria-labelledby="cta-h">
         <div class="wrap">
           <div class="stage small" aria-hidden="true">{{STAGE}}</div>
@@ -249,7 +241,7 @@
             </svg>
             Jamigo
           </a>
-          <p>Text your tiny band what to play, even with no signal.</p>
+          <p>Text your tiny band what to play, even offline in Chrome.</p>
           <a class="btn primary" href="{{APP_URL}}">Try it</a>
         </div>
         <nav class="foot-col" aria-labelledby="f-product">

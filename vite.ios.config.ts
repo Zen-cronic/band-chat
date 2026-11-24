@@ -35,7 +35,7 @@ function ios(): Plugin {
       return COPY[file] ? { code: applyCopy(file, code), map: null } : null;
     },
     transformIndexHtml(html) {
-      const from = "Text your tiny band what to play, even with no signal.";
+      const from = "Text your tiny band what to play, even offline in Chrome.";
       if (!html.includes(from)) throw new Error(`ios index.html: missing ${from}`);
       return html.replace(from, "Text your tiny band what to play.");
     },

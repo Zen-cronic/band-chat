@@ -24,3 +24,29 @@ test("negative control: a hero the guard doesn't know fails the iPhone build", (
   const changed = main.replace("even offline in Chrome.", "even offline anywhere.");
   assert.throws(() => iosCopy("src/main.ts", changed), /ios copy: expected 1/);
 });
+
+// Every web surface that gives the offline line, in tagline C's words ("even offline in Chrome"). A later tagline
+// change is one pass over this list. The phone builds drop the line.
+const TAGLINE_SPOTS: [file: string, text: string][] = [
+  ["src/main.ts", `"They play what you ask, even offline in Chrome."`],
+  ["index.html", `<meta name="description" content="Text your tiny band what to play, even offline in Chrome." />`],
+  ["README.md", "\nText your tiny band what to play, even offline in Chrome.\n"],
+  ["landing/src/index.html", `<meta name="description" content="Text your tiny band what to play, even offline in Chrome. A group chat with a cartoon band." />`],
+  ["landing/src/index.html", `<p class="lead">They play what you ask, even offline in Chrome.</p>`],
+  ["landing/src/index.html", `<span>Offline in Chrome, the band still reads your messages and plays. Only the song waits.</span>`],
+  ["landing/src/index.html", `<p>Text your tiny band what to play, even offline in Chrome.</p>`],
+];
+
+test("every web surface gives the offline line in tagline C's words, and none still says \"even with no signal\"", () => {
+  for (const [file, text] of TAGLINE_SPOTS) assert.ok(readFileSync(file, "utf8").includes(text), `${file} no longer says: ${text}`);
+  for (const file of new Set(TAGLINE_SPOTS.map(([f]) => f))) {
+    assert.ok(!/even with no signal/i.test(readFileSync(file, "utf8")), `${file} still says "even with no signal"`);
+  }
+});
+
+test("the About page ships no placeholder: the maker section appears only with the maker's own line", () => {
+  const page = readFileSync("landing/src/index.html", "utf8");
+  assert.ok(!/PLACEHOLDER/i.test(page));
+  assert.ok(page.includes("{{MAKER}}"));
+  assert.match(readFileSync("landing/build.mjs", "utf8"), /MAKER: MAKER_LINE\s*\?/);
+});
