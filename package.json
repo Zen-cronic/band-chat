@@ -9,11 +9,11 @@
   },
   "scripts": {
     "dev": "vite --port 5419 --strictPort",
-    "build": "tsc --noEmit && vite build && node landing/build.mjs --out dist/about",
+    "build": "tsc --noEmit && vite build && node landing/build.mjs --out dist/about && node scripts/check-no-debug-token.ts dist",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"test/*.test.ts\"",
     "screens": "node scripts/screens.mjs",
-    "build:ios": "VITE_PLATFORM=ios vite build --base ./ --outDir ios/BandChat/Web --emptyOutDir"
+    "build:ios": "VITE_PLATFORM=ios vite build --base ./ --outDir ios/BandChat/Web --emptyOutDir && node scripts/check-no-debug-token.ts ios/BandChat/Web"
   },
   "dependencies": {
     "@fontsource/baloo-2": "^5.3.0",
