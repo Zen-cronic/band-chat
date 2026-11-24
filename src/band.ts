@@ -41,6 +41,7 @@ export interface ProducerResult {
   cached?: boolean;
   model?: string;
   ms?: number;
+  source?: "on_device" | "in_cloud";
   error?: string;
 }
 
@@ -150,13 +151,15 @@ export class Band {
     const cached = this.plans.get(cacheKey);
     if (cached) return { ...cached, cached: true };
     try {
-      const answer = await traced("band_produce", () => askProducer(input, onWait), (_a, err) => ({
-        inference_source: err ? "failed" : "in_cloud",
+      const answer = await traced("band_produce", () => askProducer(input, onWait), (a, err) => ({
+        inference_source: err ? "failed" : (a?.source ?? "in_cloud"),
         cached: "no",
       }));
       const check = checkArrangement(answer.raw, { key: this.key, tempo: this.tempo, loopBars: LOOP_BARS });
-      const result: ProducerResult = { check, model: answer.model, ms: answer.ms };
-      if (check.arrangement) this.plans.set(cacheKey, result);
+      const source = answer.source ?? "in_cloud";
+      const result: ProducerResult = { check, model: answer.model, ms: answer.ms, source };
+      // A plan from the built-in model (the cloud didn't answer) isn't kept, so the next try asks the cloud again.
+      if (check.arrangement && source === "in_cloud") this.plans.set(cacheKey, result);
       return result;
     } catch (e) {
       console.warn(describeError(e));

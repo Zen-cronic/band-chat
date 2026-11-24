@@ -1,0 +1,138 @@
+{
+ "summary": {
+  "B1_accepted": "10/10",
+  "B1_pass": true,
+  "B2_onDevice": "10/10",
+  "B2_pass": true,
+  "B3_medianMs": 6616,
+  "B3_pass": true,
+  "B4_medianRepairs": 0,
+  "B4_pass": true,
+  "unchanged": "10/10",
+  "fixesPerPlan": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "everyoneEverywhere": 1
+ },
+ "rows": [
+  {
+   "id": "P01",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 96,
+   "ms": 17230
+  },
+  {
+   "id": "P02",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 87,
+   "ms": 5498
+  },
+  {
+   "id": "P03",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": true,
+   "seconds": 89,
+   "ms": 8852
+  },
+  {
+   "id": "P04",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 48,
+   "ms": 4264
+  },
+  {
+   "id": "P05",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 51,
+   "ms": 7478
+  },
+  {
+   "id": "P06",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 69,
+   "ms": 8745
+  },
+  {
+   "id": "P07",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 83,
+   "ms": 5272
+  },
+  {
+   "id": "P08",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 60,
+   "ms": 5580
+  },
+  {
+   "id": "P09",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 74,
+   "ms": 5754
+  },
+  {
+   "id": "P10",
+   "repairs": 0,
+   "onDevice": true,
+   "status": "ok",
+   "fixes": 0,
+   "sections": 6,
+   "everyoneEverywhere": false,
+   "seconds": 68,
+   "ms": 10124
+  }
+ ]
+}

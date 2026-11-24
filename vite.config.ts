@@ -29,12 +29,14 @@ function evalSave(): Plugin {
     apply: "serve",
     configureServer(server) {
       server.middlewares.use("/__evalsave", (req, res) => {
-        const name = new URL(req.url ?? "", "http://x").searchParams.get("name")?.replace(/[^\w.-]/g, "_") || "run";
+        const params = new URL(req.url ?? "", "http://x").searchParams;
+        const name = params.get("name")?.replace(/[^\w.-]/g, "_") || "run";
+        const dir = params.get("dir") === "producer-device" ? "eval/producer-device/results" : "eval/edit-requests/results";
         let body = "";
         req.on("data", (c) => (body += c));
         req.on("end", () => {
-          mkdirSync("eval/edit-requests/results", { recursive: true });
-          writeFileSync(`eval/edit-requests/results/${name}.json`, body);
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(`${dir}/${name}.json`, body);
           res.statusCode = 204;
           res.end();
         });

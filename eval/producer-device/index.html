@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Producer on this computer: measurement run</title>
+    <style>
+      body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; max-width: 900px; }
+      pre { background: #f2f2ee; padding: 12px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Producer on this computer: measurement run</h1>
+    <p>Asks Chrome's built-in model, through Firebase AI Logic, for a song plan on each fixed case, with the same options the Producer's fallback uses, then saves the raw answers. Start it from the console: <code>producerMeasure.run("label")</code>. Score it with <code>node scripts/score-producer.ts label</code>.</p>
+    <pre id="out">Loading</pre>
+    <script type="module" src="/src/eval/producer-run.ts"></script>
+  </body>
+</html>

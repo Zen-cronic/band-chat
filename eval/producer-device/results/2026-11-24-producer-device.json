@@ -1,0 +1,69 @@
+{
+ "label": "2026-11-24-producer-device",
+ "chrome": "158",
+ "onDevice": "available",
+ "startedAt": "2026-11-24T05:23:04.635Z",
+ "finishedAt": "2026-11-24T05:24:23.434Z",
+ "runs": [
+  {
+   "id": "P01",
+   "raw": "{\n  \"title\": \"Morning Commute\",\n  \"key\": \"D minor\",\n  \"tempo\": 80,\n  \"reply\": \"I crafted a song expressing the everyday rhythm of a morning commute for your band.\",\n  \"sections\": [\n    {\n      \"name\": \"intro\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"verse\",\n      \"bars\": 8,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"prechorus\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"chorus\",\n      \"bars\": 8,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"high\",\n      \"fill\": true\n    },\n    {\n      \"name\": \"bridge\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"lead\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"breakdown\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    }\n  ]\n}",
+   "source": "on_device",
+   "ms": 17230
+  },
+  {
+   "id": "P02",
+   "raw": "{\"title\": \"Morning Commute\", \"key\": \"D minor\", \"tempo\": 88, \"reply\": \"Crafted a song with a gradual build and release, keeping the energy dynamic throughout.\", \"sections\": [{\"name\": \"intro\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\"], \"energy\": \"low\", \"fill\": false}, {\"name\": \"verse\", \"bars\": 8, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"prechorus\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"chorus\", \"bars\": 8, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"high\", \"fill\": false}, {\"name\": \"breakdown\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"lead\"], \"energy\": \"low\", \"fill\": true}, {\"name\": \"outro\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\"], \"energy\": \"low\", \"fill\": false}]}",
+   "source": "on_device",
+   "ms": 5498
+  },
+  {
+   "id": "P03",
+   "raw": "{\n  \"title\": \"Morning Commute\",\n  \"key\": \"D minor\",\n  \"tempo\": 92,\n  \"reply\": \"I crafted a song arc with dynamic sections to reflect a changing day.\",\n  \"sections\": [\n    {\n      \"name\": \"intro\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"verse\",\n      \"bars\": 8,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"prechorus\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"chorus\",\n      \"bars\": 8,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"high\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"bridge\",\n      \"bars\": 6,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"outro\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    }\n  ]\n}",
+   "source": "on_device",
+   "ms": 8852
+  },
+  {
+   "id": "P04",
+   "raw": "{\"title\":\"Morning Commute\",\"key\":\"D minor\",\"tempo\":100,\"reply\":\"I crafted a song arc with evolving sections, balancing energy and instrumentation to create a dynamic listening experience for your band.\",\"sections\":[{\"name\":\"intro\",\"bars\":2,\"instruments\":[\"drums\",\"bass\",\"keys\",\"lead\"],\"energy\":\"low\",\"fill\":false},{\"name\":\"verse\",\"bars\":4,\"instruments\":[\"drums\",\"bass\",\"keys\",\"lead\"],\"energy\":\"medium\",\"fill\":false},{\"name\":\"prechorus\",\"bars\":2,\"instruments\":[\"drums\",\"bass\",\"keys\"],\"energy\":\"medium\",\"fill\":false},{\"name\":\"chorus\",\"bars\":4,\"instruments\":[\"drums\",\"bass\",\"keys\",\"lead\"],\"energy\":\"high\",\"fill\":true},{\"name\":\"bridge\",\"bars\":4,\"instruments\":[\"drums\",\"keys\",\"lead\"],\"energy\":\"medium\",\"fill\":false},{\"name\":\"breakdown\",\"bars\":4,\"instruments\":[\"drums\",\"bass\"],\"energy\":\"low\",\"fill\":false}]\n\n\n\n}",
+   "source": "on_device",
+   "ms": 4264
+  },
+  {
+   "id": "P05",
+   "raw": "{\n  \"title\": \"Morning Commute\",\n  \"key\": \"D minor\",\n  \"tempo\": 112,\n  \"reply\": \"I crafted a dynamic song arc for you all with a clear build and release.\",\n  \"sections\": [\n    {\n      \"name\": \"intro\",\n      \"bars\": 4,\n      \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"],\n      \"energy\": \"low\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"verse\",\n      \"bars\": 4,\n      \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"prechorus\",\n      \"bars\": 4,\n      \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"chorus\",\n      \"bars\": 4,\n      \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"],\n      \"energy\": \"high\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"breakdown\",\n      \"bars\": 4,\n      \"instruments\": [\"drums\", \"bass\"],\n      \"energy\": \"low\",\n      \"fill\": true\n    },\n    {\n      \"name\": \"drop\",\n      \"bars\": 4,\n      \"instruments\": [\"drums\", \"bass\", \"lead\", \"keys\"],\n      \"energy\": \"high\",\n      \"fill\": false\n    }\n  ]\n}",
+   "source": "on_device",
+   "ms": 7478
+  },
+  {
+   "id": "P06",
+   "raw": "{\n  \"title\": \"Morning Routine\",\n  \"key\": \"D minor\",\n  \"tempo\": 84,\n  \"reply\": \"I crafted a gentle journey through the day using your existing loop and strengths.\",\n  \"sections\": [\n    {\n      \"name\": \"intro\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"verse\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"prechorus\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"chorus\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"verse\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"outro\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    }\n  ]\n}",
+   "source": "on_device",
+   "ms": 8745
+  },
+  {
+   "id": "P07",
+   "raw": "{\"title\": \"Morning Commute\", \"key\": \"D minor\", \"tempo\": 92, \"reply\": \"I crafted a song with a gradual build to a strong chorus, incorporating interesting breaks and fills.\", \"sections\": [{\"name\": \"intro\", \"bars\": 4, \"instruments\": [\"drums\",\"bass\",\"keys\"], \"energy\": \"low\", \"fill\": false}, {\"name\": \"verse\", \"bars\": 8, \"instruments\": [\"drums\",\"bass\",\"keys\",\"lead\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"prechorus\", \"bars\": 4, \"instruments\": [\"drums\",\"bass\",\"keys\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"chorus\", \"bars\": 8, \"instruments\": [\"drums\",\"bass\",\"keys\",\"lead\"], \"energy\": \"high\", \"fill\": true}, {\"name\": \"bridge\", \"bars\": 4, \"instruments\": [\"drums\",\"bass\",\"keys\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"breakdown\", \"bars\": 4, \"instruments\": [\"drums\",\"bass\"], \"energy\": \"low\", \"fill\": false}]}",
+   "source": "on_device",
+   "ms": 5272
+  },
+  {
+   "id": "P08",
+   "raw": "{\"title\": \"Rainy Day Walk\", \"key\": \"D minor\", \"tempo\": 96, \"reply\": \"I structured a relaxed song with gradual intensity shifts, perfect for a thoughtful stroll.\", \"sections\": [{\"name\": \"intro\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"low\", \"fill\": false}, {\"name\": \"verse\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"low\", \"fill\": false}, {\"name\": \"prechorus\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"chorus\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"verse\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"low\", \"fill\": false}, {\"name\": \"breakdown\", \"bars\": 4, \"instruments\": [\"drums\"], \"energy\": \"low\", \"fill\": false}]}",
+   "source": "on_device",
+   "ms": 5580
+  },
+  {
+   "id": "P09",
+   "raw": "{\"title\": \"Morning Commute\", \"key\": \"D minor\", \"tempo\": 104, \"reply\": \"I structured a song with a build and release perfect for a daily routine.\", \"sections\": [{\"name\": \"intro\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\"], \"energy\": \"low\", \"fill\": false}, {\"name\": \"verse\", \"bars\": 8, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"prechorus\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"chorus\", \"bars\": 8, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"high\", \"fill\": false}, {\"name\": \"bridge\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\", \"lead\"], \"energy\": \"medium\", \"fill\": false}, {\"name\": \"outro\", \"bars\": 4, \"instruments\": [\"drums\", \"bass\", \"keys\"], \"energy\": \"low\", \"fill\": false}]}",
+   "source": "on_device",
+   "ms": 5754
+  },
+  {
+   "id": "P10",
+   "raw": "{\n  \"title\": \"Morning Commute\",\n  \"key\": \"D minor\",\n  \"tempo\": 120,\n  \"reply\": \"I crafted a song arc with dynamic shifts to capture the feeling of a typical morning.\",\n  \"sections\": [\n    {\n      \"name\": \"intro\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"verse\",\n      \"bars\": 8,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"prechorus\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"chorus\",\n      \"bars\": 8,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"high\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"bridge\",\n      \"bars\": 6,\n      \"instruments\": [\n        \"drums\",\n        \"bass\",\n        \"keys\",\n        \"lead\"\n      ],\n      \"energy\": \"medium\",\n      \"fill\": false\n    },\n    {\n      \"name\": \"breakdown\",\n      \"bars\": 4,\n      \"instruments\": [\n        \"drums\",\n        \"bass\"\n      ],\n      \"energy\": \"low\",\n      \"fill\": false\n    }\n  ]\n}",
+   "source": "on_device",
+   "ms": 10124
+  }
+ ]
+}

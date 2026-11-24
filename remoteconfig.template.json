@@ -34,6 +34,13 @@
       },
       "valueType": "BOOLEAN",
       "description": "Open Chrome's built-in model session on Play, on this computer only, so the first message is quick. false turns it off."
+    },
+    "bandchat_producer_fallback": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN",
+      "description": "When the cloud can't plan a song (rate limit, high demand, network error) and Chrome's built-in model is ready, it plans the song instead. Online only. false = cloud only."
     }
   }
 }

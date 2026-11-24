@@ -266,7 +266,7 @@ const more = h(
       {},
       h("li", {}, "Chrome's built-in model reads each message on this computer. Without it, gemini-3.5-flash-lite reads it in the cloud. Every reply says which."),
       h("li", {}, "Code writes every note. No AI makes the sound."),
-      h("li", {}, "To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud."),
+      h("li", {}, "To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud. If the cloud fails, Chrome's built-in model plans it on this computer."),
       h("li", {}, "No account and no database. A song request, or a message the cloud reads, can be kept in the project's logs for up to 30 days."),
     ),
   ),
@@ -665,7 +665,7 @@ function producerReply(r: ProducerResult) {
     bubble.append(h("div", { class: "check rejected" }, `No song this time, because ${r.error ?? "the model didn't answer"}.`));
   } else if (c.status === "rejected" || !c.arrangement) {
     bubble.append(h("div", { class: "check rejected" }, `The checker turned the plan down. ${c.reason ?? ""}`));
-    if (r.model && r.ms) bubble.append(ranLine("in_cloud", r.model, r.ms));
+    if (r.model && r.ms) bubble.append(ranLine(r.source ?? "in_cloud", r.model, r.ms));
   } else {
     const a = c.arrangement;
     bubble.append(h("div", { class: "reply-text" }, wholeSentences(a.reply)));
@@ -693,7 +693,7 @@ function producerReply(r: ProducerResult) {
     );
     bubble.append(card);
     if (r.cached) bubble.append(h("div", { class: "ran" }, "Same loop as before, so this is the plan you already have. No new cloud call."));
-    else if (r.model && r.ms) bubble.append(ranLine("in_cloud", r.model, r.ms));
+    else if (r.model && r.ms) bubble.append(ranLine(r.source ?? "in_cloud", r.model, r.ms));
   }
   thread.append(h("div", { class: "msg" }, producerAvatar(), bubble));
   scrollDown();
@@ -732,7 +732,7 @@ async function send(text: string) {
       const r = await band.produce(producerRequest(message), waitNotice(wait, "The Producer"));
       wait.remove();
       setFace("producer", r.check?.arrangement ? "happy" : "idle");
-      if (!r.cached && r.model) countReply("in_cloud");
+      if (!r.cached && r.model) countReply(r.source ?? "in_cloud");
       producerReply(r);
       setTimeout(() => setFace("producer", "idle"), 2400);
       return;

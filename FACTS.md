@@ -17,6 +17,7 @@ The word list is run fresh from `src/ai/keywords.ts` on every test run. It isn't
 | F9 | Apple's on-device model, full request, first then second prompt | 30/50, then 18/50 | `2026-11-22-ios-on-device.json`, `2026-11-22-ios-retest.json` |
 | F10 | Apple's model picking the member on messages without a name up front, both prompts | 9/9 and 9/9 | the two iOS files |
 | F11 | Apple's model picking the member on all 50, first then second prompt | 46/50, then 50/50 | the two iOS files |
+| F12 | Song plans from Chrome's built-in model (the Producer's fallback) that the checker left unchanged, and their median time | 10/10, 6.6 s | `eval/producer-device/results/2026-11-24-producer-device.json`, checked with `checkArrangement` in the test |
 
 "A name up front" means the message opens with a bandmate's name, their part ("drums", "keys" and so on) or "everyone". That definition was written down before the iPhone numbers were re-scored. The app matches those messages in code, so the other 9 are the ones the model decides alone.
 

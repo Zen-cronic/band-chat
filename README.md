@@ -19,7 +19,7 @@ The model on your computer only decides **who** a message is for and **which way
 | Read the message | **On this computer**: Chrome's built-in model through Firebase AI Logic hybrid inference (`InferenceMode.PREFER_ON_DEVICE`, or `ONLY_ON_DEVICE` with "This computer only"). A JSON schema (`responseConstraint`) constrains the answer. Without the built-in model, `gemini-3.5-flash-lite` answers in the cloud | Returns the member, density, register, swing and brightness (each from -2 to 2), and a mood |
 | Write the notes | Code, in the browser (`src/music/compose.ts`) | Moves each setting's own measure the asked way: notes per bar, average pitch, share of notes off the beat, and how hard notes are played. A seed from the message picks among equally good choices, so "Another take" sounds different |
 | Check | Code (`src/music/validator.ts`) | Key, range, grid, notes per step, and clashes on the beat. The composer keeps clear of every check, and any fix would show in the chat |
-| Arrange a song | **In the cloud**: Firebase AI Logic with the Gemini Developer API. The model name comes from Remote Config (`bandchat_producer_model`, default `gemini-3.5-flash-lite`) | Plans 3 to 6 sections: who plays in each, the energy, and drum fills. Code keeps the key, the tempo and a length of 45 to 120 seconds |
+| Arrange a song | **In the cloud first** (`InferenceMode.PREFER_IN_CLOUD`): Firebase AI Logic with the Gemini Developer API. The model name comes from Remote Config (`bandchat_producer_model`, default `gemini-3.5-flash-lite`). If the cloud returns an error or can't be reached, Chrome's built-in model plans the song on this computer instead | Plans 3 to 6 sections: who plays in each, the energy, and drum fills. Code keeps the key, the tempo and a length of 45 to 120 seconds |
 | Sound | Code, in the browser | Tone.js with bundled samples. No AI makes audio |
 | Keep it | Code (`src/music/midi.ts`) | A standard MIDI file of the song or the loop |
 
@@ -38,7 +38,7 @@ Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_w
 
 **Why each step runs where it does:**
 - **Read a message: on this computer first** (`PREFER_ON_DEVICE`, "Auto"). It's free, works offline, has no usage limit, and answers in about 1.5 s against about 3.5 s in the cloud. The cloud model is a little more accurate (46 against 43 of 50), and the chips that undo each change are why the device is still the default. "This computer only" (`ONLY_ON_DEVICE`) keeps every message on the computer. Sending every message to the cloud (`PREFER_IN_CLOUD`) would win 3 of 50 at the cost of all of that.
-- **Arrange a song: in the cloud only.** The Producer needs the whole band at once and returns a longer plan than the on-device model is used for here.
+- **Arrange a song: in the cloud first** (`PREFER_IN_CLOUD`). The Producer needs the whole band at once and a longer plan. When the cloud answers with an error (a rate limit or "high demand") or can't be reached, Chrome's built-in model plans the song instead, under a tighter schema (3 to 6 sections, whole loops), and the song card says "On this computer". **10 of 10 test plans needed no fix from the checker, median 6.6 s** ([how](#the-producer-on-this-computer)). Its plans are plainer than the cloud's, which is why the cloud goes first. Offline, the Producer stays off. A Remote Config switch, `bandchat_producer_fallback`, turns the fallback off.
 
 **Why the split:** an earlier version asked the on-device model to write the notes itself. It mostly copied the old part, repeated it, or wrote a plain scale. Choosing a direction is a job the model does well. Writing the music is a job code does reliably.
 
@@ -66,7 +66,7 @@ Mapped to Firebase AI Logic's security checklist:
 - **Every build checks itself for a debug token.** `npm run build` and `npm run build:ios` fail if their output sets the App Check debug token or contains a local token value (`scripts/check-no-debug-token.ts`, tested in `test/release-guard.test.ts`).
 - **No secrets in the code.** The Firebase config is public by design.
 - **Model names come from Remote Config** in the web and Android apps, and are checked before use: only Gemini model names are accepted, never a hydrogen model.
-- **Cloud calls are paced** under the free tier (at most 12 a minute from one tab), and a rate-limit answer is waited out, not retried at once.
+- **Cloud calls are paced** under the free tier (at most 12 a minute from one tab), and a rate-limit answer is waited out, not retried at once. For a song, when Chrome's built-in model is ready, it answers instead of waiting.
 - **What leaves the device.** Jamigo has no accounts and no database. A message leaves your computer only when the cloud model reads it, and the reply then says "In the cloud". "Make it a song" sends the band's notes and your request to the cloud. AI monitoring is on for this project, so cloud requests and their answers can be kept in the project's Cloud Logging for up to 30 days. Messages read on your computer aren't sent anywhere.
 - Not done yet: one-time App Check tokens (replay protection) and an API key limited to Jamigo's own addresses.
 
@@ -126,12 +126,16 @@ To rerun:
 
 The composer has its own tests (`test/compose.test.ts`). For every member, setting, level and seed, they check that the setting's measure moves the asked way and that the checker has nothing to fix.
 
+### The Producer on this computer
+
+When the cloud can't plan a song, the Producer asks Chrome's built-in model, with the same prompt and a tighter schema (`src/ai/producer-params.ts`). We checked that half alone, before shipping it, on 10 fixed cases set down in advance (`src/eval/producer-cases.ts`): the app's own loop and a changed one, five tempos each, with and without a request. All 10 were answered on the computer, the checker had nothing to fix in 10 of 10, and the median was 6.6 s. By eye, the plans are plainer than the cloud's: every one used 6 sections, most members play in most sections, and one ignored "end with just the drums". Raw answers are in `eval/producer-device/results/`. `npm test` recomputes these numbers (F12 in [FACTS.md](FACTS.md)). To rerun: open http://localhost:5419/eval/producer-device/ in Chrome with the built-in model, run `producerMeasure.run("my-run")` in the console, then `node scripts/score-producer.ts my-run`.
+
 ## What we'll tell you before you find it
 
 - **The on-device model is eager.** In about a third of cases it also moved a setting the message didn't ask for, usually making a part busier. That's why each change is a chip you can tap to undo. A one-line prompt fix made it worse, so it isn't in.
 - **On Android we've only seen the cloud path.** Our Pixel 8a has no on-device Gemini Nano, so the on-device half of the Android app is untested.
 - **On-device needs Chrome on a desktop computer.** When the built-in model isn't downloaded yet, Jamigo starts the download when you press Play and shows its progress. Until it's ready, messages go to the cloud model, and the chat says so.
-- **The Producer needs the internet.** Offline, the band keeps answering, and the song button says why it's off.
+- **The Producer needs the internet.** Offline, the band keeps answering, and the song button says why it's off. Online, if the cloud model fails, Chrome's built-in model plans the song instead, and its plans are plainer.
 - **With no signal, the phones do less than Chrome.** On a computer, Chrome's built-in model reads every message offline. On Android phones without Gemini Nano (like our Pixel 8a), messages are read in the cloud, so with no signal the band can't take a new request. On iPhone, Apple's model still picks who and the mood offline, but the settings wait for the cloud.
 - One key and one loop length per session. The cloud model's free tier allows 15 requests a minute.
 
