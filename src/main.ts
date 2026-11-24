@@ -188,7 +188,12 @@ async function refreshStatus() {
   producer.classList.toggle("off", offline);
   produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
   offlineBar.hidden = !offline;
-  offlineBar.textContent = local ? "Offline. The band still answers." : "Offline. Replies are back when you are.";
+  // On an iPhone with Apple Intelligence, Apple's model still picks who and the mood offline (Chrome's model isn't there).
+  offlineBar.textContent = local
+    ? "Offline. The band still answers."
+    : nativeAI()?.onDevice
+      ? "Offline. Apple's model still picks who and the mood. The settings need a signal."
+      : "Offline. Replies are back when you are.";
 }
 
 // Start here: three messages, one tap each.
@@ -285,7 +290,9 @@ if (nativeAI()) {
       h("li", {}, nativeAI()?.onDevice
         ? "On iPhone, Apple's on-device model (through Firebase AI Logic) picks which bandmate you mean and the mood. Gemini in the cloud reads how they should change. Every reply says which."
         : "On a phone, each message is read in the cloud by gemini-3.5-flash-lite, through Firebase AI Logic. Every reply says so."),
-      h("li", {}, "Code writes and plays every note on the phone. With no signal, the band still plays and still picks up who you mean and the mood."),
+      h("li", {}, nativeAI()?.onDevice
+        ? "Code writes and plays every note on the phone. With no signal, the band still plays and still picks up who you mean and the mood."
+        : "Code writes and plays every note on the phone. With no signal, the band still plays, but it can't read new messages."),
       h("li", {}, "To plan a song, the Producer sends the band's notes to the cloud."),
       h("li", {}, "No account and no database. A song request, or a message the cloud reads, can be kept in the project's logs for up to 30 days."),
     ),

@@ -75,7 +75,7 @@ Mapped to Firebase AI Logic's security checklist:
 The iPhone app shows the same band and chat in a web view, and the app itself makes the AI calls with the Firebase AI Logic iOS SDK (`firebase-ios-sdk` 12.19.3), protected by App Check with App Attest.
 
 Each message goes two ways at once:
-- **Who and the mood, on the iPhone.** Apple's on-device model (`.systemModel()` through Firebase AI Logic) picks which bandmate the message is for and its mood. With no signal, this still works: the bandmate replays their part with the new mood.
+- **Who and the mood, on the iPhone.** Where Apple Intelligence is on, Apple's on-device model (`.systemModel()` through Firebase AI Logic) picks which bandmate the message is for and its mood. With no signal, this still works: the bandmate replays their part with the new mood. Without Apple Intelligence, gemini-3.5-flash-lite reads the whole message in the cloud.
 - **How the settings move, in the cloud.** gemini-3.5-flash-lite reads how much busier, higher, bouncier or louder. The Producer plans songs in the cloud, as on the web.
 
 Every reply says which part ran where.
@@ -139,7 +139,7 @@ When the cloud can't plan a song, the Producer asks Chrome's built-in model, wit
 - **On Android we've only seen the cloud path.** Our Pixel 8a has no on-device Gemini Nano, so the on-device half of the Android app is untested.
 - **On-device needs Chrome on a desktop computer.** When the built-in model isn't downloaded yet, Jamigo starts the download when you press Play and shows its progress. Until it's ready, messages go to the cloud model, and the chat says so.
 - **The Producer needs the internet.** Offline, the band keeps answering, and the song button says why it's off. Online, if the cloud model fails, Chrome's built-in model plans the song instead, and its plans are plainer.
-- **With no signal, the phones do less than Chrome.** On a computer, Chrome's built-in model reads every message offline. On Android phones without Gemini Nano (like our Pixel 8a), messages are read in the cloud, so with no signal the band can't take a new request. On iPhone, Apple's model still picks who and the mood offline, but the settings wait for the cloud.
+- **With no signal, the phones do less than Chrome.** On a computer, Chrome's built-in model reads every message offline. On Android phones without Gemini Nano (like our Pixel 8a), messages are read in the cloud, so with no signal the band can't take a new request. On iPhone with Apple Intelligence on, Apple's model still picks who and the mood offline; the settings don't change until you send the message again with a signal. Without Apple Intelligence, the iPhone app reads messages in the cloud, so with no signal it can't take a new request either.
 - One key and one loop length per session. The cloud model's free tier allows 15 requests a minute.
 
 ## Run it
