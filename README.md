@@ -119,7 +119,7 @@ The cloud got no answer for 4 messages: 3 calls hit the free tier's rate limit a
 
 Apple's on-device model, called through the Firebase AI Logic iOS SDK with the same prompts, got 30 of 50 (it tended to move every setting the same way). A second try, with worked examples and rules for "not" and complaints set before the run, got 18 of 50. So on iPhone the settings are read in the cloud, and Apple's model only picks who and the mood (see [On iPhone](#on-iphone)).
 
-The word list (`src/ai/keywords.ts`) was written before the messages existed. Raw answers and per-message results are in `eval/edit-requests/results/`. Every number in this section is recomputed from those raw answers by `npm test` (`test/facts.test.ts`). [FACTS.md](FACTS.md) lists each claim and its source.
+The word list (`src/ai/keywords.ts`) was written before the messages existed. Raw answers and per-message results are in `eval/edit-requests/results/`. `npm test` (`test/facts.test.ts`) recomputes the results and message counts in this section from the saved raw answers and the message list, and fails if this README or [FACTS.md](FACTS.md) stops giving them. What we judged by eye isn't checked. FACTS.md lists each claim and its source.
 
 To rerun:
 1. `npm run dev`.
