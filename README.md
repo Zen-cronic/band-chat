@@ -10,7 +10,7 @@ Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melod
 
 ## How it works
 
-![How Jamigo works: the model on your computer picks what to change, code writes the notes, and the cloud arranges the song](docs/architecture.png)
+![How Jamigo works: the model on your computer picks what to change, code writes the notes, and the cloud arranges the song. On phones, the same band runs in the Android and iPhone apps: Gemini Nano first on Android where the phone has it, and on iPhone Apple's model picks who and the mood where Apple Intelligence is on](docs/architecture.png)
 
 The model on your computer only decides **who** a message is for and **which way** four settings move. Code writes every note.
 
