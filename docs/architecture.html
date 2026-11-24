@@ -14,32 +14,38 @@
   @font-face { font-family: "Figtree"; font-weight: 700; src: url("../node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2") format("woff2"); }
   @font-face { font-family: "Martian Mono"; font-weight: 500; src: url("../node_modules/@fontsource/martian-mono/files/martian-mono-latin-500-normal.woff2") format("woff2"); }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); }
-  .frame { width: 1600px; height: 1000px; box-sizing: border-box; padding: 56px 64px; display: grid; grid-template-rows: auto 1fr auto; gap: 28px; }
-  h1 { font: 800 60px/1.12 var(--display); margin: 0; letter-spacing: -0.5px; }
+  .frame { width: 1600px; height: 1000px; box-sizing: border-box; padding: 36px 64px 30px; display: grid; grid-template-rows: auto 1fr auto; gap: 16px; }
+  h1 { font: 800 44px/1.08 var(--display); margin: 0; letter-spacing: -0.5px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .brand { font: 800 34px/1 var(--display); padding-top: 6px; }
   h1 em { background: var(--signal); color: var(--ink); padding: 0 14px 2px; border-radius: 14px; border: 3px solid var(--ink); display: inline-block; line-height: 1.05; }
   h1 em { font-style: normal; }
-  .lanes { display: grid; grid-template-rows: auto auto; align-content: center; gap: 30px; }
-  .lane { border: 3px solid var(--ink); border-radius: 28px; padding: 22px 26px 26px; background: var(--surface); position: relative; }
+  .lanes { display: grid; grid-template-rows: auto auto auto; align-content: center; gap: 16px; }
+  .lane { border: 3px solid var(--ink); border-radius: 28px; padding: 14px 22px 18px; background: var(--surface); position: relative; }
   .lane.cloud { background: var(--bg); border-style: dashed; }
-  .lane-label { font: 800 24px/1 var(--display); margin: 0 0 16px; display: flex; gap: 12px; align-items: center; }
+  .lane-label { font: 800 23px/1 var(--display); margin: 0 0 12px; display: flex; gap: 12px; align-items: center; }
   .pill { font: 700 15px/1 var(--body); padding: 7px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--signal); }
   .lane.cloud .pill { background: var(--surface); }
   .row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 18px; align-items: stretch; }
-  .box { border: 3px solid var(--ink); border-radius: 20px; padding: 18px 20px; min-height: 170px; box-sizing: border-box; background: var(--surface); position: relative; }
+  .box { border: 3px solid var(--ink); border-radius: 20px; padding: 13px 18px; min-height: 0; box-sizing: border-box; background: var(--surface); position: relative; }
   .box.model { background: var(--signal); }
-  .box b { display: block; font: 800 27px/1.05 var(--display); margin: 4px 0 8px; }
-  .box p { margin: 0; font-size: 18px; line-height: 1.3; }
-  .box small { display: block; margin-top: 10px; font: 500 13px/1.2 var(--mono); color: var(--ink); }
+  .box b { display: block; font: 800 24px/1.05 var(--display); margin: 3px 0 6px; }
+  .box p { margin: 0; font-size: 16.5px; line-height: 1.28; }
+  .box small { display: block; margin-top: 7px; font: 500 13px/1.2 var(--mono); color: var(--ink); }
   .box:not(:last-child)::after { content: ""; position: absolute; right: -19px; top: 50%; width: 18px; height: 3px; background: var(--ink); }
-  .who { font-size: 15px; font-weight: 700; color: var(--muted); }
+  .who { font-size: 14px; font-weight: 700; color: var(--muted); }
   .box.model .who { color: var(--ink); }
+  .lane.phones { background: var(--surface); }
+  .lane.phones .pill { background: var(--surface); }
+  .lane.phones .box:nth-child(2)::after { display: none; }
+  .lane.phones .row { column-gap: 18px; }
   .foot { display: flex; justify-content: space-between; font-size: 17px; color: var(--muted); }
   .foot b { color: var(--ink); }
 </style>
 </head>
 <body>
 <div class="frame">
-  <h1>The model picks <em>what to change.</em><br />Code writes the notes.</h1>
+  <div class="top"><h1>The model picks <em>what to change.</em><br />Code writes the notes.</h1><div class="brand">Jamigo</div></div>
   <div class="lanes">
     <section class="lane">
       <div class="lane-label">On this computer <span class="pill">offline, every message</span></div>
@@ -60,8 +66,17 @@
         <div class="box"><span class="who">Yours to keep</span><b>MIDI file</b><p>Open it in any music app.</p></div>
       </div>
     </section>
+    <section class="lane phones">
+      <div class="lane-label">On phones <span class="pill">same band, same code</span></div>
+      <div class="row">
+        <div class="box"><span class="who">Android app</span><b>Kotlin shell</b><p>The same web band in a WebView. A bridge sends each message to native code.</p></div>
+        <div class="box model"><span class="who">Firebase AI Logic for Android</span><b>On-device first</b><p>Gemini Nano where the phone has it. Otherwise gemini-3.5-flash-lite reads it.</p><small>PREFER_ON_DEVICE</small></div>
+        <div class="box"><span class="who">iPhone app</span><b>Swift shell</b><p>The same web band in a WKWebView, with a native bridge.</p></div>
+        <div class="box model"><span class="who">Firebase AI Logic for iOS, hybrid</span><b>Apple's on-device model</b><p>Picks who and the mood. flash-lite reads the four settings.</p><small>.systemModel()</small></div>
+      </div>
+    </section>
   </div>
-  <div class="foot"><span><b>App Check</b> protects every cloud call. No accounts: songs stay on your computer.</span><span><b>43/50</b> messages read right on this computer (a word list: 14/50)</span></div>
+  <div class="foot"><span><b>App Check</b> on every cloud call: reCAPTCHA Enterprise, Play Integrity, App Attest. No accounts.</span><span><b>43/50</b> messages read right on this computer (a word list: 14/50)</span></div>
 </div>
 </body>
 </html>
