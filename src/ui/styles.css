@@ -2857,11 +2857,21 @@ body.started .stage-room {
   }
 }
 
-/* Large system text: the header wraps to a second row instead of running past the edge, and a long suggestion wraps inside its chip */
+/* When the header doesn't fit on one row (large system text, a narrow window, a long status), it wraps to a second row
+   instead of running past the edge. The free space sits after Play, so whatever wraps lines up on the right, and the
+   Measured and Try it popovers, which open leftward from their buttons, stay on screen. A long suggestion wraps inside
+   its chip. */
 @media (min-width: 761px) {
   .top {
     flex-wrap: wrap;
     row-gap: 10px;
+    justify-content: flex-end;
+  }
+  .top .where {
+    margin-left: 0;
+  }
+  .top .transport {
+    margin-right: auto;
   }
 }
 .chip-btn.suggest {
