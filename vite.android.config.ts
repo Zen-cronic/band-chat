@@ -42,7 +42,7 @@ export const COPY: Record<string, Copy[]> = {
       `"On phones with Gemini Nano, each message is read on the phone first, through Firebase AI Logic's Android hybrid SDK. Elsewhere gemini-3.5-flash-lite reads it in the cloud. Every reply says which."`,
       1,
     ],
-    [`"They play what you ask, even with no signal."`, `"They play what you ask."`, 1],
+    [`"They play what you ask, even offline in Chrome."`, `"They play what you ask."`, 1],
     [
       "`To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud. If the cloud is busy, slow or out of reach and Chrome's built-in model is ready, that model plans it on this computer. With “This computer only”, it always does, and nothing goes to the cloud.`",
       `"To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud."`,

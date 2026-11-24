@@ -451,7 +451,7 @@ const hero = h(
   "div",
   { class: "hero" },
   h("h2", { class: "hero-line" }, h("span", {}, "Text your "), h("span", {}, "tiny band.")),
-  h("p", { class: "hero-sub" }, "They play what you ask, even with no signal."),
+  h("p", { class: "hero-sub" }, "They play what you ask, even offline in Chrome."),
 );
 
 const stage = h(

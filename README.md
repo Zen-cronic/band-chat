@@ -144,7 +144,7 @@ When the cloud can't plan a song, or "This computer only" is on, the Producer as
 
 ## Run it
 
-The iPhone app: `npm run build:ios`, then `cd ios && xcodegen generate` and open `ios/BandChat.xcodeproj` in Xcode 26. It needs the Firebase config for `com.kaungzinhein.bandchat` in `ios/BandChat/Config/GoogleService-Info.plist` and, on the Simulator, a registered App Check debug token (`BANDCHAT_APPCHECK_DEBUG_TOKEN`). Apple's on-device model needs Apple Intelligence turned on.
+The iPhone app: `npm run build:ios` builds the web UI for the iPhone (`vite.ios.config.ts`, into `ios/BandChat/Web`; the hero drops its offline line), then `cd ios && xcodegen generate` and open `ios/BandChat.xcodeproj` in Xcode 26. It needs the Firebase config for `com.kaungzinhein.bandchat` in `ios/BandChat/Config/GoogleService-Info.plist` and, on the Simulator, a registered App Check debug token (`BANDCHAT_APPCHECK_DEBUG_TOKEN`). Apple's on-device model needs Apple Intelligence turned on.
 
 The Android app: `cd android && ./gradlew :app:assembleDebug` builds the web UI for Android (`vite.android.config.ts`, into `android/app/src/main/assets/web`) and the app. Install it with `adb install -r app/build/outputs/apk/debug/app-debug.apk`. A debug build uses the App Check debug provider: register the token it prints in logcat. A release build (`android/scripts/build-release.sh`) uses Play Integrity and needs the release signing key.
 
