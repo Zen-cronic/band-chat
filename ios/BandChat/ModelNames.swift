@@ -11,9 +11,10 @@ enum ModelNames {
   static let fallback = "gemini-3.5-flash-lite"
   private static let nextPrefix = "next."
 
-  /// Only Gemini model names, and never a hydrogen model (the same rule as src/ai/model-names.ts).
+  /// Only Gemini model names, and never a hydrogen model: the same names src/ai/model-names.ts accepts. The class is
+  /// spelled out because \w here would also take any Unicode letter and joiner, where the web's \w is ASCII only.
   static func safe(_ name: String?) -> String {
-    guard let name, name.range(of: #"^gemini-[\w.-]+$"#, options: .regularExpression) != nil,
+    guard let name, name.range(of: #"^gemini-[A-Za-z0-9_.-]+$"#, options: .regularExpression) != nil,
           name.range(of: "hydrogen", options: .caseInsensitive) == nil else { return fallback }
     return name
   }
