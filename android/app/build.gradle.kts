@@ -67,10 +67,15 @@ dependencies {
 }
 
 // The band's UI is the web app, built for Android into assets/web (see vite.android.config.ts at the repo root).
+// The same check as the web and iPhone builds then fails the build, and deletes assets/web, if an App Check debug
+// token is in it.
 val bundleWeb by tasks.registering(Exec::class) {
-    description = "Builds the web UI for the WebView"
+    description = "Builds the web UI for the WebView and checks it for an App Check debug token"
     workingDir = rootProject.projectDir.parentFile
-    commandLine("npx", "vite", "build", "--config", "vite.android.config.ts")
+    commandLine(
+        "sh", "-c",
+        "npx vite build --config vite.android.config.ts && node scripts/check-no-debug-token.ts android/app/src/main/assets/web",
+    )
     onlyIf { !project.hasProperty("skipWeb") }
 }
 tasks.named("preBuild") { dependsOn(bundleWeb) }
