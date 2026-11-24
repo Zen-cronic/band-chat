@@ -4,7 +4,7 @@ Text your tiny band what to play, even with no signal.
 
 **Try it:** https://bandchat-hybrid-2026.web.app (Chrome on a desktop computer, no sign-in). About Jamigo: https://bandchat-hybrid-2026.web.app/about/
 
-**43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50 and the cloud model (gemini-3.5-flash-lite) scored 46 of 50. The messages were written by someone who never saw the prompt. [How we measured it](#how-we-measured-it).
+**43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50, and the cloud model (gemini-3.5-flash-lite) scored 46 of 50: all 46 of its answers were right, and the other 4 calls failed (3 on the free tier's rate limit, 1 on a server error). The messages were written by someone who never saw the prompt. [How we measured it](#how-we-measured-it).
 
 Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove. Message one of them, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. When you're online, the Producer turns your loop into a whole song, and you can download it as a MIDI file.
 
@@ -37,7 +37,7 @@ The model on your computer only decides **who** a message is for and **which way
 Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_warm_session`, turns the start-up off.
 
 **Why each step runs where it does:**
-- **Read a message: on this computer first** (`PREFER_ON_DEVICE`, "Auto"). It's free, works offline, has no usage limit, and answers in about 1.5 s against about 3.5 s in the cloud. The cloud model is a little more accurate (46 against 43 of 50), and the chips that undo each change are why the device is still the default. "This computer only" (`ONLY_ON_DEVICE`) keeps every message on the computer. Sending every message to the cloud (`PREFER_IN_CLOUD`) would win 3 of 50 at the cost of all of that.
+- **Read a message: on this computer first** (`PREFER_ON_DEVICE`, "Auto"). It's free, works offline, has no usage limit, and answers in about 1.5 s against about 3.5 s in the cloud (the cloud time was measured right after the free tier's rate limit was hit). The cloud model is more accurate (on the 46 messages both answered: cloud 46, this computer 39), and the chips that undo each change are why the device is still the default. "This computer only" (`ONLY_ON_DEVICE`) keeps every message on the computer. Sending every message to the cloud (`PREFER_IN_CLOUD`) would get 7 more of those 46 right at the cost of all of that.
 - **Arrange a song: in the cloud first** (`PREFER_IN_CLOUD`). The Producer needs the whole band at once and a longer plan. When the cloud answers with an error (a rate limit or "high demand") or can't be reached, Chrome's built-in model plans the song instead, under a tighter schema (3 to 6 sections, whole loops), and the song card says "On this computer". **10 of 10 test plans needed no fix from the checker, median 6.6 s** ([how](#the-producer-on-this-computer)). Its plans are plainer than the cloud's, which is why the cloud goes first. Offline, the Producer stays off. A Remote Config switch, `bandchat_producer_fallback`, turns the fallback off.
 
 **Why the split:** an earlier version asked the on-device model to write the notes itself. It mostly copied the old part, repeated it, or wrote a plain scale. Choosing a direction is a job the model does well. Writing the music is a job code does reliably.
@@ -109,10 +109,13 @@ Each message has the expected member and, for each setting, one of: up, down, "l
 
 | Measure | On this computer | Word list | Cloud (flash-lite) |
 |---|---|---|---|
+| Answered | 50/50 | 50/50 | 46/50 |
 | Right member and direction | **43/50** | 14/50 | 46/50 |
 | Everyday scenes | 11/15 | 0/15 | 12/15 |
 | Settings moved that should have been left alone | 16/47 | 0/47 | 0/47 |
 | Median time | 1.5 s | instant | 3.5 s |
+
+The cloud got no answer for 4 messages: 3 calls hit the free tier's rate limit and 1 got a server error. Every answer it gave was right. On the 46 messages both answered, the cloud got 46 right and this computer 39 (everyday scenes: 12 and 8). The cloud's median time was measured right after the rate limit was hit: most of its answers come from a second pass run just after the first one hit the limit.
 
 Apple's on-device model, called through the Firebase AI Logic iOS SDK with the same prompts, got 30 of 50 (it tended to move every setting the same way). A second try, with worked examples and rules for "not" and complaints set before the run, got 18 of 50. So on iPhone the settings are read in the cloud, and Apple's model only picks who and the mood (see [On iPhone](#on-iphone)).
 
