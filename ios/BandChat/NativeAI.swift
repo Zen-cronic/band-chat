@@ -7,8 +7,9 @@ import FoundationModels
 /// picks who a message is for and its mood ("who", 9 of 9 right on messages without a name up front). Gemini in the cloud reads how
 /// the settings move ("edit"), which Apple's model got right only 18 and 30 of 50 times. The Producer is cloud only.
 enum NativeAI {
-  static let editModel = "gemini-3.5-flash-lite"
-  static let produceModel = "gemini-3.5-flash-lite"
+  // Cloud model names from Remote Config, fixed for the session (ModelNames.swift).
+  static var editModel: String { ModelNames.edit }
+  static var produceModel: String { ModelNames.produce }
   static let whoModel = "Apple's on-device model"
 
   enum Kind: String { case edit, produce, who }

@@ -19,6 +19,10 @@ struct BandChatApp: App {
     if let path = Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist", inDirectory: "Config"),
        let options = FirebaseOptions(contentsOfFile: path) {
       FirebaseApp.configure(options: options)
+      ModelNames.fetchForNextLaunch()
+      #if DEBUG
+        print("[models] edit=\(ModelNames.edit) produce=\(ModelNames.produce)")
+      #endif
     } else {
       // Without the config the band still plays; cloud replies will say they failed.
       print("[firebase] Config/GoogleService-Info.plist missing")

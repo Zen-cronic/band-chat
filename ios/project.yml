@@ -33,6 +33,8 @@ targets:
         product: FirebaseAILogic
       - package: Firebase
         product: FirebaseAppCheck
+      - package: Firebase
+        product: FirebaseRemoteConfig
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.kaungzinhein.bandchat

@@ -50,7 +50,7 @@ Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_w
 | Firebase AI Logic (hybrid inference, web) | Reads every message on the device, with the cloud as the fallback. Starts Chrome's model download on the first Play (`initializeDeviceModel`). Arranges songs in the cloud |
 | Firebase AI Logic (Android SDK, hybrid) | In the Android app, the same jobs: `PREFER_ON_DEVICE` for messages, the cloud for songs |
 | Firebase AI Logic (iOS SDK) | In the iPhone app: Apple's on-device model (`.systemModel()`) picks who and the mood on the phone; gemini-3.5-flash-lite reads the settings and arranges songs in the cloud |
-| Firebase Remote Config | Holds both cloud model names and the feature switches for the web and Android apps (a published template), so they can change without a release |
+| Firebase Remote Config | Holds both cloud model names (web, Android and iPhone) and the web app's feature switches (a published template), so they can change without a release. The iPhone app uses a newly fetched name from its next launch, so a reply always names the model that answered |
 | Firebase Performance Monitoring | One trace per reply (`band_edit`) and per song plan (`band_produce`), tagged with where it ran. It shows the on-device half, which AI monitoring can't see. No message text is attached (`src/ai/trace.ts`) |
 | AI monitoring (Firebase console) | Requests, latency and errors for the cloud half |
 | Firebase Hosting | Serves the web app at https://bandchat-hybrid-2026.web.app and its About page at /about/ |
@@ -65,7 +65,7 @@ Mapped to Firebase AI Logic's security checklist:
 - **App Check is enforced for Firebase AI Logic on every platform:** reCAPTCHA Enterprise on the web, Play Integrity in the Android release build, App Attest in the iPhone release build. Debug tokens are only for local builds, and none is in the repository.
 - **Every build checks itself for a debug token.** `npm run build` and `npm run build:ios` fail if their output sets the App Check debug token or contains a local token value (`scripts/check-no-debug-token.ts`, tested in `test/release-guard.test.ts`).
 - **No secrets in the code.** The Firebase config is public by design.
-- **Model names come from Remote Config** in the web and Android apps, and are checked before use: only Gemini model names are accepted, never a hydrogen model.
+- **Model names come from Remote Config** in the web, Android and iPhone apps, and are checked before use: only Gemini model names are accepted, never a hydrogen model (`src/ai/model-names.ts`, `ios/BandChat/ModelNames.swift`).
 - **Cloud calls are paced** under the free tier (at most 12 a minute from one tab), and a rate-limit answer is waited out, not retried at once. For a song, when Chrome's built-in model is ready, it answers instead of waiting.
 - **What leaves the device.** Jamigo has no accounts and no database. A message leaves your computer only when the cloud model reads it, and the reply then says "In the cloud". "Make it a song" sends the band's notes and your request to the cloud. AI monitoring is on for this project, so cloud requests and their answers can be kept in the project's Cloud Logging for up to 30 days. Messages read on your computer aren't sent anywhere.
 - Not done yet: one-time App Check tokens (replay protection) and an API key limited to Jamigo's own addresses.
