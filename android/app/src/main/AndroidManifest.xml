@@ -4,7 +4,7 @@
     <!-- Lets the WebView's navigator.onLine follow the network -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <application
-        android:label="Band Chat"
+        android:label="Jamigo"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
         android:theme="@style/Theme.BandChat">

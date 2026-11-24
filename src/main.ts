@@ -339,7 +339,7 @@ more.querySelector(".more-pop")!.prepend(h("div", { class: "measured-in-more" },
 const header = h(
   "header",
   { class: "top" },
-  h("h1", { class: "wordmark" }, logo(), "Band Chat"),
+  h("h1", { class: "wordmark" }, logo(), "Jamigo"),
   h("div", { class: "transport" }, playBtn),
   h("div", { class: "where" }, statusEl, more),
   h("div", { class: "try-wrap" }, measured, tryBtn, tryPop),
@@ -424,7 +424,7 @@ function downloadMidi(title: string, arrangement?: Arrangement) {
 }
 
 const produceBtn = h("button", { class: "btn dark", type: "button", onclick: () => void send("@producer make it a song") }, "Make it a song");
-const loopMidiBtn = h("button", { class: "chip-btn midi-loop", type: "button", title: "A MIDI file of the loop", onclick: () => downloadMidi("Band Chat loop") }, "Download loop (MIDI)");
+const loopMidiBtn = h("button", { class: "chip-btn midi-loop", type: "button", title: "A MIDI file of the loop", onclick: () => downloadMidi("Jamigo loop") }, "Download loop (MIDI)");
 const produceNote = h("p", { class: "producer-note" }, "");
 // The Producer is a cassette: its reels turn while it writes the song plan.
 const tapeWindow = h(
@@ -783,13 +783,13 @@ const footTry = h("button", { class: "btn primary", type: "button", onclick: () 
 const footer = h(
   "footer",
   { class: "foot" },
-  h("div", { class: "foot-brand" }, h("p", { class: "wordmark foot-mark" }, logo(), "Band Chat"), footTry),
+  h("div", { class: "foot-brand" }, h("p", { class: "wordmark foot-mark" }, logo(), "Jamigo"), footTry),
   h(
     "nav",
     { class: "foot-cols", "aria-label": "Footer" },
     h("ul", {}, h("li", {}, h("a", { href: `${REPO_URL}#how-it-works` }, "How it works")), h("li", {}, h("a", { href: REPO_URL }, "Source code")), h("li", {}, h("a", { href: `${REPO_URL}/blob/main/LICENSE` }, "Licence"))),
   ),
-  h("div", { class: "foot-base" }, h("p", {}, "Built with Firebase AI Logic and Tone.js. Sounds: FluidR3 GM by Frank Wen, CC BY 3.0."), h("p", {}, "© 2026 Band Chat")),
+  h("div", { class: "foot-base" }, h("p", {}, "Built with Firebase AI Logic and Tone.js. Sounds: FluidR3 GM by Frank Wen, CC BY 3.0."), h("p", {}, "© 2026 Jamigo")),
 );
 
 // Playhead, bounce and the drummer's sticks

@@ -83,7 +83,7 @@ class Bridge(private val activity: ComponentActivity) {
 
     // A MIDI file from the web UI goes to the Android share sheet.
     private fun share(name: String, base64: String, mime: String) {
-        val safe = name.replace(Regex("[^\\w. -]"), "_").ifBlank { "band-chat.mid" }
+        val safe = name.replace(Regex("[^\\w. -]"), "_").ifBlank { "jamigo.mid" }
         val dir = File(activity.cacheDir, "shared").apply { mkdirs() }
         val file = File(dir, safe).apply { writeBytes(Base64.decode(base64, Base64.DEFAULT)) }
         val uri = FileProvider.getUriForFile(activity, "${activity.packageName}.files", file)

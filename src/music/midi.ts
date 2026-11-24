@@ -112,6 +112,6 @@ export function songToMidi({ title, tempo, parts, arrangement, loopBars }: MidiI
 }
 
 export function midiFileName(title: string): string {
-  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "band-chat";
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "jamigo";
   return `${slug}.mid`;
 }

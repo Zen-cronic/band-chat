@@ -40,7 +40,7 @@ function toError(e: BridgeError | undefined): Error {
 export const hasBridge = (): boolean => port !== undefined;
 
 export function call<T extends object>(op: string, payload: Record<string, unknown> = {}): Promise<T & Reply> {
-  if (!port) return Promise.reject(new Error("this page isn't running inside the Band Chat Android app"));
+  if (!port) return Promise.reject(new Error("this page isn't running inside the Jamigo Android app"));
   const id = nextId++;
   return new Promise<T & Reply>((resolve, reject) => {
     pending.set(id, { resolve: resolve as (r: Reply) => void, reject });

@@ -1,8 +1,8 @@
-# Band Chat
+# Jamigo
 
 Text your tiny band what to play, even with no signal.
 
-**Try it:** https://bandchat-hybrid-2026.web.app (Chrome on a desktop computer, no sign-in). About Band Chat: https://bandchat-hybrid-2026.web.app/about/
+**Try it:** https://bandchat-hybrid-2026.web.app (Chrome on a desktop computer, no sign-in). About Jamigo: https://bandchat-hybrid-2026.web.app/about/
 
 **43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50 and the cloud model (gemini-3.5-flash-lite) scored 46 of 50. The messages were written by someone who never saw the prompt. [How we measured it](#how-we-measured-it).
 
@@ -10,7 +10,7 @@ Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melod
 
 ## How it works
 
-![How Band Chat works: the model on your computer picks what to change, code writes the notes, and the cloud arranges the song](docs/architecture.png)
+![How Jamigo works: the model on your computer picks what to change, code writes the notes, and the cloud arranges the song](docs/architecture.png)
 
 The model on your computer only decides **who** a message is for and **which way** four settings move. Code writes every note.
 
@@ -27,7 +27,7 @@ The model on your computer only decides **who** a message is for and **which way
 - **The reply line:** code writes it from those chips, so it never claims a change the notes don't make.
 - **Where it ran:** each reply says, for example "On this computer, Gemini Nano in Chrome, 1.5 s" or "In the cloud, gemini-3.5-flash-lite, 1.6 s". This comes from the SDK's `inferenceSource`. The 43/50 was measured on Chrome's default Gemini Nano with no flags turned on.
 
-**The first message is quick too.** Chrome's built-in model takes several seconds to start after it has sat unused. Band Chat starts it in the background when you press Play (on this computer only, never in the cloud, and not counted as a reply). Measured on the same Mac after the model had been unused for 6 minutes:
+**The first message is quick too.** Chrome's built-in model takes several seconds to start after it has sat unused. Jamigo starts it in the background when you press Play (on this computer only, never in the cloud, and not counted as a reply). Measured on the same Mac after the model had been unused for 6 minutes:
 
 | First message | Without the start-up | With it |
 |---|---|---|
@@ -116,7 +116,7 @@ The composer has its own tests (`test/compose.test.ts`). For every member, setti
 
 - **The on-device model is eager.** In about a third of cases it also moved a setting the message didn't ask for, usually making a part busier. That's why each change is a chip you can tap to undo. A one-line prompt fix made it worse, so it isn't in.
 - **On Android we've only seen the cloud path.** Our Pixel 8a has no on-device Gemini Nano, so the on-device half of the Android app is untested.
-- **On-device needs Chrome on a desktop computer.** When the built-in model isn't downloaded yet, Band Chat starts the download when you press Play and shows its progress. Until it's ready, messages go to the cloud model, and the chat says so.
+- **On-device needs Chrome on a desktop computer.** When the built-in model isn't downloaded yet, Jamigo starts the download when you press Play and shows its progress. Until it's ready, messages go to the cloud model, and the chat says so.
 - **The Producer needs the internet.** Offline, the band keeps answering, and the song button says why it's off.
 - One key and one loop length per session. The cloud model's free tier allows 15 requests a minute.
 
@@ -128,7 +128,7 @@ Mapped to Firebase AI Logic's security checklist:
 - **Model names come from Remote Config** and are checked before use: only Gemini model names are accepted.
 - **Cloud calls are paced** under the free tier (at most 12 a minute from one tab), and a rate-limit answer is waited out, not retried at once.
 - **No accounts and nothing stored.** Messages and loops stay in the browser tab. Nothing is written to a database.
-- Not done yet: one-time App Check tokens (replay protection) and an API key limited to Band Chat's own addresses.
+- Not done yet: one-time App Check tokens (replay protection) and an API key limited to Jamigo's own addresses.
 
 ## Run it
 

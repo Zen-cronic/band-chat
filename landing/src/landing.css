@@ -1,4 +1,4 @@
-/* Band Chat landing. Same tokens as the app (src/ui/styles.css): one loud colour, cue pink, on a neutral room.
+/* Jamigo landing. Same tokens as the app (src/ui/styles.css): one loud colour, cue pink, on a neutral room.
    Contrast rules carried over: text on pink is always ink (5.33:1); pink is never small text on a light ground
    (2.90-3.39:1), so pink shapes on light carry a 2px ink edge; pink text only on ink (5.33:1). */
 

@@ -43,7 +43,7 @@ targets:
         OTHER_LDFLAGS: -ObjC
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: true
-        INFOPLIST_KEY_CFBundleDisplayName: Band Chat
+        INFOPLIST_KEY_CFBundleDisplayName: Jamigo
         INFOPLIST_KEY_UILaunchScreen_Generation: true
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO

@@ -99,7 +99,7 @@ struct BandWebView: UIViewRepresentable {
         return (nil, "The page sent a file the app can't read.")
       }
       let name = rawName.replacingOccurrences(of: "/", with: "-")
-      let url = FileManager.default.temporaryDirectory.appendingPathComponent(name.isEmpty ? "band-chat.mid" : name)
+      let url = FileManager.default.temporaryDirectory.appendingPathComponent(name.isEmpty ? "jamigo.mid" : name)
       do {
         try data.write(to: url, options: .atomic)
       } catch {

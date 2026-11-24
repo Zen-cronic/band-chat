@@ -3,7 +3,7 @@ import FirebaseAppCheck
 import FirebaseCore
 import SwiftUI
 
-/// Band Chat on iPhone: the band, the chat and the sound are the same web app, shown in a web view.
+/// Jamigo on iPhone: the band, the chat and the sound are the same web app, shown in a web view.
 /// The app reads each message and plans each song with Firebase AI Logic in the cloud, protected by App Check.
 @main
 struct BandChatApp: App {

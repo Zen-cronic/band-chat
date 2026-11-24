@@ -1,6 +1,6 @@
-# Band Chat landing page
+# Jamigo landing page
 
-A static page (HTML, CSS and about 3 KB of script) that introduces Band Chat and links to the app.
+A static page (HTML, CSS and about 3 KB of script) that introduces Jamigo and links to the app.
 
 - `src/` holds the page, the privacy page, the styles and the script.
 - `build.mjs` fills in the band members and the Producer from the app's own SVGs (`../src/ui/characters.ts`), and every step grid from the app's composer (`../src/music/compose.ts`) for the messages shown. The output goes to `public/`.
