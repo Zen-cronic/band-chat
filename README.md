@@ -87,7 +87,7 @@ Every reply says which part ran where.
 
 ## On Android
 
-The Android app shows the same band and chat in a WebView. The app itself makes every AI call with the Firebase AI Logic Android SDK (`firebase-ai` 18.2.0 with `firebase-ai-ondevice` 16.0.0-beta08), protected by App Check with Play Integrity.
+The Android app shows the same band and chat in a WebView. The app itself makes every AI call with the Firebase AI Logic Android SDK (`firebase-ai` 18.2.0 with `firebase-ai-ondevice` 16.0.0-beta08), protected by App Check with Play Integrity. The release APK needs a real phone with Android 8 or newer, because Play Integrity rejects emulators.
 
 - **Read the message: on the phone first.** `InferenceMode.PREFER_ON_DEVICE` with the default on-device model option, and the `@Generable` `EditRequest` class constrains the answer on the phone and in the cloud. On a phone without Gemini Nano, `gemini-3.5-flash-lite` reads it in the cloud. Each reply says which, from the response's `inferenceSource`.
 - **Arrange a song: in the cloud,** as on the web.
