@@ -6,6 +6,7 @@ import { traced } from "./ai/trace.ts";
 import type { JamMode } from "./ai/jam.ts";
 import { readEdit, type EditRequest } from "./ai/intent-prompt.ts";
 import { askProducer } from "./ai/producer.ts";
+import { cloudErrorTag } from "./ai/producer-params.ts";
 import type { WaitListener } from "./ai/cloud-queue.ts";
 import { describeError, plainError } from "./ai/describe-error.ts";
 import { BandEngine } from "./music/engine.ts";
@@ -42,6 +43,8 @@ export interface ProducerResult {
   model?: string;
   ms?: number;
   source?: "on_device" | "in_cloud";
+  label?: string; // where it ran, when the plain "On this computer" would leave out the cloud's try
+  cloud?: boolean; // the request went to the cloud, even though the plan came from this computer
   error?: string;
 }
 
@@ -151,14 +154,15 @@ export class Band {
     const cached = this.plans.get(cacheKey);
     if (cached) return { ...cached, cached: true };
     try {
-      const answer = await traced("band_produce", () => askProducer(input, onWait), (a, err) => ({
-        inference_source: err ? "failed" : (a?.source ?? "in_cloud"),
-        cached: "no",
-      }));
+      const answer = await traced("band_produce", () => askProducer(input, onWait, this.mode), (a, err) => {
+        // Why the cloud didn't plan it: the error that was shown, or the one the built-in model answered after.
+        const cloudError = a?.cloudError ?? (err && this.mode !== "only_on_device" ? cloudErrorTag(err) : undefined);
+        return { inference_source: err ? "failed" : (a?.source ?? "in_cloud"), cached: "no", ...(cloudError ? { cloud_error: cloudError } : {}) };
+      });
       const check = checkArrangement(answer.raw, { key: this.key, tempo: this.tempo, loopBars: LOOP_BARS });
       const source = answer.source ?? "in_cloud";
-      const result: ProducerResult = { check, model: answer.model, ms: answer.ms, source };
-      // A plan from the built-in model (the cloud didn't answer) isn't kept, so the next try asks the cloud again.
+      const result: ProducerResult = { check, model: answer.model, ms: answer.ms, source, label: answer.label, cloud: answer.cloud };
+      // A plan from the built-in model isn't kept, so the next try asks again: the cloud first, unless "This computer only" is on.
       if (check.arrangement && source === "in_cloud") this.plans.set(cacheKey, result);
       return result;
     } catch (e) {

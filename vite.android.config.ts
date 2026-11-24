@@ -43,7 +43,11 @@ export const COPY: Record<string, Copy[]> = {
       1,
     ],
     [`"They play what you ask, even with no signal."`, `"They play what you ask."`, 1],
-    [`"To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud. If the cloud fails, Chrome's built-in model plans it on this computer."`, `"To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud."`, 1],
+    [
+      "`To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud. If the cloud is busy, slow or out of reach and Chrome's built-in model is ready, that model plans it on this computer. With “This computer only”, it always does, and nothing goes to the cloud.`",
+      `"To plan a song, the Producer sends the band's notes to gemini-3.5-flash-lite in the cloud."`,
+      1,
+    ],
   ],
   "src/ai/describe-error.ts": [
     [`"you're offline and this computer's model isn't ready"`, `"you're offline and this phone has no on-device model ready"`, 1],

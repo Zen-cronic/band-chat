@@ -35,7 +35,8 @@ export function install(hooks: Hooks) {
       const changes = band.apply(full, [who], text, 1);
       hooks.directReply({ message: text, edit: full, reply: replyFor(full), changes, take: 1, answer: { raw: "", source, model: MODELS[source], ms } });
     },
-    song(text = "@producer make it a song", ms = 1600) {
+    // `where` sets where the plan says it ran, for example a plan from this computer after the cloud couldn't plan it.
+    song(text = "@producer make it a song", ms = 1600, where: Partial<ProducerResult> = {}) {
       hooks.myMessage(text);
       hooks.markStep(text);
       const raw = JSON.stringify({
@@ -52,7 +53,7 @@ export function install(hooks: Hooks) {
         ],
       });
       const check = checkArrangement(raw, { key: band.key, tempo: band.tempo, loopBars: LOOP_BARS });
-      hooks.producerReply({ check, model: MODELS.in_cloud, ms });
+      hooks.producerReply({ check, model: MODELS.in_cloud, ms, ...where });
     },
     error(text: string, why: string, named?: Instrument | "everyone") {
       hooks.myMessage(text);

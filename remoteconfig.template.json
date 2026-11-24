@@ -40,7 +40,7 @@
         "value": "true"
       },
       "valueType": "BOOLEAN",
-      "description": "When the cloud can't plan a song (rate limit, high demand, network error) and Chrome's built-in model is ready, it plans the song instead. Online only. false = cloud only."
+      "description": "When the cloud can't plan a song (a lasting rate limit, a server error, no connection, or no answer in 25 s) and Chrome's built-in model is ready, it plans the song instead. Other cloud errors are shown. false = cloud only."
     }
   }
 }
