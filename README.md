@@ -47,7 +47,7 @@ Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_w
 | Product | Job |
 |---|---|
 | Firebase App Check | Only Jamigo can call the cloud models: reCAPTCHA Enterprise on the web, Play Integrity on Android, App Attest on iPhone, enforced for Firebase AI Logic (see [Security](#security)) |
-| Firebase AI Logic (hybrid inference, web) | Reads every message on the device, with the cloud as the fallback. Starts Chrome's model download on the first Play (`initializeDeviceModel`). Arranges songs in the cloud |
+| Firebase AI Logic (hybrid inference, web) | Reads every message on the device, with the cloud as the fallback. Starts Chrome's model download on the first Play (`initializeDeviceModel`). Arranges songs in the cloud, with Chrome's built-in model (`ONLY_ON_DEVICE`) when the cloud can't or "This computer only" is on |
 | Firebase AI Logic (Android SDK, hybrid) | In the Android app, the same jobs: `PREFER_ON_DEVICE` for messages, the cloud for songs |
 | Firebase AI Logic (iOS SDK) | In the iPhone app: Apple's on-device model (`.systemModel()`) picks who and the mood on the phone; gemini-3.5-flash-lite reads the settings and arranges songs in the cloud |
 | Firebase Remote Config | Holds both cloud model names (web, Android and iPhone) and the web app's feature switches (a published template), so they can change without a release. The iPhone app uses a newly fetched name from its next launch, so a reply always names the model that answered |
@@ -76,7 +76,7 @@ The iPhone app shows the same band and chat in a web view, and the app itself ma
 
 Each message goes two ways at once:
 - **Who and the mood, on the iPhone.** Where Apple Intelligence is on, Apple's on-device model (`.systemModel()` through Firebase AI Logic) picks which bandmate the message is for and its mood. With no signal, this still works: the bandmate replays their part with the new mood. Without Apple Intelligence, gemini-3.5-flash-lite reads the whole message in the cloud.
-- **How the settings move, in the cloud.** gemini-3.5-flash-lite reads how much busier, higher, bouncier or louder. The Producer plans songs in the cloud, as on the web.
+- **How the settings move, in the cloud.** gemini-3.5-flash-lite reads how much busier, higher, bouncier or louder. The Producer plans songs in the cloud only: the web app's fallback to Chrome's built-in model isn't in the iPhone app.
 
 Every reply says which part ran where.
 
@@ -90,7 +90,7 @@ Every reply says which part ran where.
 The Android app shows the same band and chat in a WebView. The app itself makes every AI call with the Firebase AI Logic Android SDK (`firebase-ai` 18.2.0 with `firebase-ai-ondevice` 16.0.0-beta08), protected by App Check with Play Integrity. The release APK needs a real phone with Android 8 or newer, because Play Integrity rejects emulators.
 
 - **Read the message: on the phone first.** `InferenceMode.PREFER_ON_DEVICE` with the default on-device model option, and the `@Generable` `EditRequest` class constrains the answer on the phone and in the cloud. On a phone without Gemini Nano, `gemini-3.5-flash-lite` reads it in the cloud. Each reply says which, from the response's `inferenceSource`.
-- **Arrange a song: in the cloud,** as on the web.
+- **Arrange a song: in the cloud only,** with the same prompt and schema as the web. The web app's fallback to Chrome's built-in model isn't in the Android app.
 - **Write and play the notes: code, on the phone.**
 
 **What we ran it on.** Our test phone, a Pixel 8a with Android 17, has no on-device Gemini Nano. So on it every message is read in the cloud, and the header says "Using the cloud". We haven't run the app on a phone with Gemini Nano. On 2026-11-23:

@@ -12,7 +12,7 @@
         "value": "gemini-3.5-flash-lite"
       },
       "valueType": "STRING",
-      "description": "Cloud model that reads a message when Chrome's built-in model isn't there."
+      "description": "Cloud model that reads a message: on the web and Android when the on-device model isn't there, and on iPhone for every message's settings (the whole message without Apple Intelligence). Never a hydrogen model."
     },
     "bandchat_warm_device_model": {
       "defaultValue": {
