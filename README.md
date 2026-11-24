@@ -102,7 +102,7 @@ Each message has the expected member and, for each setting, one of: up, down, "l
 
 Apple's on-device model, called through the Firebase AI Logic iOS SDK with the same prompts, got 30 of 50 (it tended to move every setting the same way). A second try, with worked examples and rules for "not" and complaints set before the run, got 18 of 50. So on iPhone the settings are read in the cloud, and Apple's model only picks who and the mood (see [On iPhone](#on-iphone)).
 
-The word list (`src/ai/keywords.ts`) was written before the messages existed. Raw answers and per-message results are in `eval/edit-requests/results/`.
+The word list (`src/ai/keywords.ts`) was written before the messages existed. Raw answers and per-message results are in `eval/edit-requests/results/`. Every number in this section is recomputed from those raw answers by `npm test` (`test/facts.test.ts`). [FACTS.md](FACTS.md) lists each claim and its source.
 
 To rerun:
 1. `npm run dev`.
@@ -118,6 +118,7 @@ The composer has its own tests (`test/compose.test.ts`). For every member, setti
 - **On Android we've only seen the cloud path.** Our Pixel 8a has no on-device Gemini Nano, so the on-device half of the Android app is untested.
 - **On-device needs Chrome on a desktop computer.** When the built-in model isn't downloaded yet, Jamigo starts the download when you press Play and shows its progress. Until it's ready, messages go to the cloud model, and the chat says so.
 - **The Producer needs the internet.** Offline, the band keeps answering, and the song button says why it's off.
+- **With no signal, the phones do less than Chrome.** On a computer, Chrome's built-in model reads every message offline. On Android phones without Gemini Nano (like our Pixel 8a), messages are read in the cloud, so with no signal the band can't take a new request. On iPhone, Apple's model still picks who and the mood offline, but the settings wait for the cloud.
 - One key and one loop length per session. The cloud model's free tier allows 15 requests a minute.
 
 ## Security

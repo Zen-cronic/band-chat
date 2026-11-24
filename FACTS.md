@@ -1,0 +1,32 @@
+# Facts
+
+Every number the README gives about reading messages, where it comes from, and how it's checked. `npm test` runs `test/facts.test.ts`. That test reads the saved raw answers in `eval/edit-requests/results/` and recomputes each number with the scorer in `src/eval/score-edits.ts`. It then checks that the README still says the same thing. If a result file or a README sentence changes, the test fails.
+
+The word list is run fresh from `src/ai/keywords.ts` on every test run. It isn't read from a file.
+
+| Id | Claim in the README | Number | Source (raw answers) |
+|---|---|---|---|
+| F1 | Messages read right on this computer (right member and every asked direction) | 43/50 | `2026-11-22-on-device.json` |
+| F2 | Messages answered on the device | 50/50 | `2026-11-22-on-device.json` (`source: on_device`) |
+| F3 | Median time on this computer | 1.5 s | `2026-11-22-on-device.json` (`ms`) |
+| F4 | The word list on the same messages | 14/50 | `src/ai/keywords.ts`, run in the test |
+| F5 | The cloud model (gemini-3.5-flash-lite) on the same messages | 46/50 | `2026-11-22-cloud.json` |
+| F6 | Everyday scenes: on this computer, word list, cloud | 11/15, 0/15, 12/15 | the three above |
+| F7 | Settings moved that should have been left alone, on this computer | 16/47 | `2026-11-22-on-device.json` |
+| F8 | Median time in the cloud | 3.5 s | `2026-11-22-cloud.json` (`ms`) |
+| F9 | Apple's on-device model, full request, first then second prompt | 30/50, then 18/50 | `2026-11-22-ios-on-device.json`, `2026-11-22-ios-retest.json` |
+| F10 | Apple's model picking the member on messages without a name up front, both prompts | 9/9 and 9/9 | the two iOS files |
+| F11 | Apple's model picking the member on all 50, first then second prompt | 46/50, then 50/50 | the two iOS files |
+
+"A name up front" means the message opens with a bandmate's name, their part ("drums", "keys" and so on) or "everyone". That definition was written down before the iPhone numbers were re-scored. The app matches those messages in code, so the other 9 are the ones the model decides alone.
+
+## Checked on devices, not by the test
+
+These come from runs on real phones. The test can't rerun them.
+
+- **Android, Pixel 8a, 2026-11-23:**
+  - Debug build: 3 of 3 messages answered in the cloud.
+  - Release build, fresh install: 3 of 3 answered, with App Check through Play Integrity alone.
+- **Chrome on a computer, 2026-11-23:**
+  - The built-in model replied in 6.2 s for the first message after loading, then 3.1 s.
+  - On a fresh profile, pressing Play started the model download.
