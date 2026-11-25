@@ -137,7 +137,10 @@ const claims: Claim[] = [
   {
     id: "F7",
     number: leftAloneCells.join(", "),
-    readme: [`| Settings moved that should have been left alone | ${leftAloneCells.join(" | ")} |`],
+    readme: [
+      `| Settings moved that should have been left alone | ${leftAloneCells.join(" | ")} |`,
+      `It moved ${device.sum.sameMoved} of the ${device.sum.sameLabels} settings that should have been left alone`,
+    ],
   },
   {
     id: "F8",
@@ -267,6 +270,11 @@ test("the cloud answered 46 of 50 and every answer was right; the other 4 were 3
   assert.equal(cloud.sum.valid, 46);
   assert.deepEqual(cloud.scores.filter((s) => s.valid && !s.pass).map((s) => s.id), []);
   assert.deepEqual([...cloudStatuses].sort(), [429, 429, 429, 500]);
+});
+
+test("the cloud run's note counts the second pass's failures as they were: rate limits and a server error", () => {
+  const note = (cloud.saved as unknown as { note: string }).note;
+  assert.ok(note.includes(`(${rateLimited} of them hit the limit again, and ${serverErrors} got a server error)`), note);
 });
 
 test("the cloud median comes mostly from a second pass right after the rate limit; the first pass's 17 answers took 0.9 s", () => {

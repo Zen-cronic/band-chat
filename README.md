@@ -137,7 +137,7 @@ When the cloud can't plan a song, or "This computer only" is on, the Producer as
 
 ## What we'll tell you before you find it
 
-- **The on-device model is eager.** In about a third of cases it also moved a setting the message didn't ask for, usually making a part busier. That's why each change is a chip you can tap to undo. A one-line prompt fix made it worse, so it isn't in.
+- **The on-device model is eager.** It moved 16 of the 47 settings that should have been left alone (about a third), usually making a part busier. That's why each change is a chip you can tap to undo. A one-line prompt fix made it worse, so it isn't in.
 - **On Android we've only seen the cloud path.** Our Pixel 8a has no on-device Gemini Nano, so the on-device half of the Android app is untested.
 - **On-device needs Chrome on a desktop computer.** When the built-in model isn't downloaded yet, Jamigo starts the download when you press Play and shows its progress. Until it's ready, messages go to the cloud model, and the chat says so.
 - **A reload with no signal works after one visit online, in Chrome.** The service worker keeps the app's files from that visit. The band answers offline only once Chrome's built-in model is downloaded.

@@ -947,5 +947,5 @@
    }
   }
  ],
- "note": "First pass: 17 answered, 33 hit the free tier limit of 15 requests a minute. Those 33 use the answers from a second pass spaced 5 s apart (4 of them hit the limit again)."
+ "note": "First pass: 17 answered, 33 hit the free tier limit of 15 requests a minute. Those 33 use the answers from a second pass spaced 5 s apart (3 of them hit the limit again, and 1 got a server error)."
 }

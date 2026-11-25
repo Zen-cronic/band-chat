@@ -50,3 +50,10 @@ test("the About page ships no placeholder: the maker section appears only with t
   assert.ok(page.includes("{{MAKER}}"));
   assert.match(readFileSync("landing/build.mjs", "utf8"), /MAKER: MAKER_LINE\s*\?/);
 });
+
+test("the About page's privacy line says where messages and songs go in each mode", () => {
+  const lead = readFileSync("landing/src/index.html", "utf8").match(/<h2>What's sent and stored<\/h2>\s*<p class="lead">([^<]*)<\/p>/)?.[1] ?? "";
+  assert.match(lead, /in the cloud when it doesn't/);
+  assert.match(lead, /In Auto, a song request sends the band's notes and your request to the cloud/);
+  assert.match(lead, /with “This computer only”, nothing is sent/);
+});
