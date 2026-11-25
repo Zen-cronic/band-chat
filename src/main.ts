@@ -352,6 +352,12 @@ function measuredBody(): HTMLElement {
 const measured = h("details", { class: "more measured" }, h("summary", {}, "Measured"), h("div", { class: "more-pop" }, measuredBody()));
 // On phones the header has no room, so the same panel sits at the top of More.
 more.querySelector(".more-pop")!.prepend(h("div", { class: "measured-in-more" }, measuredBody()));
+// On very narrow screens the web header has no room for the start-here button, so it sits at the top of More (CSS).
+if (!nativeAI()) {
+  more.querySelector(".more-pop")!.prepend(
+    h("button", { class: "btn web-try-in-more", type: "button", onclick: (e: Event) => { e.stopPropagation(); more.removeAttribute("open"); openTry(); } }, "Try it in 3 messages"),
+  );
+}
 
 const header = h(
   "header",
@@ -649,13 +655,15 @@ function directReply(r: DirectResult) {
 
 function timeline(a: Arrangement): HTMLElement {
   const total = a.sections.reduce((n, s) => n + s.bars, 0);
+  const longest = Math.max(...a.sections.map((s) => s.bars));
   return h(
     "div",
     { class: "timeline" },
     ...a.sections.map((s, k) =>
       h(
         "div",
-        { class: `sec ${s.energy}`, "data-section": String(k), style: `flex:${s.bars / total}` },
+        // --share sizes a section across the card; --rel sizes its bar against the longest one when the card is narrow.
+        { class: `sec ${s.energy}`, "data-section": String(k), style: `--share:${s.bars / total};--rel:${s.bars / longest}` },
         h("div", { class: "sec-bar" }, h("div", { class: "who-plays", title: s.instruments.map((i) => band.member(i).name).join(", ") }, ...INSTRUMENTS.map((i) => h("i", { class: s.instruments.includes(i) ? "in" : "" })))),
         h("b", { title: s.name }, s.name),
       ),

@@ -2972,3 +2972,157 @@ body.started .stage-room {
     display: none;
   }
 }
+
+/* Polish, 11-24 */
+
+/* An open menu keeps its label readable: ink on the soft fill, caret turned up */
+.more[open] summary {
+  background: var(--bg-2);
+  color: var(--ink);
+}
+.more[open] summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+
+/* The chat ends at a hard rule under its title, with no fade over the oldest message */
+.thread {
+  mask-image: none;
+}
+
+/* Phone header: a long status wraps onto two lines instead of running under the start-here button */
+@media (max-width: 760px) {
+  .top {
+    column-gap: 10px;
+  }
+  .where {
+    min-width: 0;
+  }
+  .status {
+    white-space: normal;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .where .more {
+    flex: none;
+  }
+  .where .more summary {
+    padding-inline: 8px;
+  }
+  /* A song's title and Play stack; the title block takes its own height, not a 10em flex basis */
+  .song-head > div:first-child {
+    flex-basis: auto;
+  }
+}
+
+/* Very narrow screens (a 390 phone at 130% zoom is 300 px): the start-here button moves into More, and the four
+   players shrink to fit the stage instead of pushing the page sideways */
+.web-try-in-more {
+  display: none;
+}
+@media (max-width: 380px) {
+  body:not(.in-app) .try-wrap > .try-btn {
+    display: none;
+  }
+  body:not(.in-app) .web-try-in-more {
+    display: inline-flex;
+    margin-bottom: 10px;
+  }
+  /* The emptied start-here slot leaves the second header row to the status and More (its popup is fixed) */
+  body:not(.in-app) .top {
+    grid-template-areas: "logo . play" "where where where";
+  }
+  body:not(.in-app) .try-wrap {
+    position: absolute;
+  }
+  .status {
+    flex: 1 1 auto;
+  }
+  .figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fig {
+    height: auto;
+    width: min(78px, 100%);
+  }
+}
+
+/* Tablets (761 to 1023 px): the band's column is about 350 px wide, so its parts use the phone's stacked layout,
+   and Measured moves into More so the header keeps to one row */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fig {
+    height: clamp(96px, min(56cqh, 30cqw), 216px);
+  }
+  .fig-name span {
+    display: none;
+  }
+  .lane {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "who actions" "grid grid";
+    gap: 6px 10px;
+  }
+  .lane-who {
+    grid-area: who;
+  }
+  .lane .grid {
+    grid-area: grid;
+  }
+  .lane-actions {
+    grid-area: actions;
+  }
+  .producer-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .producer-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .hero-sub {
+    text-align: left;
+  }
+  .measured {
+    display: none;
+  }
+  .measured-in-more {
+    display: block;
+  }
+}
+
+/* Song timeline: sections share the card by length. On a narrow card each section is a row (its whole name, then a
+   bar as long as the section), so no name is cut short. */
+.sec {
+  flex: var(--share) 1 0%;
+}
+.song-card {
+  container: song / inline-size;
+}
+@container song (max-width: 560px) {
+  .timeline {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .timeline .sec {
+    display: grid;
+    grid-template-columns: 5.4em minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+  }
+  .timeline .sec b {
+    grid-area: 1 / 1;
+    border-left: 0;
+    padding-left: 0;
+    overflow: visible;
+  }
+  .timeline .sec .sec-bar {
+    grid-area: 1 / 2;
+    height: 28px;
+    width: max(60px, calc(var(--rel) * 100%));
+    padding: 0 7px;
+    display: flex;
+    align-items: center;
+  }
+}
