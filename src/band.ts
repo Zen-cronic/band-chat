@@ -89,7 +89,7 @@ export class Band {
       const before = parts[i];
       const { part, changes } = compose(before, edit, { key: this.key, others, seed: seedFrom(`${message}:${i}`, take) });
       this.engine.setPart(i, part);
-      out.push({ member: this.member(i), before, after: part, summary: describeChange(before, part), fixes: changes });
+      out.push({ member: this.member(i), before, after: part, summary: describeChange(before, part, edit), fixes: changes });
     }
     return out;
   }

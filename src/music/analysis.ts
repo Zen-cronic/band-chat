@@ -2,6 +2,7 @@
 
 import { STEPS_PER_BAR } from "./theory.ts";
 import type { Part } from "./schema.ts";
+import type { Edit } from "./compose.ts";
 
 export function onsetsPerBar(part: Part): number {
   return new Set(part.steps.map((s) => s.index)).size / part.bars;
@@ -44,12 +45,17 @@ export function notesABar(n: number): string {
   return `${n} ${n === 1 ? "note" : "notes"} a bar`;
 }
 
-export function describeChange(before: Part, after: Part): string[] {
+// With the edit, "Busier" or "Sparser" is said only when that was asked for. Other settings can move the count too
+// (a bouncier part gets notes just before the beats), and once "Busier" is tapped away the card must not say it.
+export function describeChange(before: Part, after: Part, edit?: Pick<Edit, "density">): string[] {
   const out: string[] = [];
   const nb = Math.round(onsetsPerBar(before));
   const na = Math.round(onsetsPerBar(after));
-  if (na > nb) out.push(`Busier, ${notesABar(na)}, was ${nb}`);
-  else if (na < nb) out.push(`Sparser, ${notesABar(na)}, was ${nb}`);
+  if (na !== nb) {
+    const word = na > nb ? "Busier" : "Sparser";
+    const asked = !edit || Math.sign(edit.density) === Math.sign(na - nb);
+    out.push(asked ? `${word}, ${notesABar(na)}, was ${nb}` : `${notesABar(na)}, was ${nb}`);
+  }
   if (before.instrument !== "drums") {
     const d = meanPitch(after) - meanPitch(before);
     if (d >= 3) out.push("Higher");
