@@ -35,8 +35,8 @@ export function statusWords(status: OnDeviceStatus, offline: boolean, progress?:
   if (progress !== undefined && progress < 1 && status !== "available") return `Getting this computer's model ready, ${Math.floor(progress * 100)}%`;
   if (last === "failed") return offline ? "Offline" : "No reply that time";
   if (last === "in_cloud") return offline ? "Offline" : "In the cloud";
-  if (last === "on_device") return offline ? "Offline, on this computer" : "On this computer";
-  if (status === "available") return offline ? "Offline, on this computer" : "On this computer";
+  if (last === "on_device") return offline ? "Offline" : "On this computer";
+  if (status === "available") return offline ? "Offline" : "On this computer";
   if (offline) return "Offline";
   if (status === "downloading") return "Model downloading";
   if (status === "downloadable") return "Using the cloud for now";

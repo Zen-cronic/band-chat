@@ -10,7 +10,7 @@ import { readWithRetry, UNREADABLE, type EditCalls } from "../src/ai/edit-retry.
 
 test("before any reply, the header says where the next one will run", () => {
   assert.equal(statusWords("available", false), "On this computer");
-  assert.equal(statusWords("available", true), "Offline, on this computer");
+  assert.equal(statusWords("available", true), "Offline");
   assert.equal(statusWords("downloadable", false), "Using the cloud for now");
   assert.equal(statusWords("unsupported", false), "Using the cloud");
 });
@@ -19,7 +19,7 @@ test("after a reply, the header follows where it ran, not whether the built-in m
   assert.equal(statusWords("available", false, undefined, false, "on_device"), "On this computer");
   assert.equal(statusWords("available", false, undefined, false, "in_cloud"), "In the cloud");
   assert.equal(statusWords("unsupported", false, undefined, false, "in_cloud"), "In the cloud");
-  assert.equal(statusWords("available", true, undefined, false, "on_device"), "Offline, on this computer");
+  assert.equal(statusWords("available", true, undefined, false, "on_device"), "Offline");
 });
 
 test("a failed reply never sits next to \"On this computer\"", () => {
