@@ -70,7 +70,14 @@ const PRECACHE = ${JSON.stringify(urls)};
 const route = ${routeSource()};
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  // "reload" skips the browser's HTTP cache, so a deploy never stores an older copy of an unhashed file (the
+  // samples are cached by the browser for a week) in its new cache.
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: "reload" }))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (event) => {
