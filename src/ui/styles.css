@@ -3126,3 +3126,93 @@ body.started .stage-room {
     align-items: center;
   }
 }
+
+/* Key and loop length sit in the readout beside the tempo */
+.readout {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.readout .meta.bars {
+  border-left: 1px solid var(--ink-2);
+  gap: 4px;
+}
+.key-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  color: var(--surface);
+  border: 1.5px solid var(--ink-2);
+  border-radius: 6px;
+  font: inherit;
+  height: 24px;
+  padding: 0 22px 0 8px;
+  cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--surface) 50%), linear-gradient(-45deg, transparent 50%, var(--surface) 50%);
+  background-position: calc(100% - 12px) 50%, calc(100% - 8px) 50%;
+  background-size: 4px 4px;
+  background-repeat: no-repeat;
+}
+.key-select:hover {
+  background-color: var(--ink-2);
+}
+.key-select option,
+.key-select optgroup {
+  color: var(--ink);
+  background: var(--surface);
+}
+.readout .meta.key {
+  padding: 3px 8px;
+}
+.readout .bars button {
+  color: var(--surface);
+  background: transparent;
+  min-width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: 6px;
+  padding: 0 6px;
+  font: inherit;
+}
+.readout .bars button:hover {
+  background: var(--ink-2);
+}
+.readout .bars button[aria-pressed="true"] {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+}
+.bars-unit {
+  margin-left: 2px;
+}
+/* On a phone the readout is two rows: tempo and loop length, then the key */
+@media (max-width: 560px) {
+  .readout {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-areas: "tempo bars" "key key";
+    justify-content: space-between;
+    width: 100%;
+  }
+  .readout .meta.tempo {
+    grid-area: tempo;
+  }
+  .readout .meta.bars {
+    grid-area: bars;
+    border-left: 0;
+  }
+  .readout .meta.key {
+    grid-area: key;
+    border-left: 0;
+    border-top: 1px solid var(--ink-2);
+    border-radius: 0;
+    padding-top: 6px;
+  }
+}
+/* A 4-bar loop wraps to two rows of two bars */
+.grid.four-bar {
+  row-gap: 5px;
+}
+/* The song's MIDI and WAV downloads wrap on a narrow card */
+.song-card .row {
+  flex-wrap: wrap;
+}

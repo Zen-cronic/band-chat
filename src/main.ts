@@ -7,10 +7,11 @@ import { nativeAI } from "./ai/native-bridge.ts";
 import { featureOn } from "./ai/models.ts";
 import { characterSvg, figureSvg, producerSvg } from "./ui/characters.ts";
 import { mentionMenu } from "./ui/mention-menu.ts";
-import { BAND, LOOP_BARS } from "./music/seed.ts";
-import { INSTRUMENTS, STEPS_PER_BAR, keyName, type Instrument } from "./music/theory.ts";
+import { BAND } from "./music/seed.ts";
+import { INSTRUMENTS, KEYS, LOOP_LENGTHS, STEPS_PER_BAR, keyName, sameKey, type Instrument, type LoopLength } from "./music/theory.ts";
 import type { Arrangement, Part } from "./music/schema.ts";
 import { midiFileName, songToMidi } from "./music/midi.ts";
+import { encodeWav, renderPlan, wavFileName } from "./music/render.ts";
 
 const band = new Band();
 const engine = band.engine;
@@ -64,8 +65,9 @@ const icon = {
 // Step grid
 
 function grid(part: Part, live = false): HTMLElement {
-  const g = h("div", { class: `grid${part.bars === 1 && !live ? " one-bar" : ""}`, "aria-hidden": "true" });
-  const span = live ? LOOP_BARS * STEPS_PER_BAR : part.bars * STEPS_PER_BAR;
+  const bars = live ? band.loopBars : part.bars;
+  const g = h("div", { class: `grid${bars === 1 ? " one-bar" : bars === 4 ? " four-bar" : ""}`, "aria-hidden": "true" });
+  const span = bars * STEPS_PER_BAR;
   const loud = new Set(part.steps.filter((s) => s.velocity === "loud").map((s) => s.index));
   const on = new Set(part.steps.map((s) => s.index));
   for (let i = 0; i < span; i++) {
@@ -326,6 +328,46 @@ const tempoCtl = h(
   h("button", { type: "button", "aria-label": "Faster", onclick: () => setTempo(4) }, "+"),
 );
 
+// The band's key: every part moves to the new key from the next bar. Code moves the notes (src/music/transform.ts).
+const keyNames = KEYS.map(keyName);
+const keySelect = h(
+  "select",
+  { class: "key-select", "aria-label": "Key", onchange: () => setKey(keySelect.selectedIndex) },
+  ...(["major", "minor"] as const).map((mode) =>
+    h("optgroup", { label: mode === "major" ? "Major" : "Minor" }, ...KEYS.flatMap((k, n) => (k.mode === mode ? [h("option", { value: String(n) }, keyNames[n])] : []))),
+  ),
+);
+keySelect.selectedIndex = KEYS.findIndex((k) => sameKey(k, band.key));
+const keyCtl = h("span", { class: "meta key" }, keySelect);
+
+function setKey(n: number) {
+  const key = KEYS[n];
+  if (!key || sameKey(key, band.key)) return;
+  band.setKey(key);
+  system(`The band moves to ${keyName(key)} from the next bar.`);
+}
+
+// The loop length: 1, 2 or 4 bars for every part, from the next bar.
+const barButtons = new Map<LoopLength, HTMLButtonElement>();
+const barsCtl = h(
+  "span",
+  { class: "meta bars", role: "group", "aria-label": "Loop length" },
+  ...LOOP_LENGTHS.map((n) => {
+    const b = h("button", { type: "button", "aria-pressed": String(n === band.loopBars), "aria-label": `${n} ${n === 1 ? "bar" : "bars"}`, onclick: () => setLoopBars(n) }, String(n));
+    barButtons.set(n, b);
+    return b;
+  }),
+  h("span", { class: "bars-unit", "aria-hidden": "true" }, "bars"),
+);
+
+function setLoopBars(n: LoopLength) {
+  if (n === band.loopBars) return;
+  band.setLoopBars(n);
+  for (const [k, b] of barButtons) b.setAttribute("aria-pressed", String(k === n));
+  for (const i of INSTRUMENTS) refreshGrid(i);
+  system(`The loop is ${n} ${n === 1 ? "bar" : "bars"} long from the next bar.`);
+}
+
 // "Measured": the tested number and this session's count of where replies ran. Both come from code:
 // the number is the recorded test result, the count is tallied from each reply's inferenceSource.
 const tally = { local: 0, cloud: 0 };
@@ -436,27 +478,52 @@ function refreshGrid(instrument: Instrument) {
   entry.grid = next;
 }
 
-// A MIDI file of the loop or the song, saved by the browser. Code only, no model.
-function downloadMidi(title: string, arrangement?: Arrangement) {
-  const bytes = songToMidi({ title, tempo: band.tempo, parts: engine.allParts(), arrangement, loopBars: LOOP_BARS });
+// Saves a file through the browser.
+function saveFile(name: string, bytes: Uint8Array<ArrayBuffer>, type: string) {
   // The iPhone web view can't save a file, so the app hands it to the share sheet instead.
   const share = nativeAI()?.share;
   if (share) {
     let bin = "";
-    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-    share(midiFileName(title), btoa(bin), "audio/midi").catch((e) => console.warn("share failed", e));
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    share(name, btoa(bin), type).catch((e) => console.warn("share failed", e));
     return;
   }
-  const url = URL.createObjectURL(new Blob([bytes], { type: "audio/midi" }));
-  const a = h("a", { href: url, download: midiFileName(title) });
+  const url = URL.createObjectURL(new Blob([bytes], { type }));
+  const a = h("a", { href: url, download: name });
   document.body.append(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
+// A MIDI file of the loop or the song. Code only, no model.
+function downloadMidi(title: string, arrangement?: Arrangement) {
+  saveFile(midiFileName(title), songToMidi({ title, tempo: band.tempo, parts: engine.allParts(), arrangement, loopBars: band.loopBars }), "audio/midi");
+}
+
+// A WAV file of the loop or the song: the same samples and mix as the live band, rendered offline on this device
+// (nothing plays aloud, no network once the sounds are loaded). The file name says the key and the tempo.
+async function downloadWav(button: HTMLButtonElement, title: string, arrangement?: Arrangement) {
+  if (button.disabled) return;
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = "Making the WAV";
+  try {
+    const plan = renderPlan({ tempo: band.tempo, parts: engine.allParts(), loopBars: band.loopBars, arrangement });
+    const { channels, sampleRate } = await engine.render(plan, band.tempo);
+    saveFile(wavFileName(title, band.key, band.tempo), encodeWav(channels, sampleRate), "audio/wav");
+  } catch (e) {
+    console.warn("wav failed", e);
+    system("The WAV file couldn't be made. The sounds may not have loaded: check your connection and try again.");
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+
 const produceBtn = h("button", { class: "btn dark", type: "button", onclick: () => void send("@producer make it a song") }, "Make it a song");
 const loopMidiBtn = h("button", { class: "chip-btn midi-loop", type: "button", title: "A MIDI file of the loop", onclick: () => downloadMidi("Jamigo loop") }, "Download loop (MIDI)");
+const loopWavBtn: HTMLButtonElement = h("button", { class: "chip-btn wav-loop", type: "button", title: "A WAV file of the loop, as you hear it", onclick: () => void downloadWav(loopWavBtn, "Jamigo loop") }, "Download loop (WAV)");
 const produceNote = h("p", { class: "producer-note" }, "");
 // The Producer is a cassette: its reels turn while it writes the song plan.
 const tapeWindow = h(
@@ -469,7 +536,7 @@ const producer = h(
   "div",
   { class: "producer-panel" },
   h("div", { class: "tape-label" }, h("div", { class: "producer-copy" }, h("h3", {}, "The Producer"), produceNote), tapeWindow),
-  h("div", { class: "producer-actions" }, produceBtn, loopMidiBtn),
+  h("div", { class: "producer-actions" }, produceBtn, loopMidiBtn, loopWavBtn),
 );
 
 const hero = h(
@@ -482,7 +549,7 @@ const hero = h(
 const stage = h(
   "section",
   { class: "stage", "aria-label": "The band" },
-  h("div", { class: "room-card" }, stageEl, h("div", { class: "mixer" }, h("div", { class: "mixer-head" }, h("div", { class: "readout" }, tempoCtl, h("span", { class: "meta key" }, keyName(band.key)))), ...INSTRUMENTS.map(lane))),
+  h("div", { class: "room-card" }, stageEl, h("div", { class: "mixer" }, h("div", { class: "mixer-head" }, h("div", { class: "readout" }, tempoCtl, keyCtl, barsCtl)), ...INSTRUMENTS.map(lane))),
   producer,
 );
 
@@ -705,6 +772,7 @@ function producerReply(r: ProducerResult) {
     bubble.append(h("div", { class: "reply-text" }, wholeSentences(a.reply)));
     const tl = timeline(a);
     const play = h("button", { class: "btn primary", type: "button" }, icon.play(), "Play the song");
+    const songWav: HTMLButtonElement = h("button", { class: "chip-btn wav-song", type: "button", onclick: () => void downloadWav(songWav, a.title, a) }, "Download the song (WAV)");
     play.addEventListener("click", async () => {
       wake();
       // A song already playing is replaced: clear its lit section first.
@@ -718,7 +786,7 @@ function producerReply(r: ProducerResult) {
       { class: "part-card song-card" },
       h("div", { class: "song-head" }, h("div", {}, h("div", { class: "song-title" }, a.title), h("div", { class: "song-meta" }, `${a.sections.length} sections, ${c.seconds} seconds`)), play),
       tl,
-      h("div", { class: "row" }, h("button", { class: "chip-btn midi-song", type: "button", onclick: () => downloadMidi(a.title, a) }, "Download the song (MIDI)")),
+      h("div", { class: "row" }, h("button", { class: "chip-btn midi-song", type: "button", onclick: () => downloadMidi(a.title, a) }, "Download the song (MIDI)"), songWav),
     );
     card.append(
       c.status === "ok"

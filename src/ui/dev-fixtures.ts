@@ -8,8 +8,7 @@ import type { EditRequest } from "../ai/intent-prompt.ts";
 import { NO_EDIT } from "../music/compose.ts";
 import { replyFor } from "../chat-words.ts";
 import { checkArrangement } from "../music/validator.ts";
-import { LOOP_BARS } from "../music/seed.ts";
-import type { Instrument } from "../music/theory.ts";
+import { keyName, type Instrument } from "../music/theory.ts";
 
 interface Hooks {
   band: Band;
@@ -41,7 +40,7 @@ export function install(hooks: Hooks) {
       hooks.markStep(text);
       const raw = JSON.stringify({
         title: "Rainy walk to school",
-        key: "D minor",
+        key: keyName(band.key),
         tempo: band.tempo,
         reply: "Soft keys first, the whole band in the middle, then drums and bass to walk you home.",
         sections: [
@@ -52,7 +51,7 @@ export function install(hooks: Hooks) {
           { name: "outro", bars: 4, instruments: ["drums", "bass"], energy: "low", fill: false },
         ],
       });
-      const check = checkArrangement(raw, { key: band.key, tempo: band.tempo, loopBars: LOOP_BARS });
+      const check = checkArrangement(raw, { key: band.key, tempo: band.tempo, loopBars: band.loopBars });
       hooks.producerReply({ check, model: MODELS.in_cloud, ms, ...where });
     },
     error(text: string, why: string, named?: Instrument | "everyone") {

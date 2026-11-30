@@ -5,6 +5,7 @@ import * as Tone from "tone";
 import { INSTRUMENTS, LENGTH_STEPS, STEPS_PER_BAR, VELOCITY_GAIN, noteName, type Instrument } from "./theory.ts";
 import { ENERGY_GAIN, songNoteGain, sparseMakeupDb } from "./loudness.ts";
 import type { Arrangement, Part, Section, Step } from "./schema.ts";
+import { RENDER_TAIL_SECONDS, type RenderPlan } from "./render.ts";
 
 type NoteListener = (instrument: Instrument, step: Step) => void;
 type StepListener = (step: number, songBar: number | null) => void;
@@ -17,33 +18,62 @@ const SAMPLE_NOTES: Record<Exclude<Instrument, "drums">, string[]> = {
 };
 
 
-function sampler(instrument: Exclude<Instrument, "drums">, volume: number): Tone.Sampler {
-  const urls = Object.fromEntries(SAMPLE_NOTES[instrument].map((n) => [n, `${n}.mp3`]));
-  return new Tone.Sampler({ urls, baseUrl: `${import.meta.env.BASE_URL}samples/${instrument}/`, release: 0.6, volume });
+type Pitched = Exclude<Instrument, "drums">;
+type SampleSet = Record<Pitched, Record<string, Tone.ToneAudioBuffer>>;
+type NodeContext = { context?: Tone.BaseContext };
+
+// The bundled samples, loaded once. The live band and the WAV export play the same decoded buffers.
+async function loadSamples(): Promise<SampleSet> {
+  const out = {} as SampleSet;
+  for (const instrument of Object.keys(SAMPLE_NOTES) as Pitched[]) {
+    const buffers = new Tone.ToneAudioBuffers({ urls: Object.fromEntries(SAMPLE_NOTES[instrument].map((n) => [n, `${n}.mp3`])), baseUrl: `${import.meta.env.BASE_URL}samples/${instrument}/` });
+    out[instrument] = Object.fromEntries(SAMPLE_NOTES[instrument].map((n) => [n, buffers.get(n)]));
+  }
+  await Tone.loaded();
+  return out;
+}
+
+function sampler(samples: SampleSet, instrument: Pitched, volume: number, ctx: NodeContext): Tone.Sampler {
+  return new Tone.Sampler({ urls: samples[instrument], release: 0.6, volume, ...ctx });
 }
 
 class DrumKit {
-  private kick = new Tone.MembraneSynth({
-    pitchDecay: 0.04,
-    octaves: 6,
-    envelope: { attack: 0.001, decay: 0.32, sustain: 0, release: 0.1 },
-    volume: -4,
-  });
-  private snareFilter = new Tone.Filter(1400, "highpass");
-  private snare = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.15, sustain: 0 }, volume: -10 });
-  private snareBody = new Tone.MembraneSynth({ pitchDecay: 0.02, octaves: 2, envelope: { attack: 0.001, decay: 0.1, sustain: 0 }, volume: -14 });
-  private clapFilter = new Tone.Filter(1600, "bandpass");
-  private clap = new Tone.NoiseSynth({ noise: { type: "pink" }, envelope: { attack: 0.002, decay: 0.12, sustain: 0 }, volume: -6 });
-  private hatFilter = new Tone.Filter(7000, "highpass");
-  private hat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.04, sustain: 0 }, volume: -16 });
-  private openHat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.28, sustain: 0 }, volume: -19 });
-  private tom = new Tone.MembraneSynth({ pitchDecay: 0.03, octaves: 2.5, envelope: { attack: 0.001, decay: 0.25, sustain: 0 }, volume: -8 });
-  private rim = new Tone.MembraneSynth({ pitchDecay: 0.005, octaves: 1, envelope: { attack: 0.001, decay: 0.04, sustain: 0 }, volume: -12 });
-  private cymbalFilter = new Tone.Filter(5200, "highpass");
-  private crash = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.002, decay: 1.1, sustain: 0 }, volume: -18 });
-  private ride = new Tone.NoiseSynth({ noise: { type: "pink" }, envelope: { attack: 0.001, decay: 0.35, sustain: 0 }, volume: -20 });
+  private kick: Tone.MembraneSynth;
+  private snareFilter: Tone.Filter;
+  private snare: Tone.NoiseSynth;
+  private snareBody: Tone.MembraneSynth;
+  private clapFilter: Tone.Filter;
+  private clap: Tone.NoiseSynth;
+  private hatFilter: Tone.Filter;
+  private hat: Tone.NoiseSynth;
+  private openHat: Tone.NoiseSynth;
+  private tom: Tone.MembraneSynth;
+  private rim: Tone.MembraneSynth;
+  private cymbalFilter: Tone.Filter;
+  private crash: Tone.NoiseSynth;
+  private ride: Tone.NoiseSynth;
 
-  constructor(out: Tone.ToneAudioNode) {
+  constructor(out: Tone.ToneAudioNode, ctx: NodeContext = {}) {
+    this.kick = new Tone.MembraneSynth({
+      pitchDecay: 0.04,
+      octaves: 6,
+      envelope: { attack: 0.001, decay: 0.32, sustain: 0, release: 0.1 },
+      volume: -4,
+      ...ctx,
+    });
+    this.snareFilter = new Tone.Filter({ frequency: 1400, type: "highpass", ...ctx });
+    this.snare = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.15, sustain: 0 }, volume: -10, ...ctx });
+    this.snareBody = new Tone.MembraneSynth({ pitchDecay: 0.02, octaves: 2, envelope: { attack: 0.001, decay: 0.1, sustain: 0 }, volume: -14, ...ctx });
+    this.clapFilter = new Tone.Filter({ frequency: 1600, type: "bandpass", ...ctx });
+    this.clap = new Tone.NoiseSynth({ noise: { type: "pink" }, envelope: { attack: 0.002, decay: 0.12, sustain: 0 }, volume: -6, ...ctx });
+    this.hatFilter = new Tone.Filter({ frequency: 7000, type: "highpass", ...ctx });
+    this.hat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.04, sustain: 0 }, volume: -16, ...ctx });
+    this.openHat = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.001, decay: 0.28, sustain: 0 }, volume: -19, ...ctx });
+    this.tom = new Tone.MembraneSynth({ pitchDecay: 0.03, octaves: 2.5, envelope: { attack: 0.001, decay: 0.25, sustain: 0 }, volume: -8, ...ctx });
+    this.rim = new Tone.MembraneSynth({ pitchDecay: 0.005, octaves: 1, envelope: { attack: 0.001, decay: 0.04, sustain: 0 }, volume: -12, ...ctx });
+    this.cymbalFilter = new Tone.Filter({ frequency: 5200, type: "highpass", ...ctx });
+    this.crash = new Tone.NoiseSynth({ noise: { type: "white" }, envelope: { attack: 0.002, decay: 1.1, sustain: 0 }, volume: -18, ...ctx });
+    this.ride = new Tone.NoiseSynth({ noise: { type: "pink" }, envelope: { attack: 0.001, decay: 0.35, sustain: 0 }, volume: -20, ...ctx });
     this.kick.connect(out);
     this.snare.chain(this.snareFilter, out);
     this.snareBody.connect(out);
@@ -93,6 +123,39 @@ class DrumKit {
   }
 }
 
+interface Voices {
+  drums: DrumKit;
+  bass: Tone.Sampler;
+  keys: Tone.Sampler;
+  lead: Tone.Sampler;
+  bus: Tone.Gain;
+  makeup: Record<Instrument, Tone.Gain>;
+  ready: Promise<void>;
+}
+
+// The band's mix: drums and bass dry, keys and melody through a little reverb, all through one compressor.
+// Built on the live context for the band, or on an offline context for a WAV file.
+function buildVoices(samples: SampleSet, context?: Tone.BaseContext): Voices {
+  const ctx: NodeContext = context ? { context } : {};
+  const bus = new Tone.Gain({ gain: 0.9, ...ctx });
+  const comp = new Tone.Compressor({ threshold: -16, ratio: 3, attack: 0.01, release: 0.2, ...ctx });
+  const reverb = new Tone.Reverb({ decay: 1.6, wet: 0.16, ...ctx });
+  bus.chain(comp, context ? context.destination : Tone.getDestination());
+  reverb.connect(bus);
+  // One make-up gain per player: 1 in the loop, raised in sparse song sections (see loudness.ts).
+  const makeup: Record<Instrument, Tone.Gain> = {
+    drums: new Tone.Gain({ gain: 1, ...ctx }).connect(bus),
+    bass: new Tone.Gain({ gain: 1, ...ctx }).connect(bus),
+    keys: new Tone.Gain({ gain: 1, ...ctx }).connect(reverb),
+    lead: new Tone.Gain({ gain: 1, ...ctx }).connect(reverb),
+  };
+  const drums = new DrumKit(makeup.drums, ctx);
+  const bass = sampler(samples, "bass", -3, ctx).connect(makeup.bass);
+  const keys = sampler(samples, "keys", -9, ctx).connect(makeup.keys);
+  const lead = sampler(samples, "lead", -6, ctx).connect(makeup.lead);
+  return { drums, bass, keys, lead, bus, makeup, ready: reverb.ready };
+}
+
 export class BandEngine {
   private parts: Record<Instrument, Part>;
   private index: Record<Instrument, Map<number, Step[]>>;
@@ -100,7 +163,8 @@ export class BandEngine {
   readonly muted = new Set<Instrument>();
   private step = 0;
   private repeatId: number | undefined;
-  private voices?: { drums: DrumKit; bass: Tone.Sampler; keys: Tone.Sampler; lead: Tone.Sampler; bus: Tone.Gain; makeup: Record<Instrument, Tone.Gain> };
+  private voices?: Voices;
+  private samples?: SampleSet;
   private song: { arrangement: Arrangement; startStep: number; bounds: number[] } | null = null;
   private currentSection: number | null = null;
   private noteListeners: NoteListener[] = [];
@@ -156,25 +220,29 @@ export class BandEngine {
   }
 
   private async loadVoices(): Promise<void> {
-    const bus = new Tone.Gain(0.9);
-    const comp = new Tone.Compressor({ threshold: -16, ratio: 3, attack: 0.01, release: 0.2 });
-    const reverb = new Tone.Reverb({ decay: 1.6, wet: 0.16 });
-    bus.chain(comp, Tone.getDestination());
-    reverb.connect(bus);
-    // One make-up gain per player: 1 in the loop, raised in sparse song sections (see loudness.ts).
-    const makeup: Record<Instrument, Tone.Gain> = {
-      drums: new Tone.Gain(1).connect(bus),
-      bass: new Tone.Gain(1).connect(bus),
-      keys: new Tone.Gain(1).connect(reverb),
-      lead: new Tone.Gain(1).connect(reverb),
-    };
-    const drums = new DrumKit(makeup.drums);
-    const bass = sampler("bass", -3).connect(makeup.bass);
-    const keys = sampler("keys", -9).connect(makeup.keys);
-    const lead = sampler("lead", -6).connect(makeup.lead);
-    await Promise.all([Tone.loaded(), reverb.ready]);
-    this.voices = { drums, bass, keys, lead, bus, makeup };
+    this.samples = await loadSamples();
+    const voices = buildVoices(this.samples);
+    await voices.ready;
+    this.voices = voices;
     this.loaded = true;
+  }
+
+  // The loop or the song as sound, rendered offline (faster than real time, nothing plays aloud) with the same
+  // samples, drum kit, mix and reverb as the live band. Needs no network once the samples are loaded.
+  async render(plan: RenderPlan, tempo: number, sampleRate = 44100): Promise<{ channels: Float32Array[]; sampleRate: number }> {
+    await this.load();
+    const context = new Tone.OfflineContext(2, plan.seconds + RENDER_TAIL_SECONDS, sampleRate);
+    context.transport.bpm.value = tempo;
+    const v = buildVoices(this.samples!, context);
+    await v.ready;
+    for (const g of plan.gains) v.makeup[g.instrument].gain.setValueAtTime(g.gain, g.time);
+    for (const n of plan.notes) {
+      if (n.instrument === "drums") v.drums.play(n.pitch, n.time, n.velocity);
+      else v[n.instrument].triggerAttackRelease(noteName(n.pitch), n.duration, n.time, n.velocity);
+    }
+    const buffer = await context.render();
+    const channels = buffer.toArray();
+    return { channels: Array.isArray(channels) ? channels : [channels, channels], sampleRate };
   }
 
   // Swaps a part in on the next downbeat, so a change never lands mid-bar.
