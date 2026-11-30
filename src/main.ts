@@ -134,6 +134,14 @@ function setMode(mode: JamMode) {
   band.mode = mode;
   for (const [k, b] of Object.entries(modeButtons)) b.setAttribute("aria-pressed", String(k === mode));
   if (mode === "only_on_device") void warmUp();
+  // The Producer's button depends on the mode when offline (songNeedsSignal).
+  void refreshStatus();
+}
+
+// In the on-device-only mode the Producer plans on this computer and sends nothing, so only the other modes need a
+// signal for a song.
+function songNeedsSignal(): boolean {
+  return !navigator.onLine && band.mode !== "only_on_device";
 }
 
 // Start Chrome's built-in model after a click (browsers require one), and show the download.
@@ -194,9 +202,10 @@ async function refreshStatus() {
   statusText.textContent = statusWords(deviceStatus, offline, warmProgress, nativeAI()?.onDevice ? "split" : nativeAI() ? "cloud" : false, last);
   // Keep the reason in view after a failed download start, until the model turns up or a reply says more.
   if (warmFailed && !offline && !local && (!last || last === "in_cloud")) statusText.textContent = WARM_FAILED;
-  produceBtn.disabled = offline;
-  producer.classList.toggle("off", offline);
-  produceNote.textContent = offline ? "Back when you're online." : "Turns your loop into a song.";
+  const songOff = songNeedsSignal();
+  produceBtn.disabled = songOff;
+  producer.classList.toggle("off", songOff);
+  produceNote.textContent = songOff ? "Back when you're online." : "Turns your loop into a song.";
   offlineBar.hidden = !offline;
   // On an iPhone with Apple Intelligence, Apple's model still picks who and the mood offline (Chrome's model isn't there).
   offlineBar.textContent = local
@@ -749,7 +758,7 @@ async function send(text: string) {
   const { target, message } = parseMessage(t);
   try {
     if (target === "producer") {
-      if (!navigator.onLine) {
+      if (songNeedsSignal()) {
         system("The Producer needs the internet. The band keeps playing offline.");
         return;
       }
@@ -796,7 +805,7 @@ composer.addEventListener("submit", (e) => {
 const mentions = mentionMenu(
   input,
   (o) => (o.target === "producer" ? producerAvatar() : o.target === "everyone" ? bandFaces() : avatar(o.target)),
-  (o) => (o.target === "producer" && !navigator.onLine ? "Needs the internet" : o.role),
+  (o) => (o.target === "producer" && songNeedsSignal() ? "Needs the internet" : o.role),
 );
 composer.append(mentions.list, mentions.status);
 
