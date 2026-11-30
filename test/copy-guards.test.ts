@@ -29,7 +29,7 @@ test("negative control: a hero the guard doesn't know fails the iPhone build", (
 // change is one pass over this list. The phone builds drop the line.
 const TAGLINE_SPOTS: [file: string, text: string][] = [
   ["src/main.ts", `"They play what you ask, even offline in Chrome."`],
-  ["index.html", `<meta name="description" content="Text your tiny band what to play, even offline in Chrome." />`],
+  ["index.html", `<meta name="description" content="A music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song." />`],
   ["README.md", "\nA music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.\n"],
   ["landing/src/index.html", `<meta name="description" content="A music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song." />`],
   ["landing/src/index.html", `<p class="lead">On the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.</p>`],
