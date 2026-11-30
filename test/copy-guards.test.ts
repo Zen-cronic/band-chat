@@ -57,3 +57,9 @@ test("the About page's privacy line says where messages and songs go in each mod
   assert.match(lead, /In Auto, a song request sends the band's notes and your request to the cloud/);
   assert.match(lead, /with “This computer only”, nothing is sent/);
 });
+
+test("the app page's description still has the offline clause the phone builds drop", () => {
+  const clause = "They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.";
+  assert.ok(readFileSync("index.html", "utf8").includes(clause));
+  for (const config of ["vite.ios.config.ts", "vite.android.config.ts"]) assert.ok(readFileSync(config, "utf8").includes(clause), config);
+});

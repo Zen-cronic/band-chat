@@ -85,12 +85,13 @@ function android(): Plugin {
     transformIndexHtml: {
       order: "pre",
       handler(html) {
-        for (const from of [`src="/src/main.ts"`, "Text your tiny band what to play, even offline in Chrome."]) {
+        const offline = "They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.";
+        for (const from of [`src="/src/main.ts"`, offline]) {
           if (!html.includes(from)) throw new Error(`android index.html: missing ${from}`);
         }
         return html
           .replace(`src="/src/main.ts"`, `src="/src/android/entry.ts"`)
-          .replace("Text your tiny band what to play, even offline in Chrome.", "Text your tiny band what to play.");
+          .replace(offline, "They change their parts as you type, and the cloud turns your loop into a song.");
       },
     },
   };
