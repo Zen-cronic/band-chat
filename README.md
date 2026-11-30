@@ -4,7 +4,18 @@ Text your tiny band what to play, even offline in Chrome.
 
 **Try it:** https://bandchat-hybrid-2026.web.app/app/ (Chrome on a desktop computer, no sign-in). About Jamigo: https://bandchat-hybrid-2026.web.app/
 
+
 **43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50, and the cloud model (gemini-3.5-flash-lite) scored 46 of 50: all 46 of its answers were right, and the other 4 calls failed (3 on the free tier's rate limit, 1 on a server error). A separate AI agent (claude-opus-5-5) wrote the 50 messages and their expected answers without seeing the app's prompt. [How we measured it](#how-we-measured-it).
+
+## Where each job runs
+
+| Platform | Read a message | Arrange a song | What you see |
+|---|---|---|---|
+| Web (Chrome on a computer) | On the computer first (PREFER_ON_DEVICE); the cloud when Chrome's model isn't there or fails on a message | Cloud first; Chrome's built-in model (ONLY_ON_DEVICE) when the cloud fails | Every reply: "On this computer" or "In the cloud" |
+| Android | On the phone first where it has Gemini Nano (PREFER_ON_DEVICE); the cloud on our Pixel 8a, which has none | Cloud | Every reply says where it ran |
+| iPhone | Apple's on-device model picks who and the mood on the phone; the cloud reads how the settings move | Cloud | Every reply says which part ran where |
+
+"This computer only" (in More, under "Where replies run") keeps every message and the song plan on the computer.
 
 Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove. Message one of them, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. When you're online, the Producer turns your loop into a whole song, and you can download it as a MIDI file.
 
