@@ -34,16 +34,22 @@ export async function askProducer(input: ProducerPromptInput, onWait?: WaitListe
   }
   const name = await modelName("bandchat_producer_model");
   const prompt = producerPrompt(input);
-  const ask = (route: ProducerRoute) => async () => {
-    const options = route === "cloud" ? { timeout: PRODUCER_CLOUD_TIMEOUT_MS } : undefined;
+  const onlyOnDevice = mode === "only_on_device";
+  const deviceReady = async () => (await onDeviceStatus()) === "available";
+  const fallbackOn = () => featureOn("bandchat_producer_fallback");
+  // The cloud is cut off after PRODUCER_CLOUD_TIMEOUT_MS only so the built-in model can answer instead. With no
+  // fallback (no built-in model, or the switch off), a slow cloud plan keeps the SDK's own limit and can still arrive.
+  const canFallBack = !onlyOnDevice && (await fallbackOn().catch(() => false)) && (await deviceReady().catch(() => false));
+  const ask = (route: ProducerRoute, timeout?: number) => async () => {
+    const options = timeout !== undefined ? { timeout } : undefined;
     const result = await getGenerativeModel(ai, producerModelParams(name, route), options).generateContent(prompt);
     return result.response.text();
   };
-  const plan = await planSong(mode === "only_on_device", {
-    cloud: () => cloudQueue.run(ask("cloud"), onWait),
+  const plan = await planSong(onlyOnDevice, {
+    cloud: () => cloudQueue.run(ask("cloud", canFallBack ? PRODUCER_CLOUD_TIMEOUT_MS : undefined), onWait),
     device: ask("device"),
-    deviceReady: async () => (await onDeviceStatus()) === "available",
-    fallbackOn: () => featureOn("bandchat_producer_fallback"),
+    deviceReady,
+    fallbackOn,
     warn: (what, e) => console.warn(what, describeError(e)),
   });
   const ms = Math.round(performance.now() - started);
