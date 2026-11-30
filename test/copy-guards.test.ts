@@ -63,3 +63,10 @@ test("the app page's description still has the offline clause the phone builds d
   assert.ok(readFileSync("index.html", "utf8").includes(clause));
   for (const config of ["vite.ios.config.ts", "vite.android.config.ts"]) assert.ok(readFileSync(config, "utf8").includes(clause), config);
 });
+
+test("the web hero uses the tagline's words, and no judge-facing copy says \"tiny band\"", () => {
+  assert.ok(main.includes(`h("span", {}, "Text an AI band "), h("span", {}, "what to play.")`));
+  for (const file of ["src/main.ts", "index.html", "README.md", "landing/src/index.html", "package.json"]) {
+    assert.ok(!/tiny band/i.test(readFileSync(file, "utf8")), `${file} still says "tiny band"`);
+  }
+});

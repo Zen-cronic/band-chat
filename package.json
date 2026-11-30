@@ -1,7 +1,7 @@
 {
   "name": "band-chat-web",
   "private": true,
-  "description": "Text your tiny band what to play. Web prototype.",
+  "description": "Text an AI band what to play. Web prototype.",
   "license": "Apache-2.0",
   "type": "module",
   "engines": {

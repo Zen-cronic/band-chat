@@ -542,7 +542,7 @@ const producer = h(
 const hero = h(
   "div",
   { class: "hero" },
-  h("h2", { class: "hero-line" }, h("span", {}, "Text your "), h("span", {}, "tiny band.")),
+  h("h2", { class: "hero-line" }, h("span", {}, "Text an AI band "), h("span", {}, "what to play.")),
   h("p", { class: "hero-sub" }, "They play what you ask, even offline in Chrome."),
 );
 
