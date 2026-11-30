@@ -2,6 +2,8 @@
 
 A music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.
 
+**Watch the demo (1:52):** https://youtu.be/wvonmd7WSOo
+
 **Try it:** https://bandchat-hybrid-2026.web.app/app/ in Chrome on a desktop computer, no sign-in. On phones: the [iPhone beta on TestFlight](https://testflight.apple.com/join/y7rdFh66) and the [Android APK](https://github.com/Zen-cronic/jamigo/releases/tag/v1.0.0-android) (a real phone). About Jamigo: https://bandchat-hybrid-2026.web.app/
 
 For anyone who makes music without a band. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove. Message one in plain words, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. Firebase AI Logic reads each message on your device first, and the app's own code writes every note. Online, the Producer turns your loop into a whole song you can download as a MIDI file.
