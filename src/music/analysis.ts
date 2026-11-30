@@ -18,12 +18,13 @@ export function offbeatShare(part: Part): number {
   return part.steps.filter((s) => s.index % 4 !== 0).length / part.steps.length;
 }
 
-// Share of notes the two parts have in common, comparing both over a 2-bar span.
+// Share of notes the two parts have in common, comparing both over the longer one's span (at least 2 bars).
 // "notes" compares step and pitch only; "full" also compares length and velocity.
 export function similarity(a: Part, b: Part, mode: "notes" | "full" = "notes"): number {
+  const span = Math.max(2, a.bars, b.bars);
   const expand = (p: Part) => {
     const out = new Set<string>();
-    for (let rep = 0; rep < 2 / p.bars; rep++) {
+    for (let rep = 0; rep < span / p.bars; rep++) {
       for (const s of p.steps) {
         const at = `${s.index + rep * p.bars * STEPS_PER_BAR}:${s.pitch}`;
         out.add(mode === "full" ? `${at}:${s.length}:${s.velocity}` : at);

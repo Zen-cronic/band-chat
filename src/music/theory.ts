@@ -1,7 +1,10 @@
 // Keys, scales, instrument ranges and the step grid shared by the engine, the validator and the prompts.
 
 export const STEPS_PER_BAR = 16;
-export const MAX_BARS = 2;
+export const MAX_BARS = 4;
+// Loop lengths the band can play, in bars. A part is 1, 2 or 4 bars long.
+export const LOOP_LENGTHS = [1, 2, 4] as const;
+export type LoopLength = (typeof LOOP_LENGTHS)[number];
 export const MAX_STEPS = STEPS_PER_BAR * MAX_BARS;
 
 export type Instrument = "drums" | "bass" | "keys" | "lead";
@@ -14,7 +17,7 @@ export interface Key {
 }
 
 const NOTE_NAMES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
-const SCALE_STEPS: Record<Mode, number[]> = {
+export const SCALE_STEPS: Record<Mode, number[]> = {
   major: [0, 2, 4, 5, 7, 9, 11],
   minor: [0, 2, 3, 5, 7, 8, 10],
 };
@@ -66,6 +69,9 @@ export const SPECS: Record<Instrument, InstrumentSpec> = {
 export function noteName(midi: number): string {
   return `${NOTE_NAMES[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
 }
+
+// The keys the band can play in: every major and minor key, with the flat names keyName uses.
+export const KEYS: Key[] = (["major", "minor"] as Mode[]).flatMap((mode) => NOTE_NAMES.map((_, tonic) => ({ tonic, mode })));
 
 export function keyName(key: Key): string {
   return `${NOTE_NAMES[key.tonic]} ${key.mode}`;

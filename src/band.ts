@@ -14,7 +14,8 @@ import { compose, seedFrom } from "./music/compose.ts";
 import { checkArrangement, type ArrangementCheck } from "./music/validator.ts";
 import { describeChange } from "./music/analysis.ts";
 import { BAND, LOOP_BARS, SEED_KEY, SEED_PARTS, SEED_TEMPO, type Member } from "./music/seed.ts";
-import { INSTRUMENTS, type Instrument, type Key } from "./music/theory.ts";
+import { INSTRUMENTS, sameKey, type Instrument, type Key, type LoopLength } from "./music/theory.ts";
+import { resizePart, transposeBand } from "./music/transform.ts";
 import type { Part } from "./music/schema.ts";
 
 export interface PartChange {
@@ -65,8 +66,9 @@ import { replyFor } from "./chat-words.ts";
 
 export class Band {
   readonly engine: BandEngine;
-  readonly key: Key = SEED_KEY;
+  key: Key = SEED_KEY;
   tempo = SEED_TEMPO;
+  loopBars: LoopLength = LOOP_BARS;
   mode: JamMode = "prefer_on_device";
   readonly log: LogEntry[] = [];
 
@@ -150,7 +152,7 @@ export class Band {
   private plans = new Map<string, ProducerResult>();
 
   async produce(request?: string, onWait?: WaitListener): Promise<ProducerResult> {
-    const input = { key: this.key, tempo: this.tempo, loopBars: LOOP_BARS, parts: this.engine.allParts(), request };
+    const input = { key: this.key, tempo: this.tempo, loopBars: this.loopBars, parts: this.engine.allParts(), request };
     const cacheKey = JSON.stringify(input);
     const cached = this.plans.get(cacheKey);
     if (cached) return { ...cached, cached: true };
@@ -160,7 +162,7 @@ export class Band {
         const cloudError = a?.cloudError ?? (err && this.mode !== "only_on_device" ? cloudErrorTag(err) : undefined);
         return { inference_source: err ? "failed" : (a?.source ?? "in_cloud"), cached: "no", ...(cloudError ? { cloud_error: cloudError } : {}) };
       });
-      const check = checkArrangement(answer.raw, { key: this.key, tempo: this.tempo, loopBars: LOOP_BARS });
+      const check = checkArrangement(answer.raw, { key: this.key, tempo: this.tempo, loopBars: this.loopBars });
       const source = answer.source ?? "in_cloud";
       const result: ProducerResult = { check, model: answer.model, ms: answer.ms, source, label: answer.label, cloud: answer.cloud };
       // A plan from the built-in model isn't kept, so the next try asks again: the cloud first, unless "This computer only" is on.
@@ -175,5 +177,34 @@ export class Band {
   setTempo(bpm: number) {
     this.tempo = bpm;
     this.engine.setTempo(bpm);
+  }
+
+  // A new key for the whole band, from the next bar. Code moves every note (src/music/transform.ts).
+  setKey(key: Key): string[] {
+    if (sameKey(key, this.key)) return [];
+    const { parts, fixes } = transposeBand(this.engine.allParts(), this.key, key);
+    this.key = key;
+    this.longer.clear();
+    for (const i of INSTRUMENTS) this.engine.setPart(i, parts[i]);
+    return fixes;
+  }
+
+  // The parts as they were before the loop was made shorter, so going back to a longer loop gives back the bars
+  // that were cut, as long as nothing changed the part in between.
+  private longer = new Map<Instrument, { short: Part; full: Part }>();
+
+  // A new loop length for every part, from the next bar: the first bars of a longer part, a shorter part repeated.
+  setLoopBars(bars: LoopLength) {
+    if (bars === this.loopBars) return;
+    for (const i of INSTRUMENTS) {
+      const now = this.engine.part(i);
+      const kept = this.longer.get(i);
+      const from = kept && kept.short === now ? kept.full : now;
+      const next = resizePart(from, bars);
+      if (bars < from.bars) this.longer.set(i, { short: next, full: from });
+      else this.longer.delete(i);
+      this.engine.setPart(i, next);
+    }
+    this.loopBars = bars;
   }
 }

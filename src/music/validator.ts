@@ -146,9 +146,14 @@ export function checkPart(raw: unknown, instrument: Instrument, ctx: PartContext
     bars = MAX_BARS;
     note("bars");
   }
+  // Loops are 1, 2 or 4 bars long.
+  if (bars === 3) {
+    bars = 4;
+    note("bars");
+  }
   // A 1-bar part with notes in bar 2 really meant 2 bars.
   const maxIndex = Math.max(-1, ...rawSteps.map((s) => Number((s as Step)?.index)).filter(Number.isFinite));
-  if (bars === 1 && maxIndex >= STEPS_PER_BAR && maxIndex < MAX_BARS * STEPS_PER_BAR) {
+  if (bars === 1 && maxIndex >= STEPS_PER_BAR && maxIndex < 2 * STEPS_PER_BAR) {
     bars = 2;
     note("bars");
   }
