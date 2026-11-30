@@ -1,4 +1,4 @@
-// The fixed cases for the Producer's on-device measurement (pre-registered before the first run).
+// The fixed cases for the Producer's on-device measurement (fixed before the first run).
 // Pure: the page and the scorer build the same inputs from here.
 import { compose, NO_EDIT, type Edit } from "../music/compose.ts";
 import { SEED_KEY, SEED_PARTS, LOOP_BARS } from "../music/seed.ts";

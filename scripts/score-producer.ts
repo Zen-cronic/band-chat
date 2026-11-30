@@ -1,4 +1,4 @@
-// Scores a saved Producer on-device run against its pre-registered bars. Usage: node scripts/score-producer.ts <label>
+// Scores a saved Producer on-device run against its bars, fixed before the run. Usage: node scripts/score-producer.ts <label>
 // Writes eval/producer-device/results/<label>.score.json and prints the summary.
 import { readFileSync, writeFileSync } from "node:fs";
 import { checkArrangement } from "../src/music/validator.ts";
