@@ -1,27 +1,30 @@
 // The web app's service worker, so a reload with no signal still opens the app in Chrome. Pure (no browser APIs at
-// module level), so the rules and the generated file can be tested in Node. `npm run build` writes dist/sw.js with
+// module level), so the rules and the generated file can be tested in Node. `npm run build` writes dist/app/sw.js with
 // scripts/write-sw.ts, and the web app registers it (src/main.ts). The phone apps never do.
 //
-// - It keeps only the app's own static files: the built page, its scripts, styles, fonts, the sound samples and the
-//   About pages. Anything on another origin (Firebase AI Logic, App Check, reCAPTCHA, Remote Config, Performance
-//   Monitoring) and every non-GET request goes straight to the network, untouched and never stored.
-// - Hashed files (/assets/), samples and fonts come from the cache first. Pages and other files come from the network
+// - The app lives at /app/ (APP_BASE) and the worker sits beside it, so its scope is /app/ only. The landing page at
+//   the site root is never touched.
+// - It keeps only the app's own static files: the built page, its scripts, styles, fonts and the sound samples.
+//   Anything on another origin (Firebase AI Logic, App Check, reCAPTCHA, Remote Config, Performance Monitoring),
+//   anything outside /app/ and every non-GET request goes straight to the network, untouched and never stored.
+// - Hashed files (/app/assets/) and samples come from the cache first. Pages and other files come from the network
 //   first, and from the cache only when the network fails.
 // - The cache is named after a hash of the built files, so each deploy gets a new cache and the old one is deleted.
+
+export const APP_BASE = "/app/";
 
 export type SwStrategy = "cache-first" | "network-first";
 
 // How the service worker answers one request, or null to leave it alone. It must stay self-contained: its source is
-// copied into sw.js as it is.
-export function swRoute(href: string, method: string, origin: string): SwStrategy | null {
+// copied into sw.js as it is, and the worker passes the base in.
+export function swRoute(href: string, method: string, origin: string, base: string = APP_BASE): SwStrategy | null {
   if (method !== "GET") return null;
   const url = new URL(href);
   if (url.origin !== origin) return null;
-  // Firebase Hosting's reserved URLs (/__/…), the dev server's (/__runlog), and the worker itself.
-  if (url.pathname.startsWith("/__") || url.pathname === "/sw.js") return null;
-  if (/^\/(assets|samples|about\/fonts)\//.test(url.pathname) || url.pathname === "/favicon.svg" || url.pathname === "/about/favicon.svg") {
-    return "cache-first";
-  }
+  // Only the app's own files. This also leaves out Firebase Hosting's reserved URLs (/__/…) and the landing page.
+  if (!url.pathname.startsWith(base) || url.pathname === base + "sw.js") return null;
+  const rest = url.pathname.slice(base.length);
+  if (/^(assets|samples)\//.test(rest) || rest === "favicon.svg") return "cache-first";
   return "network-first";
 }
 
@@ -30,14 +33,15 @@ export interface BuiltFile {
   bytes: Uint8Array;
 }
 
-// The URL each built file is served at, or undefined when it isn't kept for offline use.
-export function precacheUrl(path: string): string | undefined {
+// The URL each built file (relative to the app's build folder) is served at, or undefined when it isn't kept for
+// offline use.
+export function precacheUrl(path: string, base: string = APP_BASE): string | undefined {
   if (path === "sw.js" || path.endsWith(".map")) return undefined;
   // Chrome loads the .woff2 fonts; the .woff copies are for older browsers.
   if (path.endsWith(".woff")) return undefined;
-  if (path === "index.html") return "/";
-  if (path.endsWith("/index.html")) return `/${path.slice(0, -"index.html".length)}`;
-  return `/${path}`;
+  if (path === "index.html") return base;
+  if (path.endsWith("/index.html")) return `${base}${path.slice(0, -"index.html".length)}`;
+  return `${base}${path}`;
 }
 
 export async function cacheVersion(files: BuiltFile[]): Promise<string> {
@@ -57,14 +61,15 @@ export async function cacheVersion(files: BuiltFile[]): Promise<string> {
 
 // The rule's own source, with the type annotations (blanked out when Node runs TypeScript) taken off its first line.
 function routeSource(): string {
-  return swRoute.toString().replace(/^function swRoute\([^)]*\)[^{]*\{/, "function swRoute(href, method, origin) {");
+  return swRoute.toString().replace(/^function swRoute\([^{]*\)[^{]*\{/, "function swRoute(href, method, origin, base) {");
 }
 
-export async function serviceWorkerSource(files: BuiltFile[]): Promise<string> {
+export async function serviceWorkerSource(files: BuiltFile[], base: string = APP_BASE): Promise<string> {
   const version = await cacheVersion(files);
-  const urls = files.map((f) => precacheUrl(f.path)).filter((u): u is string => Boolean(u)).sort();
+  const urls = files.map((f) => precacheUrl(f.path, base)).filter((u): u is string => Boolean(u)).sort();
   return `// Generated by scripts/write-sw.ts from src/sw/offline.ts at build time. Do not edit.
 const VERSION = ${JSON.stringify(version)};
+const BASE = ${JSON.stringify(base)};
 const CACHE = "jamigo-" + VERSION;
 const PRECACHE = ${JSON.stringify(urls)};
 const route = ${routeSource()};
@@ -90,7 +95,7 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  const how = route(event.request.url, event.request.method, self.location.origin);
+  const how = route(event.request.url, event.request.method, self.location.origin, BASE);
   if (!how) return;
   event.respondWith(how === "cache-first" ? cacheFirst(event.request) : networkFirst(event.request));
 });
@@ -112,7 +117,7 @@ async function networkFirst(request) {
     const hit = await caches.match(request, { cacheName: CACHE, ignoreSearch: true, ignoreVary: true });
     if (hit) return hit;
     if (request.mode === "navigate") {
-      const shell = await caches.match(new URL(request.url).pathname.startsWith("/about/") ? "/about/" : "/", { cacheName: CACHE, ignoreVary: true });
+      const shell = await caches.match(BASE, { cacheName: CACHE, ignoreVary: true });
       if (shell) return shell;
     }
     throw error;

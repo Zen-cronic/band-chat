@@ -45,8 +45,13 @@ function evalSave(): Plugin {
   };
 }
 
-export default defineConfig({
+// The web app is served at /app/ on the Hosting site (the landing page, landing/, is the site root), so its build
+// goes to dist/app with that base. The dev server keeps "/", so the dev and eval pages stay where they were.
+// The phone builds have their own configs and bases and are not affected.
+export default defineConfig(({ command }) => ({
+  base: command === "build" ? "/app/" : "/",
+  build: { outDir: "dist/app", emptyOutDir: true },
   plugins: [runLog(), evalSave()],
   server: { port: 5419, strictPort: true, watch: { ignored: ["**/eval/**", "**/screens/**"] } },
   preview: { port: 5419, strictPort: true },
-});
+}));

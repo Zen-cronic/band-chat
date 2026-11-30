@@ -2,7 +2,7 @@
 
 Text your tiny band what to play, even offline in Chrome.
 
-**Try it:** https://bandchat-hybrid-2026.web.app (Chrome on a desktop computer, no sign-in). About Jamigo: https://bandchat-hybrid-2026.web.app/about/
+**Try it:** https://bandchat-hybrid-2026.web.app/app/ (Chrome on a desktop computer, no sign-in). About Jamigo: https://bandchat-hybrid-2026.web.app/
 
 **43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50, and the cloud model (gemini-3.5-flash-lite) scored 46 of 50: all 46 of its answers were right, and the other 4 calls failed (3 on the free tier's rate limit, 1 on a server error). A separate AI agent (claude-opus-5-5) wrote the 50 messages and their expected answers without seeing the app's prompt. [How we measured it](#how-we-measured-it).
 
@@ -71,7 +71,7 @@ Once it's running, replies take about 1.5 s. A Remote Config switch, `bandchat_w
 | Firebase Remote Config | Holds both cloud model names (web, Android and iPhone) and the web app's feature switches (a published template), so they can change without a release. The iPhone app uses a newly fetched name from its next launch, so a reply always names the model that answered |
 | Firebase Performance Monitoring | Web app only (the phone apps send no traces). One trace per reply (`band_edit`) and per song plan (`band_produce`), tagged with where it ran. It shows the on-device half, which AI monitoring can't see. No message text is attached (`src/ai/trace.ts`) |
 | AI monitoring (Firebase console) | Requests, latency and errors for the cloud half |
-| Firebase Hosting | Serves the web app at https://bandchat-hybrid-2026.web.app and its About page at /about/. A service worker keeps the app's own files, so a reload with no signal still opens it in Chrome (`src/sw/offline.ts`); it never stores a model, Firebase or App Check call |
+| Firebase Hosting | Serves the About page at https://bandchat-hybrid-2026.web.app and the web app at /app/. A service worker keeps the app's own files, so a reload with no signal still opens it in Chrome (`src/sw/offline.ts`); it never stores a model, Firebase or App Check call |
 
 Not used, on purpose:
 - Authentication and Firestore: there are no accounts and no database.

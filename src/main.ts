@@ -917,9 +917,10 @@ setInterval(() => {
 
 // Web only: a service worker keeps the app's own files, so a reload with no signal still opens it in Chrome.
 // It never stores a model, Firebase or App Check call (src/sw/offline.ts). The phone apps load from their own bundle.
-// The phone builds serve from another base ("./" on iPhone, "/assets/web/" on Android), so this is dropped from them.
-if (import.meta.env.PROD && import.meta.env.BASE_URL === "/" && !nativeAI() && "serviceWorker" in navigator) {
-  window.addEventListener("load", () => void navigator.serviceWorker.register("/sw.js").catch(() => undefined));
+// The web app is served at /app/ (the landing page is the site root), and the worker sits beside it, so its scope is
+// /app/. The phone builds serve from another base ("./" on iPhone, "/assets/web/" on Android), so this is dropped from them.
+if (import.meta.env.PROD && import.meta.env.BASE_URL === "/app/" && !nativeAI() && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => void navigator.serviceWorker.register("/app/sw.js", { scope: "/app/" }).catch(() => undefined));
 }
 
 // For screenshots and manual testing.

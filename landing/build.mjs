@@ -3,7 +3,8 @@
 // page is real output of the app's composer (src/music/compose.ts) for the messages shown. Nothing is drawn by hand.
 //
 // Run: node landing/build.mjs [--out <dir>]   (Node 22.18 or newer; it imports the app's TypeScript directly)
-// The app's `npm run build` runs it with --out dist/about, so the page ships at /about on the app's site.
+// The app's `npm run build` runs it first with --out dist (it empties that folder), so the page ships at the site
+// root and the app is built into dist/app after it.
 
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -12,13 +13,13 @@ import path from "node:path";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const src = path.join(here, "..", "src");
 const outArg = process.argv.indexOf("--out");
-const out = outArg > 0 ? path.resolve(process.argv[outArg + 1]) : path.join(here, "public", "about");
+const out = outArg > 0 ? path.resolve(process.argv[outArg + 1]) : path.join(here, "public");
 
-// Links. The page lives at BASE on the same site as the app, and every link between them is a path, so the
-// site works unchanged on any domain. APP_URL is where "Try it" goes: the app at the site root.
+// Links. The page lives at BASE (the site root) on the same site as the app, and every link between them is a path,
+// so the site works unchanged on any domain. APP_URL is where "Try it" goes: the app at /app/.
 // SITE_URL is the one absolute address (used for the page's canonical link); change it when a custom domain is added.
-const BASE = process.env.BANDCHAT_LANDING_BASE ?? "/about/";
-const APP_URL = process.env.BANDCHAT_APP_URL ?? "/";
+const BASE = process.env.BANDCHAT_LANDING_BASE ?? "/";
+const APP_URL = process.env.BANDCHAT_APP_URL ?? "/app/";
 const SITE_URL = process.env.BANDCHAT_SITE_URL ?? "https://bandchat-hybrid-2026.web.app";
 const REPO_URL = process.env.BANDCHAT_REPO_URL ?? "https://github.com/Zen-cronic/band-chat";
 

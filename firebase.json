@@ -9,18 +9,26 @@
       "**/.*",
       "**/node_modules/**"
     ],
+    "redirects": [
+      {
+        "source": "/about",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/about/privacy",
+        "destination": "/privacy/",
+        "type": 301
+      },
+      {
+        "source": "/about/:path*",
+        "destination": "/:path*",
+        "type": 301
+      }
+    ],
     "headers": [
       {
         "source": "**/*.html",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
-      },
-      {
-        "source": "/sw.js",
         "headers": [
           {
             "key": "Cache-Control",
@@ -38,16 +46,7 @@
         ]
       },
       {
-        "source": "/assets/**",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "public, max-age=31536000, immutable"
-          }
-        ]
-      },
-      {
-        "source": "/about/**",
+        "source": "/privacy/",
         "headers": [
           {
             "key": "Cache-Control",
@@ -56,7 +55,34 @@
         ]
       },
       {
-        "source": "/about/fonts/**",
+        "source": "/landing.*",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/app/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/app/sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/app/assets/**",
         "headers": [
           {
             "key": "Cache-Control",
@@ -65,7 +91,16 @@
         ]
       },
       {
-        "source": "/samples/**",
+        "source": "/fonts/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/app/samples/**",
         "headers": [
           {
             "key": "Cache-Control",

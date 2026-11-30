@@ -22,30 +22,32 @@ test("Firebase AI Logic, App Check, reCAPTCHA, Remote Config and Performance cal
   }
 });
 
-test("non-GET requests and Hosting's reserved URLs are left alone", () => {
-  assert.equal(swRoute(at("/"), "POST", ORIGIN), null);
+test("non-GET requests, Hosting's reserved URLs, the landing page and the worker itself are left alone", () => {
+  assert.equal(swRoute(at("/app/"), "POST", ORIGIN), null);
   assert.equal(swRoute(at("/__/firebase/init.json"), "GET", ORIGIN), null);
   assert.equal(swRoute(at("/__runlog"), "GET", ORIGIN), null);
-  assert.equal(swRoute(at("/sw.js"), "GET", ORIGIN), null);
+  assert.equal(swRoute(at("/app/sw.js"), "GET", ORIGIN), null);
+  assert.equal(swRoute(at("/"), "GET", ORIGIN), null);
+  assert.equal(swRoute(at("/privacy/"), "GET", ORIGIN), null);
+  assert.equal(swRoute(at("/fonts/figtree-latin-400-normal.woff2"), "GET", ORIGIN), null);
+  assert.equal(swRoute(at("/application"), "GET", ORIGIN), null);
 });
 
-test("hashed files, samples and fonts come from the cache first; pages from the network first", () => {
-  assert.equal(swRoute(at("/assets/index-DK5J78T0.js"), "GET", ORIGIN), "cache-first");
-  assert.equal(swRoute(at("/samples/bass/C2.mp3"), "GET", ORIGIN), "cache-first");
-  assert.equal(swRoute(at("/about/fonts/figtree-latin-400-normal.woff2"), "GET", ORIGIN), "cache-first");
-  assert.equal(swRoute(at("/"), "GET", ORIGIN), "network-first");
-  assert.equal(swRoute(at("/?nowarm"), "GET", ORIGIN), "network-first");
-  assert.equal(swRoute(at("/about/"), "GET", ORIGIN), "network-first");
+test("the app's hashed files and samples come from the cache first; its pages from the network first", () => {
+  assert.equal(swRoute(at("/app/assets/index-DK5J78T0.js"), "GET", ORIGIN), "cache-first");
+  assert.equal(swRoute(at("/app/samples/bass/C2.mp3"), "GET", ORIGIN), "cache-first");
+  assert.equal(swRoute(at("/app/favicon.svg"), "GET", ORIGIN), "cache-first");
+  assert.equal(swRoute(at("/app/"), "GET", ORIGIN), "network-first");
+  assert.equal(swRoute(at("/app/?nowarm"), "GET", ORIGIN), "network-first");
 });
 
-test("the offline list is the static build: pages at their URLs, no source maps, no .woff copies, not the worker", () => {
-  assert.equal(precacheUrl("index.html"), "/");
-  assert.equal(precacheUrl("about/index.html"), "/about/");
-  assert.equal(precacheUrl("about/privacy/index.html"), "/about/privacy/");
-  assert.equal(precacheUrl("assets/index-abc.js"), "/assets/index-abc.js");
+test("the offline list is the app's static build at /app/: no source maps, no .woff copies, not the worker", () => {
+  assert.equal(precacheUrl("index.html"), "/app/");
+  assert.equal(precacheUrl("assets/index-abc.js"), "/app/assets/index-abc.js");
+  assert.equal(precacheUrl("samples/bass/C2.mp3"), "/app/samples/bass/C2.mp3");
   assert.equal(precacheUrl("assets/index-abc.js.map"), undefined);
   assert.equal(precacheUrl("assets/figtree-latin-400-normal-x.woff"), undefined);
-  assert.equal(precacheUrl("assets/figtree-latin-400-normal-x.woff2"), "/assets/figtree-latin-400-normal-x.woff2");
+  assert.equal(precacheUrl("assets/figtree-latin-400-normal-x.woff2"), "/app/assets/figtree-latin-400-normal-x.woff2");
   assert.equal(precacheUrl("sw.js"), undefined);
 });
 
@@ -65,11 +67,14 @@ test("the generated worker names its cache by version, lists the build, and dele
   const src = await serviceWorkerSource(build);
   const version = await cacheVersion(build);
   assert.ok(src.includes(`const VERSION = "${version}";`));
-  assert.ok(src.includes(`const PRECACHE = ["/","/assets/index-a.js","/samples/bass/C2.mp3"];`));
+  assert.ok(src.includes(`const PRECACHE = ["/app/","/app/assets/index-a.js","/app/samples/bass/C2.mp3"];`));
   assert.ok(src.includes(`k.startsWith("jamigo-") && k !== CACHE`));
   assert.ok(!/googleapis|recaptcha|gstatic/.test(src.replace(/\/\/.*$/gm, "")), "no Firebase URL in the worker's code");
   // The inlined rule is plain JavaScript a browser can run.
   const route = new Function(`return (${/const route = ([\s\S]*?);\n\nself\.addEventListener/.exec(src)![1]})`)() as typeof swRoute;
-  assert.equal(route(at("/assets/x.js"), "GET", ORIGIN), "cache-first");
-  assert.equal(route("https://firebasevertexai.googleapis.com/v1beta/x", "GET", ORIGIN), null);
+  assert.ok(src.includes(`const BASE = "/app/";`));
+  assert.ok(src.includes(`caches.match(BASE, { cacheName: CACHE, ignoreVary: true })`), "offline navigations fall back to the app's page");
+  assert.equal(route(at("/app/assets/x.js"), "GET", ORIGIN, "/app/"), "cache-first");
+  assert.equal(route(at("/"), "GET", ORIGIN, "/app/"), null);
+  assert.equal(route("https://firebasevertexai.googleapis.com/v1beta/x", "GET", ORIGIN, "/app/"), null);
 });

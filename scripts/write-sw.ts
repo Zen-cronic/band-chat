@@ -1,5 +1,5 @@
-// Writes the web app's service worker (sw.js) into a build folder, listing that build's own files.
-// Usage, from the repository root: node scripts/write-sw.ts dist   (`npm run build` runs it after the About page)
+// Writes the web app's service worker (sw.js) into the app's build folder, listing that build's own files.
+// Usage, from the repository root: node scripts/write-sw.ts dist/app   (`npm run build` runs it after the app build)
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { serviceWorkerSource, precacheUrl, type BuiltFile } from "../src/sw/offline.ts";
