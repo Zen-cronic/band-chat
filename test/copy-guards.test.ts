@@ -30,11 +30,11 @@ test("negative control: a hero the guard doesn't know fails the iPhone build", (
 const TAGLINE_SPOTS: [file: string, text: string][] = [
   ["src/main.ts", `"They play what you ask, even offline in Chrome."`],
   ["index.html", `<meta name="description" content="Text your tiny band what to play, even offline in Chrome." />`],
-  ["README.md", "\nText your tiny band what to play, even offline in Chrome.\n"],
-  ["landing/src/index.html", `<meta name="description" content="Text your tiny band what to play, even offline in Chrome. A group chat with a cartoon band." />`],
-  ["landing/src/index.html", `<p class="lead">They play what you ask, even offline in Chrome.</p>`],
+  ["README.md", "\nA music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.\n"],
+  ["landing/src/index.html", `<meta name="description" content="A music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song." />`],
+  ["landing/src/index.html", `<p class="lead">On the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.</p>`],
   ["landing/src/index.html", `<span>Offline in Chrome, the band still reads your messages and plays. Only the song waits.</span>`],
-  ["landing/src/index.html", `<p>Text your tiny band what to play, even offline in Chrome.</p>`],
+  ["landing/src/index.html", `<p>A music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.</p>`],
 ];
 
 test("every web surface gives the offline line in tagline C's words, and none still says \"even with no signal\"", () => {

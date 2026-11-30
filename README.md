@@ -1,6 +1,6 @@
 # Jamigo
 
-Text your tiny band what to play, even offline in Chrome.
+A music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.
 
 **Try it:** https://bandchat-hybrid-2026.web.app/app/ (Chrome on a desktop computer, no sign-in). About Jamigo: https://bandchat-hybrid-2026.web.app/
 

@@ -456,6 +456,11 @@ a {
   display: none;
 }
 
+/* The hero line is a full sentence, so it runs smaller than the display size. */
+.hero {
+  --fs-display: clamp(40px, 6vw, 88px);
+}
+
 .hero h1 {
   font-size: var(--fs-display);
   position: relative;
