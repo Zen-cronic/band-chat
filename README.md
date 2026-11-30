@@ -8,6 +8,23 @@ Text your tiny band what to play, even offline in Chrome.
 
 Your band is a group chat. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove. Message one of them, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. When you're online, the Producer turns your loop into a whole song, and you can download it as a MIDI file.
 
+## Gallery
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gallery/01-thumbnail.png" alt="Message Gus the drummer and Chrome's built-in model reads it on your computer: 43 of 50 everyday messages read right."><br>Message Gus the drummer and Chrome's built-in model reads it on your computer: 43 of 50 everyday messages read right.</td>
+    <td width="50%" valign="top"><img src="docs/gallery/02-room.png" alt="Gus, Nell, Otis and Wren loop a two-bar groove. Message one in plain words and code writes their new part."><br>Gus, Nell, Otis and Wren loop a two-bar groove. Message one in plain words and code writes their new part.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gallery/03-heard.png" alt="Every change it heard is a chip you can tap to undo. The last line says where the message was read and how fast."><br>Every change it heard is a chip you can tap to undo. The last line says where the message was read and how fast.</td>
+    <td width="50%" valign="top"><img src="docs/gallery/04-number.png" alt="50 messages a separate AI agent wrote: 43 read right on this computer, 14 by a word list written before the messages."><br>50 messages a separate AI agent wrote: 43 read right on this computer, 14 by a word list written before the messages.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gallery/05-offline.png" alt="Wi-Fi off in Chrome: the band still answers on this computer. Only the Producer, which arranges songs in the cloud, waits."><br>Wi-Fi off in Chrome: the band still answers on this computer. Only the Producer, which arranges songs in the cloud, waits.</td>
+    <td width="50%" valign="top"><img src="docs/gallery/06-song.png" alt="gemini-3.5-flash-lite plans the sections in the cloud. Code checks key and tempo, then the song is a MIDI file."><br>gemini-3.5-flash-lite plans the sections in the cloud. Code checks key and tempo, then the song is a MIDI file.</td>
+  </tr>
+</table>
+
 ## How it works
 
 ![How Jamigo works: the model on your computer picks what to change, code writes the notes, and the cloud arranges the song. On phones, the same band runs in the Android and iPhone apps: Gemini Nano first on Android where the phone has it, and on iPhone Apple's model picks who and the mood where Apple Intelligence is on](docs/architecture.png)
