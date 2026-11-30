@@ -21,7 +21,7 @@ const out = outArg > 0 ? path.resolve(process.argv[outArg + 1]) : path.join(here
 const BASE = process.env.BANDCHAT_LANDING_BASE ?? "/";
 const APP_URL = process.env.BANDCHAT_APP_URL ?? "/app/";
 const SITE_URL = process.env.BANDCHAT_SITE_URL ?? "https://bandchat-hybrid-2026.web.app";
-const REPO_URL = process.env.BANDCHAT_REPO_URL ?? "https://github.com/Zen-cronic/band-chat";
+const REPO_URL = process.env.BANDCHAT_REPO_URL ?? "https://github.com/Zen-cronic/jamigo";
 
 const { figureSvg, characterSvg, producerSvg } = await import(path.join(src, "ui/characters.ts"));
 const { compose, NO_EDIT, seedFrom } = await import(path.join(src, "music/compose.ts"));

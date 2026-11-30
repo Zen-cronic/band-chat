@@ -2,9 +2,11 @@
 
 A music app where you text an AI band what to play, on the web, Android and iPhone. They change their parts as you type, even offline in Chrome, and the cloud turns your loop into a song.
 
-**Try it:** https://bandchat-hybrid-2026.web.app/app/ in Chrome on a desktop computer, no sign-in. On phones: the [iPhone beta on TestFlight](https://testflight.apple.com/join/y7rdFh66) and the [Android APK](https://github.com/Zen-cronic/band-chat/releases/tag/v1.0.0-android) (a real phone). About Jamigo: https://bandchat-hybrid-2026.web.app/
+**Try it:** https://bandchat-hybrid-2026.web.app/app/ in Chrome on a desktop computer, no sign-in. On phones: the [iPhone beta on TestFlight](https://testflight.apple.com/join/y7rdFh66) and the [Android APK](https://github.com/Zen-cronic/jamigo/releases/tag/v1.0.0-android) (a real phone). About Jamigo: https://bandchat-hybrid-2026.web.app/
 
-For anyone who makes music without a band. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove, and you can change its key or make it 1, 2 or 4 bars as it plays. Message one in plain words, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. Firebase AI Logic reads each message on your device first, and the app's own code writes every note. Online, the Producer turns your loop into a whole song you can download as a MIDI file or a WAV file.
+For anyone who makes music without a band. Gus (drums), Nell (bass), Otis (keys) and Wren (melody) loop a two-bar groove. Message one in plain words, "@gus bouncier" or "@otis like a rainy walk to school", and they play the change from the next bar. Firebase AI Logic reads each message on your device first, and the app's own code writes every note. Online, the Producer turns your loop into a whole song you can download as a MIDI file.
+
+Change the band's key or make the loop 1, 2 or 4 bars while it plays, and download the loop or the song as a WAV file made on your device from the same samples, even offline.
 
 **43 of 50 messages read right on this computer.** Chrome's built-in model, through Firebase AI Logic, turned 43 of 50 everyday band messages into the right band member and the right musical directions. All 50 were answered on the device, with a median of 1.5 s. On the same messages a word list scored 14 of 50, and the cloud model (gemini-3.5-flash-lite) scored 46 of 50: all 46 of its answers were right, and the other 4 calls failed (3 on the free tier's rate limit, 1 on a server error). A separate AI agent (claude-opus-5-5) wrote the 50 messages and their expected answers without seeing the app's prompt. [How we measured it](#how-we-measured-it).
 
@@ -138,7 +140,7 @@ When the cloud can't plan a song, or "This computer only" is on, the Producer as
 - **On Android we've only seen the cloud path.** Our Pixel 8a has no Gemini Nano, so the Android on-device half is untested, and with no signal it can't take a new request.
 - **On iPhone with no signal,** Apple's model still picks who and the mood, but the settings don't change until you send again with a signal.
 - **In Auto, the Producer needs the internet.** Offline, the band keeps answering and the song button says why it's off.
-- One key and one loop length per session. The cloud model's free tier allows 15 requests a minute.
+- The cloud model's free tier allows 15 requests a minute.
 
 ## Run it
 

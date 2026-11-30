@@ -16,8 +16,8 @@ import { encodeWav, renderPlan, wavFileName } from "./music/render.ts";
 const band = new Band();
 const engine = band.engine;
 
-// The public repository's address. Set VITE_SOURCE_URL once the repository has its final name.
-const REPO_URL = (import.meta.env as Record<string, string | undefined>).VITE_SOURCE_URL ?? "https://github.com/Zen-cronic/band-chat";
+// The public repository's address (VITE_SOURCE_URL overrides it).
+const REPO_URL = (import.meta.env as Record<string, string | undefined>).VITE_SOURCE_URL ?? "https://github.com/Zen-cronic/jamigo";
 
 type Attrs = Record<string, string | boolean | ((e: Event) => void)>;
 function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...kids: (Node | string | null | undefined | false)[]): HTMLElementTagNameMap[K] {
