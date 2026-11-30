@@ -3,7 +3,7 @@
 // Usage: node scripts/capture-design.mjs <out-dir>   (dev server on http://localhost:5419)
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
-const out = process.argv[2] ?? ".codex/design-captures/latest";
+const out = process.argv[2] ?? "test-results/design-captures";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ args: ["--autoplay-policy=no-user-gesture-required", "--mute-audio"] });
 async function page(w, h) {
